@@ -36,8 +36,8 @@
 
     <div class="pdp__grid">
       {%- comment -%} ── Gallery ── {%- endcomment -%}
-      <media-gallery class="gallery gallery--thumbs-{{ s.thumb_position }}{% if settings.grain_enable %} grain{% endif %}" style="--media-ratio: {{ media_ratio }};" data-gallery>
-        <div class="gallery__stage">
+      <media-gallery class="gallery gallery--thumbs-{{ s.thumb_position }}" style="--media-ratio: {{ media_ratio }};" data-gallery>
+        <div class="gallery__stage{% if settings.grain_enable %} grain{% endif %}">
           {%- assign media_badge = product.metafields.custom.media_badge.value | default: s.media_badge -%}
           {%- if media_badge != blank -%}<span class="caption-chip gallery__note">{{ media_badge | escape }}</span>{%- endif -%}
           {%- if media_count > 1 -%}<span class="gallery__count" aria-hidden="true"><span data-gallery-index>1</span> / {{ media_count }}</span>{%- endif -%}

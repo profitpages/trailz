@@ -35,7 +35,7 @@
 .coll__tabs ul { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 .coll__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
 .coll__filter-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--text); border-radius: var(--radius-btn); background: transparent; color: var(--text); font-weight: 600; font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; transition: background-color .2s, color .2s; }
-.coll__filter-btn:hover, .coll__filter-btn[aria-expanded='true'] { background: var(--text); color: var(--bg); }
+.coll__filter-btn:hover { background: var(--text); color: var(--bg); }
 .coll__filter-dot { position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--ember); border: 2px solid var(--bg); }
 .coll__sort { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .coll__sort-label { font-size: .75rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: color-mix(in srgb, var(--text) 75%, var(--bg)); }

@@ -26,6 +26,37 @@
       </div>
 
       {%- for block in section.blocks -%}
+        {%- liquid
+          comment
+            Skip columns that would only show a heading (no menu links, no social profiles, no text),
+            except in the theme editor where the merchant needs to see and fill them.
+          endcomment
+          assign col_empty = false
+          case block.type
+            when 'menu'
+              if block.settings.menu == blank or block.settings.menu.links.size == 0
+                assign col_empty = true
+              endif
+            when 'social'
+              assign col_empty = true
+              for name in socials
+                assign key = 'social_' | append: name
+                if settings[key] != blank
+                  assign col_empty = false
+                endif
+              endfor
+              if block.settings.fallback_menu.links.size > 0
+                assign col_empty = false
+              endif
+            when 'text'
+              if block.settings.text == blank
+                assign col_empty = true
+              endif
+          endcase
+          if col_empty and request.design_mode == false
+            continue
+          endif
+        -%}
         <div class="footer__col footer__col--{{ block.type }}" {{ block.shopify_attributes }}>
           {%- case block.type -%}
             {%- when 'menu' -%}
