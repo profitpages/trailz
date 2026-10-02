@@ -1,0 +1,103 @@
+{%- comment -%}
+  Layer system — "Build your layer system". Each step (base · mid · shell…) features a real product with its
+  price. "Add the full system" adds every available single-option product to the cart in one request through
+  the Cart API; products with options link to their page ("Choose options") instead.
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign ids = ''
+  assign total = 0
+  assign addable = 0
+  for block in section.blocks
+    assign p = block.settings.product
+    if p != blank and p.available and p.has_only_default_variant
+      assign ids = ids | append: p.selected_or_first_available_variant.id | append: ','
+      assign total = total | plus: p.price
+      assign addable = addable | plus: 1
+    endif
+  endfor
+  assign arts = 'flask,lantern,tent,boot,pack,cookset' | split: ','
+-%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, side: true -%}
+    <layer-system class="layers">
+      <ol class="layers__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- assign p = b.product -%}
+          {%- assign i = forloop.index0 | modulo: 6 -%}
+          <li class="layers__step" data-reveal {{ block.shopify_attributes }}>
+            <span class="layers__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <div class="layers__media">
+              {%- if p != blank -%}<a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- endif -%}
+              {%- render 'responsive-image', image: p.featured_media.preview_image, max: 700, sizes: '(min-width: 990px) 22vw, 40vw', class: 'layers__img', art: arts[i], tone: 'sage' -%}
+              {%- if p != blank -%}</a>{%- endif -%}
+            </div>
+            <div class="layers__body">
+              <p class="kicker kicker--accent">{{ b.label | escape }}</p>
+              {%- if p != blank -%}
+                <h3 class="layers__title"><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+              {%- else -%}
+                <h3 class="layers__title">{{ 'products.placeholder_title' | t }}</h3>
+              {%- endif -%}
+              {%- if b.text != blank -%}<div class="rte layers__text">{{ b.text }}</div>{%- endif -%}
+              <div class="layers__foot">
+                {%- if p != blank -%}{%- render 'price', product: p -%}{%- endif -%}
+                {%- if p != blank and p.available == false -%}
+                  <span class="layers__state">{{ 'products.sold_out' | t }}</span>
+                {%- elsif p != blank and p.has_only_default_variant == false -%}
+                  <a class="link-text" href="{{ p.url }}">{{ 'products.choose_options' | t }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if addable > 1 -%}
+        <div class="layers__total">
+          <p class="layers__sum"><span class="small-label">{{ 'sections.system_total' | t: count: addable }}</span><span class="layers__sum-value">{{ total | money }}</span></p>
+          <button class="btn btn--accent" type="button" data-layers-add="{{ ids | remove_last: ',' }}">{{ s.button_label | escape }}</button>
+          <p class="form-msg form-msg--error" role="alert" hidden data-layers-error></p>
+        </div>
+      {%- endif -%}
+    </layer-system>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Layer system",
+  "class": "section-layer-system",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Complete the system" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your layer system" },
+    { "type": "richtext", "id": "text", "label": "Note beside the heading", "default": "<p>Three layers that work together: manage sweat, hold warmth, stop weather.</p>" },
+    { "type": "text", "id": "button_label", "label": "Add-all button label", "default": "Add the full system" },
+    { "type": "paragraph", "content": "The add-all button appears when two or more steps use in-stock products without options." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "layer", "name": "Layer",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Step label", "default": "Base layer" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "richtext", "id": "text", "label": "Why this layer", "default": "<p>Moves sweat away from skin so you stay warm when you stop.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Layer system",
+      "blocks": [
+        { "type": "layer", "settings": { "label": "Base layer", "text": "<p>Moves sweat away from skin so you stay warm when you stop.</p>" } },
+        { "type": "layer", "settings": { "label": "Mid layer", "text": "<p>Traps heat without bulk, and breathes on the climb.</p>" } },
+        { "type": "layer", "settings": { "label": "Shell", "text": "<p>Keeps wind and rain outside, so the layers underneath can work.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

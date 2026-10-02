@@ -1,0 +1,110 @@
+{%- comment -%}
+  Route cards — "Routes worth walking". Trail guides with distance, elevation gain, time and a difficulty meter.
+  Each card can link to a blog article (its image and title are used when the block's own are empty).
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'mountains,hiker,tent' | split: ','
+-%}
+<section class="section color-{{ s.color_scheme }}" style="--cols: {{ s.columns }};">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, link_label: s.link_label, link: s.link -%}
+    <ul class="routes" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign a = b.article
+          assign title = b.title | default: a.title
+          assign img = b.image | default: a.image
+          assign url = b.link | default: a.url
+          assign i = forloop.index0 | modulo: 3
+          case b.difficulty
+            when 'easy'
+              assign level = 1
+            when 'moderate'
+              assign level = 2
+            when 'hard'
+              assign level = 3
+            else
+              assign level = 4
+          endcase
+          assign diff_key = 'sections.difficulty_' | append: b.difficulty
+        -%}
+        <li class="route" data-reveal {{ block.shopify_attributes }}>
+          <article class="route__card">
+            <div class="route__media zoom-media">
+              {%- render 'responsive-image', image: img, max: 1000, sizes: '(min-width: 990px) 33vw, 85vw', class: 'route__img', art: arts[i], tone: 'sage' -%}
+              {%- if b.region != blank -%}<span class="route__region">{% render 'icon', name: 'map', size: 14 %}{{ b.region | escape }}</span>{%- endif -%}
+            </div>
+            <div class="route__body">
+              <h3 class="route__title">
+                {%- if url != blank -%}<a class="route__link" href="{{ url }}">{{ title | escape }}</a>{%- else -%}{{ title | escape }}{%- endif -%}
+              </h3>
+              <dl class="route__facts">
+                {%- if b.distance != blank -%}<div><dt>{% render 'icon', name: 'route', size: 15 %}<span class="visually-hidden">{{ 'sections.distance' | t }}</span></dt><dd>{{ b.distance | escape }}</dd></div>{%- endif -%}
+                {%- if b.elevation != blank -%}<div><dt>{% render 'icon', name: 'mountain', size: 15 %}<span class="visually-hidden">{{ 'sections.elevation' | t }}</span></dt><dd>{{ b.elevation | escape }}</dd></div>{%- endif -%}
+                {%- if b.duration != blank -%}<div><dt>{% render 'icon', name: 'clock', size: 15 %}<span class="visually-hidden">{{ 'sections.duration' | t }}</span></dt><dd>{{ b.duration | escape }}</dd></div>{%- endif -%}
+              </dl>
+              <div class="route__level" data-level="{{ level }}">
+                <span class="small-label">{{ diff_key | t }}</span>
+                <span class="route__meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+              {%- if b.text != blank -%}<div class="rte route__text">{{ b.text }}</div>{%- endif -%}
+              {%- if url != blank and s.read_label != blank -%}<span class="route__more" aria-hidden="true">{{ s.read_label | escape }}</span>{%- endif -%}
+            </div>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Route cards",
+  "class": "section-route-cards",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Trail guides" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Routes worth walking" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "read_label", "label": "Card link label", "default": "Read the route guide" },
+    { "type": "text", "id": "link_label", "label": "Section link label", "default": "All trail guides" },
+    { "type": "url", "id": "link", "label": "Section link" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "route", "name": "Route",
+      "settings": [
+        { "type": "article", "id": "article", "label": "Route guide article", "info": "Supplies the title, image and link when those are empty." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ridge loop at first light" },
+        { "type": "text", "id": "region", "label": "Region", "default": "High country" },
+        { "type": "text", "id": "distance", "label": "Distance", "default": "14 km" },
+        { "type": "text", "id": "elevation", "label": "Elevation gain", "default": "+820 m" },
+        { "type": "text", "id": "duration", "label": "Time", "default": "5–6 h" },
+        {
+          "type": "select", "id": "difficulty", "label": "Difficulty",
+          "options": [{ "value": "easy", "label": "Easy" }, { "value": "moderate", "label": "Moderate" }, { "value": "hard", "label": "Hard" }, { "value": "expert", "label": "Expert" }],
+          "default": "moderate"
+        },
+        { "type": "richtext", "id": "text", "label": "Short description" },
+        { "type": "url", "id": "link", "label": "Custom link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Route cards",
+      "blocks": [
+        { "type": "route", "settings": { "title": "Ridge loop at first light", "region": "High country", "distance": "14 km", "elevation": "+820 m", "duration": "5–6 h", "difficulty": "moderate" } },
+        { "type": "route", "settings": { "title": "Lakeside overnighter", "region": "Valley lakes", "distance": "22 km", "elevation": "+410 m", "duration": "2 days", "difficulty": "easy" } },
+        { "type": "route", "settings": { "title": "The long way over the pass", "region": "Alpine", "distance": "31 km", "elevation": "+1,900 m", "duration": "2–3 days", "difficulty": "hard" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

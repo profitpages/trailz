@@ -1,9 +1,8 @@
 {%- comment -%}
-  Multirow — alternating image + text rows in Trailz's frame language.
-  Each row picks its frame (curved corner, arch + slab, offset block, square), optional caption chip,
-  accent dot and an optional featured product.
+  Multirow — alternating photo + copy rows (Trailz editorial). Each row: kicker, heading, text,
+  optional featured product (real price) and a button or link. Styles: open rows · rounded panels.
 {%- endcomment -%}
-{{ 'section-features.css' | asset_url | stylesheet_tag }}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign arts = 'hiker,tent,cookset,pack,mountains,lantern' | split: ','
@@ -11,46 +10,34 @@
 <section class="section color-{{ s.color_scheme }}">
   <div class="page-width">
     {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align -%}
-    <div class="lrow lrow--{{ s.style }}{% if s.alternate %} lrow--alt{% endif %}{% if s.image_right %} lrow--start-right{% endif %}">
+    <div class="mrow mrow--{{ s.style }} mrow--{{ s.ratio }}{% if s.image_right %} mrow--start-right{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
           assign i = forloop.index0 | modulo: 6
           assign p = b.product
           assign img = b.image | default: p.featured_media.preview_image
-          assign frame = 'frame--corner has-shadow'
-          case b.frame
-            when 'arch'
-              assign frame = 'frame--arch has-slab'
-            when 'offset'
-              assign frame = 'frame--square'
-            when 'square'
-              assign frame = 'frame--square has-shadow'
-          endcase
         -%}
-        <article class="lrow__row lrow__row--{{ b.frame }}{% if s.style == 'panels' %} color-{{ b.color_scheme }}{% endif %}" data-reveal {{ block.shopify_attributes }}>
-          <div class="lrow__media lrow__media--{{ s.ratio }}">
-            {%- if b.frame == 'offset' -%}<span class="lrow__slab" aria-hidden="true"></span>{%- endif -%}
-            <div class="lrow__frame frame {{ frame }}">
-              {%- render 'responsive-image', image: img, max: 1400, sizes: '(min-width: 990px) 45vw, 92vw', class: 'lrow__img', art: arts[i], tone: 'linen' -%}
-            </div>
-            {%- if b.show_dot and settings.decor_enable -%}<span class="dot-accent lrow__dot" aria-hidden="true"></span>{%- endif -%}
-            {%- if b.caption != blank -%}<span class="caption-chip caption-chip--serif lrow__caption">{{ b.caption | escape }}</span>{%- endif -%}
+        <article class="mrow__row{% if s.style == 'panels' %} color-{{ b.color_scheme }}{% endif %}" data-reveal {{ block.shopify_attributes }}>
+          <div class="mrow__media zoom-media{% if settings.grain_enable %} grain{% endif %}">
+            {%- render 'responsive-image', image: img, max: 1600, sizes: '(min-width: 990px) 50vw, 100vw', class: 'mrow__img', art: arts[i], tone: 'sage' -%}
+            {%- if b.caption != blank -%}<span class="caption-chip mrow__caption">{{ b.caption | escape }}</span>{%- endif -%}
           </div>
-          <div class="lrow__copy">
-            {%- if s.numbered -%}<span class="lrow__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- endif -%}
-            {%- if b.kicker != blank -%}<p class="kicker">{{ b.kicker | escape }}</p>{%- endif -%}
-            {%- if b.heading != blank -%}<h3 class="h2 lrow__title">{{ b.heading | escape }}</h3>{%- endif -%}
-            {%- if b.text != blank -%}<div class="rte lrow__text">{{ b.text }}</div>{%- endif -%}
+          <div class="mrow__copy">
+            {%- if s.numbered -%}<span class="mrow__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- endif -%}
+            {%- if b.kicker != blank -%}<p class="kicker{% if s.style == 'panels' %} kicker--accent{% endif %}">{{ b.kicker | escape }}</p>{%- endif -%}
+            {%- if b.heading != blank -%}<h3 class="h2 mrow__title">{{ b.heading | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="rte mrow__text">{{ b.text }}</div>{%- endif -%}
             {%- if p != blank -%}
-              <a class="lrow__product" href="{{ p.url }}">
-                <span class="lrow__product-title">{{ p.title | escape }}</span>
-                {%- render 'price', product: p -%}
+              <a class="mini-product" href="{{ p.url }}">
+                <span class="mini-product__media">{%- render 'responsive-image', image: p.featured_media.preview_image, max: 200, sizes: '64px', art: 'tent' -%}</span>
+                <span class="mini-product__info"><span class="mini-product__title">{{ p.title | escape }}</span>{%- render 'price', product: p -%}</span>
+                <span class="mini-product__go" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
               </a>
             {%- endif -%}
             {%- if b.button_label != blank -%}
               {%- assign row_link = b.button_link | default: p.url -%}
-              {%- render 'button', label: b.button_label, url: row_link, style: b.button_style -%}
+              <div class="mrow__cta">{%- render 'button', label: b.button_label, url: row_link, style: b.button_style -%}</div>
             {%- endif -%}
           </div>
         </article>
@@ -65,8 +52,8 @@
   "class": "section-multirow",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Why it holds up" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Built for the long way around." },
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "richtext", "id": "text", "label": "Text" },
     {
       "type": "select", "id": "heading_align", "label": "Heading alignment",
@@ -74,59 +61,48 @@
       "default": "left"
     },
     {
-      "type": "select", "id": "style", "label": "Row style",
-      "options": [{ "value": "open", "label": "Open, hairline dividers" }, { "value": "panels", "label": "Each row in its own color panel" }],
+      "type": "select", "id": "style", "label": "Style",
+      "options": [{ "value": "open", "label": "Open rows" }, { "value": "panels", "label": "Rounded panels" }],
       "default": "open"
     },
     {
       "type": "select", "id": "ratio", "label": "Image shape",
-      "options": [{ "value": "landscape", "label": "Landscape 3:2" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait 4:5" }],
+      "options": [{ "value": "landscape", "label": "Landscape" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }],
       "default": "landscape"
     },
     { "type": "checkbox", "id": "image_right", "label": "First image on the right", "default": false },
-    { "type": "checkbox", "id": "alternate", "label": "Alternate image side", "default": true },
-    { "type": "checkbox", "id": "numbered", "label": "Number the rows (01, 02…)", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    { "type": "checkbox", "id": "numbered", "label": "Number the rows", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" }
   ],
   "blocks": [
     {
       "type": "row", "name": "Row",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product image when a product is chosen." },
-        {
-          "type": "select", "id": "frame", "label": "Frame",
-          "options": [
-            { "value": "corner", "label": "Curved corner" },
-            { "value": "arch", "label": "Arch with champagne slab" },
-            { "value": "offset", "label": "Offset outline" },
-            { "value": "square", "label": "Square" }
-          ],
-          "default": "corner"
-        },
-        { "type": "text", "id": "caption", "label": "Caption chip" },
-        { "type": "checkbox", "id": "show_dot", "label": "Accent dot", "default": false },
-        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shelter" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Pitches in minutes, holds all night." },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Color-coded poles and clips mean camp is up before the light goes — and stays up when the wind arrives.</p>" },
-        { "type": "product", "id": "product", "label": "Featured product", "info": "Shows the title and price with a link." },
-        { "type": "text", "id": "button_label", "label": "Button label" },
-        { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the product." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the featured product's image." },
+        { "type": "text", "id": "caption", "label": "Image caption" },
+        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shell layer" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Stay dry when the sky opens" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A three-layer membrane with fully taped seams keeps storms outside while vents let heat escape on the climb.</p>" },
+        { "type": "product", "id": "product", "label": "Featured product" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop shells" },
+        { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the featured product." },
         {
           "type": "select", "id": "button_style", "label": "Button style",
-          "options": [{ "value": "link", "label": "Underlined link" }, { "value": "outline", "label": "Outline" }, { "value": "solid", "label": "Solid" }],
+          "options": [{ "value": "link", "label": "Spaced caps with accent underline" }, { "value": "text", "label": "Underlined text" }, { "value": "solid", "label": "Button" }, { "value": "outline", "label": "Outline button" }, { "value": "accent", "label": "Accent button" }],
           "default": "link"
         },
-        { "type": "color_scheme", "id": "color_scheme", "label": "Panel color scheme", "info": "Used with the 'color panel' row style.", "default": "scheme-2" }
+        { "type": "color_scheme", "id": "color_scheme", "label": "Panel color scheme (rounded panels)", "default": "scheme-6" }
       ]
     }
   ],
   "presets": [
     {
       "name": "Multirow",
+      "settings": { "kicker": "The layer system", "heading": "Three layers, any weather" },
       "blocks": [
-        { "type": "row", "settings": { "caption": "Tested above treeline", "button_label": "Shop shelters" } },
-        { "type": "row", "settings": { "frame": "arch", "kicker": "Materials", "heading": "Recycled where it counts.", "text": "<p>Recycled ripstop and PFAS-free finishes that keep weight down and performance up.</p>", "show_dot": true, "button_label": "Our materials" } },
-        { "type": "row", "settings": { "frame": "offset", "kicker": "Repair", "heading": "Made to be fixed.", "text": "<p>Replaceable parts and a repair programme keep good gear out of landfill and on the trail.</p>", "button_label": "Our commitments" } }
+        { "type": "row", "settings": { "kicker": "Base layer", "heading": "Manage sweat, hold warmth", "text": "<p>Merino and synthetic blends move moisture away from skin so you stay warm when you stop.</p>", "button_label": "Shop base layers" } },
+        { "type": "row", "settings": { "kicker": "Mid layer", "heading": "Trap heat without the bulk", "text": "<p>Fleece and synthetic insulation that packs small and breathes on the move.</p>", "button_label": "Shop mid layers" } },
+        { "type": "row", "settings": { "kicker": "Shell layer", "heading": "Stay dry when the sky opens", "button_label": "Shop shells" } }
       ]
     }
   ]

@@ -8,7 +8,7 @@ It uses Fraunces + Work Sans, an ink / pine / ember palette on warm paper, film 
 
 ## Structure
 ```
-assets/      theme.css (tokens + components) · theme.js (vanilla) · component-product.css · section-*.css (loaded per section)
+assets/      theme.css (tokens + components) · theme.js (vanilla) · component-product.css · section-field.css (14 field sections) · section-*.css
 config/      settings_schema.json (9 color schemes, Trailz palette, typography, buttons & shapes, outdoor visual style, cards, cart…)
 layout/      theme.liquid · password.liquid
 locales/     en.default.json

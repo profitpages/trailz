@@ -880,8 +880,95 @@
   $$('select[data-default]').forEach((s) => { if (s.dataset.default) s.value = s.dataset.default; });
   Wishlist.sync();
 
+  /* ---------- Stats band: count up once in view ---------- */
+  const countUp = (el) => {
+    const end = parseFloat(el.dataset.count);
+    if (Number.isNaN(end)) return;
+    const dec = Number(el.dataset.decimals) || 0;
+    const fmt = (n) => n.toLocaleString(document.documentElement.lang || undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (reduceMotion) { el.textContent = fmt(end); return; }
+    const start = performance.now();
+    const dur = 1400;
+    const step = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const initCounts = (root = document) => {
+    const els = $$('[data-count]:not([data-counted])', root);
+    els.forEach((el) => { el.dataset.counted = ''; });
+    if (!('IntersectionObserver' in window)) { els.forEach(countUp); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { countUp(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.4 });
+    els.forEach((el) => io.observe(el));
+  };
+  initCounts();
+
+  /* ---------- Pack checklist: progress saved on the shopper's device ---------- */
+  class PackChecklist extends HTMLElement {
+    connectedCallback() {
+      this.items = $$('[data-pack-item]', this);
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(this.dataset.key)) || []; } catch (e) { saved = []; }
+      this.items.forEach((i) => { i.checked = saved.includes(i.value); });
+      this.addEventListener('change', (e) => { if (e.target.matches('[data-pack-item]')) this.update(true); });
+      $('[data-pack-reset]', this)?.addEventListener('click', () => { this.items.forEach((i) => { i.checked = false; }); this.update(true); });
+      this.update(false);
+    }
+    update(save) {
+      const done = this.items.filter((i) => i.checked);
+      const n = $('[data-pack-done]', this);
+      if (n) n.textContent = done.length;
+      this.style.setProperty('--pct', `${this.items.length ? (done.length / this.items.length) * 100 : 0}%`);
+      if (save) { try { localStorage.setItem(this.dataset.key, JSON.stringify(done.map((i) => i.value))); } catch (e) { /* private mode */ } }
+    }
+  }
+  define('pack-checklist', PackChecklist);
+
+  /* ---------- Layer system: add every available layer in one Cart API request ---------- */
+  class LayerSystem extends HTMLElement {
+    connectedCallback() {
+      const btn = $('[data-layers-add]', this);
+      const err = $('[data-layers-error]', this);
+      btn?.addEventListener('click', async () => {
+        const ids = (btn.dataset.layersAdd || '').split(',').filter(Boolean);
+        if (!ids.length) return;
+        btn.classList.add('is-loading');
+        if (err) err.hidden = true;
+        try { await Cart.addItems(ids.map((id) => ({ id: Number(id), quantity: 1 }))); Cart.afterAdd(); }
+        catch (ex) { if (err) { err.textContent = ex.message; err.hidden = false; } }
+        finally { btn.classList.remove('is-loading'); }
+      });
+    }
+  }
+  define('layer-system', LayerSystem);
+
+  /* ---------- Product anatomy: hotspot <-> feature list ---------- */
+  class ProductAnatomy extends HTMLElement {
+    connectedCallback() {
+      this.dots = $$('[data-anatomy]', this);
+      this.items = $$('[data-anatomy-item]', this);
+      const on = (i) => {
+        this.dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-pressed', String(k === i)); });
+        this.items.forEach((it, k) => it.classList.toggle('is-active', k === i));
+      };
+      this.dots.forEach((d, i) => {
+        d.setAttribute('aria-pressed', 'false');
+        d.addEventListener('mouseenter', () => on(i));
+        d.addEventListener('focus', () => on(i));
+        d.addEventListener('click', () => { on(i); if (matchMedia('(max-width: 989px)').matches) this.items[i]?.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); });
+      });
+      this.items.forEach((it, i) => it.addEventListener('mouseenter', () => on(i)));
+      this.addEventListener('mouseleave', () => on(-1));
+    }
+  }
+  define('product-anatomy', ProductAnatomy);
+
   /* ---------- Theme editor ---------- */
-  document.addEventListener('shopify:section:load', () => { revealAll(); Wishlist.sync(); });
+  document.addEventListener('shopify:section:load', (e) => { revealAll(); Wishlist.sync(); initCounts(e.target); });
   document.addEventListener('shopify:block:select', (e) => {
     e.target.closest('details')?.setAttribute('open', '');
     e.target.closest('slide-show')?.goToBlock?.(e.target);

@@ -1,0 +1,78 @@
+{%- comment -%}
+  Field team — ambassadors / guides. Portrait cards with name, discipline and location, a short quote,
+  and their go-to piece of gear (real product link and price). Swipes on mobile.
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}" style="--cols: {{ s.columns }};">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, side: true -%}
+    <ul class="team" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="team__item" data-reveal {{ block.shopify_attributes }}>
+          <figure class="team__card">
+            <div class="team__media zoom-media">
+              {%- render 'responsive-image', image: b.image, max: 900, sizes: '(min-width: 990px) 25vw, 70vw', class: 'team__img', art: 'hiker', tone: 'sage' -%}
+              {%- if b.discipline != blank -%}<span class="team__tag">{{ b.discipline | escape }}</span>{%- endif -%}
+            </div>
+            <figcaption class="team__body">
+              <p class="team__name">{{ b.name | escape }}</p>
+              {%- if b.location != blank -%}<p class="team__where">{% render 'icon', name: 'map', size: 14 %}{{ b.location | escape }}</p>{%- endif -%}
+              {%- if b.quote != blank -%}<blockquote class="team__quote"><p>“{{ b.quote | escape }}”</p></blockquote>{%- endif -%}
+              {%- if b.product != blank -%}
+                <a class="team__gear" href="{{ b.product.url }}">
+                  <span class="small-label">{{ 'sections.go_to_gear' | t }}</span>
+                  <span class="team__gear-title">{{ b.product.title | escape }}</span>
+                  {%- render 'price', product: b.product -%}
+                </a>
+              {%- endif -%}
+              {%- if b.link != blank -%}{%- assign story_label = b.link_label -%}{%- if story_label == blank -%}{%- assign story_label = 'sections.read_story' | t -%}{%- endif -%}<a class="link-text team__link" href="{{ b.link }}">{{ story_label | escape }}</a>{%- endif -%}
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Field team",
+  "class": "section-field-team",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Field team" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The people who test our gear" },
+    { "type": "richtext", "id": "text", "label": "Note beside the heading", "default": "<p>Guides, runners and long-distance walkers who take every piece out before you do.</p>" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "person", "name": "Person",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Portrait" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Team member" },
+        { "type": "text", "id": "discipline", "label": "Discipline", "default": "Mountain guide" },
+        { "type": "text", "id": "location", "label": "Location", "default": "Home range" },
+        { "type": "text", "id": "quote", "label": "Quote", "default": "Add a line in their own words." },
+        { "type": "product", "id": "product", "label": "Go-to gear" },
+        { "type": "url", "id": "link", "label": "Story link" },
+        { "type": "text", "id": "link_label", "label": "Story link label", "default": "Read the story" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Field team",
+      "blocks": [
+        { "type": "person", "settings": { "discipline": "Mountain guide" } },
+        { "type": "person", "settings": { "discipline": "Trail runner" } },
+        { "type": "person", "settings": { "discipline": "Thru-hiker" } },
+        { "type": "person", "settings": { "discipline": "Climber" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

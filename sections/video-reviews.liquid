@@ -1,53 +1,57 @@
 {%- comment -%}
-  Short-form video reviews (TikTok / Reels style). 9:16 cards in a swipeable rail; videos play muted
-  while in view (or on tap) and can be unmuted. Each card can tag a product.
+  Short-form video reviews (TikTok / Reels / Shorts style): 9:16 cards in a swipeable rail. Videos play muted
+  while in view (or on tap) and can be unmuted. Each card can tag a product with its real price.
+  Content is the merchant's own customer videos — no ratings are invented.
 {%- endcomment -%}
-{{ 'section-extras.css' | asset_url | stylesheet_tag }}
-{%- assign s = section.settings -%}
-{%- assign tones = 'sage,sand,ember,sand,sage,ember' | split: ',' -%}
-{%- assign arts = 'tent,cookset,flask,pack,lantern,boot' | split: ',' -%}
-<video-reviews class="section color-{{ s.color_scheme }}" data-autoplay="{{ s.autoplay }}">
-  {%- render 'decor', preset: 'band' -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'tent,cookset,pack,lantern,boot,mountains' | split: ','
+-%}
+<video-reviews class="section color-{{ s.color_scheme }}" data-autoplay="{{ s.autoplay }}" style="--cols: {{ s.columns }};">
   <div class="page-width">
-    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, arrows: true -%}
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, arrows: true, side: true -%}
     <ul class="vrev rail__track" data-rail-track role="list">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
         {%- assign i = forloop.index0 | modulo: 6 -%}
+        {%- assign has_video = false -%}
+        {%- if b.video != blank or b.video_url != blank -%}{%- assign has_video = true -%}{%- endif -%}
         <li class="vrev__item" {{ block.shopify_attributes }}>
           <article class="vrev__card">
-            <div class="vrev__screen" data-vrev-screen>
+            <div class="vrev__screen{% if has_video %} is-video{% endif %}" data-vrev-screen>
               {%- if b.video != blank -%}
-                {{ b.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'vrev__video', image_size: '600x' }}
+                {{ b.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'vrev__video', image_size: '720x' }}
               {%- elsif b.video_url != blank -%}
-                <video class="vrev__video" src="{{ b.video_url }}" muted loop playsinline preload="none"{% if b.poster != blank %} poster="{{ b.poster | image_url: width: 600 }}"{% endif %}></video>
+                <video class="vrev__video" src="{{ b.video_url }}" muted loop playsinline preload="none"{% if b.poster != blank %} poster="{{ b.poster | image_url: width: 720 }}"{% endif %}></video>
               {%- elsif b.poster != blank -%}
-                {%- render 'responsive-image', image: b.poster, max: 600, sizes: '280px', class: 'vrev__poster' -%}
+                {%- render 'responsive-image', image: b.poster, max: 720, sizes: '300px', class: 'vrev__poster' -%}
               {%- else -%}
-                <div class="vrev__art">{%- render 'gear-art', name: arts[i], tone: tones[i] -%}</div>
+                <div class="vrev__art">{%- render 'gear-art', name: arts[i], tone: 'sage' -%}</div>
               {%- endif -%}
               <span class="vrev__shade" aria-hidden="true"></span>
-              {%- if b.handle != blank -%}<span class="vrev__handle glass">{% render 'icon', name: 'tiktok', size: 13 %} {{ b.handle | escape }}</span>{%- endif -%}
-              {%- if b.video != blank or b.video_url != blank -%}
-                <button class="vrev__play glass" type="button" data-vrev-play aria-label="{{ 'sections.play_video' | t }}">{% render 'icon', name: 'play', size: 18 %}</button>
-                <button class="vrev__mute glass" type="button" data-vrev-mute aria-pressed="false" aria-label="{{ 'sections.unmute' | t }}" data-label-mute="{{ 'sections.mute' | t }}" data-label-unmute="{{ 'sections.unmute' | t }}">
+              {%- if b.handle != blank -%}
+                <span class="vrev__handle">{%- if b.platform != 'none' -%}{% render 'icon', name: b.platform, size: 14 %}{%- endif -%}{{ b.handle | escape }}</span>
+              {%- endif -%}
+              {%- if has_video -%}
+                <span class="vrev__play" aria-hidden="true">{% render 'icon', name: 'play', size: 20 %}</span>
+                <button class="vrev__mute" type="button" data-vrev-mute aria-pressed="false" aria-label="{{ 'sections.unmute' | t }}" data-label-mute="{{ 'sections.mute' | t }}" data-label-unmute="{{ 'sections.unmute' | t }}">
                   <svg class="vrev__icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
                   <svg class="vrev__icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
                 </button>
               {%- endif -%}
-              {%- if b.quote != blank -%}<p class="vrev__quote">“{{ b.quote | escape }}”</p>{%- endif -%}
+              <div class="vrev__overlay">
+                {%- if b.quote != blank -%}<p class="vrev__quote">“{{ b.quote | escape }}”</p>{%- endif -%}
+                {%- if b.author != blank -%}<p class="vrev__author">{{ b.author | escape }}</p>{%- endif -%}
+              </div>
             </div>
             {%- if b.product != blank -%}
               {%- assign p = b.product -%}
-              <a class="vrev__product" href="{{ p.url }}">
-                <span class="vrev__thumb">
-                  {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}{%- else -%}{%- render 'gear-art', name: arts[i], tone: tones[i] -%}{%- endif -%}
-                </span>
-                <span class="vrev__info"><span class="vrev__title">{{ p.title | escape }}</span>{%- render 'price', product: p -%}</span>
-                <span class="vrev__go">{% render 'icon', name: 'arrow-right', size: 15 %}</span>
+              <a class="mini-product vrev__product" href="{{ p.url }}">
+                <span class="mini-product__media">{%- render 'responsive-image', image: p.featured_media.preview_image, max: 200, sizes: '56px', art: arts[i] -%}</span>
+                <span class="mini-product__info"><span class="mini-product__title">{{ p.title | escape }}</span>{%- render 'price', product: p -%}</span>
+                <span class="mini-product__go" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
               </a>
-            {%- elsif b.caption != blank -%}
-              <p class="vrev__caption">{{ b.caption | escape }}</p>
             {%- endif -%}
           </article>
         </li>
@@ -62,24 +66,116 @@
   "class": "section-video-reviews",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "#OutWithTrailz" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Seen on the trail." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Real trips from our community — tap to play.</p>" },
-    { "type": "checkbox", "id": "autoplay", "label": "Autoplay muted while in view", "default": true },
-    { "type": "paragraph", "content": "Upload short vertical (9:16) clips you have the rights to use. Please only feature genuine customers." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "#OutWithTrailz"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Seen on the trail"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Note beside the heading",
+      "default": "<p>Real trips from our community — tap a video to play.</p>"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Cards visible (desktop)",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay muted when in view",
+      "default": true,
+      "info": "Always off for visitors who ask their device to reduce motion."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-5"
+    }
   ],
   "blocks": [
     {
-      "type": "video", "name": "Video review",
+      "type": "video",
+      "name": "Video",
       "settings": [
-        { "type": "video", "id": "video", "label": "Video" },
-        { "type": "url", "id": "video_url", "label": "…or direct .mp4 URL" },
-        { "type": "image_picker", "id": "poster", "label": "Cover image" },
-        { "type": "text", "id": "handle", "label": "Creator handle", "default": "@yourcustomer" },
-        { "type": "text", "id": "quote", "label": "Short quote overlay" },
-        { "type": "product", "id": "product", "label": "Tagged product" },
-        { "type": "text", "id": "caption", "label": "Caption (when no product)" }
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Upload a vertical (9:16) MP4 in Content › Files."
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Or video file URL",
+          "info": "A direct .mp4 link. TikTok and Instagram page links can't play inline."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Cover image"
+        },
+        {
+          "type": "select",
+          "id": "platform",
+          "label": "Platform icon",
+          "options": [
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "tiktok"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle",
+          "default": "@customer.handle"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Add a line from the customer’s video."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name / location",
+          "default": "Customer name — location"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Tagged product"
+        }
       ]
     }
   ],
@@ -87,11 +183,18 @@
     {
       "name": "Video reviews",
       "blocks": [
-        { "type": "video", "settings": { "quote": "Three days of rain, bone dry inside." } },
-        { "type": "video", "settings": { "quote": "Pitched it in five minutes flat." } },
-        { "type": "video", "settings": { "quote": "Sunrise from the summit." } },
-        { "type": "video", "settings": { "quote": "My go-to for every overnight." } },
-        { "type": "video" }
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
       ]
     }
   ]

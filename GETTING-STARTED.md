@@ -115,11 +115,35 @@ Both recommendation sections hide when empty, and either can use hand-picked pro
   4. Collection tiles (fog band)
   5. Blog posts ("Stories from outside")
   6. Newsletter (photo cover)
-- **Also available:**
-  - Benefits (divided strip, statement, cards, pills)
-  - Testimonials, Promotional cards, Slideshow, Multicolumn, Multirow, Collection tabs, Featured product
-  - Comparison table, FAQ, Timeline, Collage, Shop the look, Shoppable gallery, Video, Video reviews
-  - Countdown, Logos, Marquee, Rich text, Statement strip, Trust strip, Recently viewed, **Custom Liquid**
+
+**Field sections** (Add section in the editor; all share `assets/section-field.css` and follow the theme tokens):
+
+| Section | What it does |
+|---|---|
+| **Multicolumn** | Photo cards, surface cards, divided icons or numbered steps; swipes on mobile |
+| **Multirow** | Alternating photo/copy rows, optional rounded panels, numbering and a featured product with real price |
+| **Video reviews** | TikTok/Reels-style 9:16 cards; muted autoplay in view, tap to play, unmute; tag a product |
+| **As seen on** | Press logos as a strip, scrolling marquee, or logo + quote cards; greyscale until hover |
+| **Stats band** | Big figures that count up once in view, optional photo background |
+| **Route cards** | Trail guides with distance, elevation, time and a difficulty meter; link to blog articles |
+| **Pack checklist** | Tick-off packing list saved on the shopper's device, progress bar, items can link to products |
+| **Layer system** | Base / mid / shell steps with real products and an **Add the full system** button (one Cart API request) |
+| **Conditions** | Rain / wind / cold… meters rated 1–5 beside a photo |
+| **Field team** | Ambassador cards with portrait, discipline, location, quote and go-to gear |
+| **Basecamps** | Store locations: photo, address, hours, phone, services and a directions link |
+| **Product anatomy** | Image with numbered hotspots (placed by %), synced with a feature list |
+| **Impact** | Progress bars for footprint goals, filling on scroll |
+| **Manifesto** | Full-bleed photo with one large statement, gentle pointer parallax |
+
+Presets ship with placeholder names and quotes ("Publication 1", "Customer name"). Replace them with real press,
+customers and figures before publishing; the theme never invents reviews or press.
+
+**Also available:** Benefits, Testimonials, Promotional cards, Slideshow, Collection tabs, Featured product, Comparison table,
+FAQ, Timeline, Collage, Shop the look, Shoppable gallery, Video, Countdown, Marquee, Rich text, Statement strip, Trust strip,
+Recently viewed and **Custom Liquid**.
+
+**QA page:** `templates/index.sections-demo.json` (`?view=sections-demo`) stacks every field section. It is git-ignored
+and excluded from the release zip because it references dev-store products.
 
 ## 11. Known limitations
 - Images can't be shipped inside a theme, so add your photography in the editor (see §2).

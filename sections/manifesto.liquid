@@ -1,0 +1,48 @@
+{%- comment -%}
+  Manifesto — a full-bleed photo band with one large Fraunces statement, an attribution and a link.
+  The photo drifts gently on scroll for mouse users (off for reduced motion).
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="manifesto manifesto--{{ s.align }} manifesto--{{ s.height }} color-{{ s.color_scheme }}{% if settings.grain_enable %} grain{% endif %}" style="--shade: {{ s.overlay | divided_by: 100.0 }};">
+  <div class="manifesto__bg" aria-hidden="true"{% if s.parallax %} data-parallax{% endif %}>
+    {%- render 'responsive-image', image: s.image, max: 2600, sizes: '100vw', class: 'manifesto__img', alt: '', art: 'mountains', tone: 'sage' -%}
+  </div>
+  <div class="page-width manifesto__inner">
+    {%- if s.kicker != blank -%}<p class="kicker manifesto__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+    <blockquote class="manifesto__quote">
+      <p>{{ s.statement | escape }}</p>
+      {%- if s.attribution != blank -%}<footer class="manifesto__by">{{ s.attribution | escape }}</footer>{%- endif -%}
+    </blockquote>
+    {%- if s.link_label != blank -%}<a class="link-underline manifesto__link" href="{{ s.link | default: routes.root_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "class": "section-manifesto",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Wide landscape, 2400px+." },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 60 },
+    { "type": "checkbox", "id": "parallax", "label": "Gentle parallax", "default": true },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "What we believe" },
+    { "type": "textarea", "id": "statement", "label": "Statement", "default": "The best days outside are rarely bluebird perfect. Pack for the weather, then go anyway." },
+    { "type": "text", "id": "attribution", "label": "Attribution", "default": "— The Trailz field team" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Our story" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select", "id": "align", "label": "Alignment",
+      "options": [{ "value": "center", "label": "Center" }, { "value": "left", "label": "Left" }],
+      "default": "center"
+    },
+    {
+      "type": "select", "id": "height", "label": "Height",
+      "options": [{ "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }],
+      "default": "md"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
+  ],
+  "presets": [{ "name": "Manifesto" }]
+}
+{% endschema %}

@@ -189,7 +189,23 @@
     "no": "No",
     "blog_demo_tag": "Field note",
     "social_hint": "Add social links in Theme settings › Social media, or pick a fallback menu. Shoppers won’t see this message.",
-    "specs_hint": "This product has no specification metafields yet (custom.weight, custom.material, custom.waterproof_rating…). The section stays hidden for shoppers until it does."
+    "specs_hint": "This product has no specification metafields yet (custom.weight, custom.material, custom.waterproof_rating…). The section stays hidden for shoppers until it does.",
+    "difficulty_easy": "Easy",
+    "difficulty_moderate": "Moderate",
+    "difficulty_hard": "Hard",
+    "difficulty_expert": "Expert",
+    "distance": "Distance",
+    "elevation": "Elevation gain",
+    "duration": "Time",
+    "packed": "packed",
+    "reset_list": "Reset list",
+    "system_total": {
+      "one": "{{ count }} piece",
+      "other": "Full system · {{ count }} pieces"
+    },
+    "go_to_gear": "Go-to gear",
+    "get_directions": "Get directions",
+    "read_story": "Read the story"
   },
   "newsletter": {
     "email_label": "Email address",

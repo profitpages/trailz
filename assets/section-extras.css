@@ -1,6 +1,6 @@
 /* =====================================================================
    Trailz — optional sections (slideshow, spotlight, video,
-   marquee, rich text, countdown, shoppable gallery, logos,
+   marquee, rich text, countdown, shoppable gallery,
    comparison, video reviews). Trailz tokens.
    Built only from theme tokens so every color scheme just works.
    ===================================================================== */
@@ -108,18 +108,6 @@ countdown-timer[hidden] { display: none; }
 .ugc__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
 .ugc__go { margin-left: auto; width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--btn); color: var(--btn-label); }
 
-/* ---------- Press & logos ---------- */
-.section--logos { padding-block: calc(var(--section-space) * .6); }
-.logos__title { text-align: center; margin-bottom: 26px; color: var(--muted); }
-.logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px 32px; align-items: start; list-style: none; margin: 0; padding: 0; }
-.logos__item { display: grid; justify-items: center; gap: 10px; text-align: center; }
-.logos__item a { color: inherit; text-decoration: none; }
-.logos__item img { max-height: 40px; width: auto; }
-.logos__name { font: italic 400 1.55rem/1 var(--font-heading); letter-spacing: -.01em; }
-.logos__quote { margin: 0; max-width: 24ch; font-size: .82rem; line-height: 1.5; color: var(--muted); }
-.logos--mono .logos__item img, .logos--mono .logos__name { opacity: .55; filter: grayscale(1); transition: opacity .3s, filter .3s; }
-.logos--mono .logos__item:hover img, .logos--mono .logos__item:hover .logos__name { opacity: 1; filter: none; }
-
 /* ---------- Comparison table ---------- */
 .cmp-wrap { position: relative; overflow-x: auto; padding-top: 18px; scrollbar-width: thin; }
 .cmp { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 0; }
@@ -140,41 +128,10 @@ countdown-timer[hidden] { display: none; }
 .cmp__yes { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--orb-1) 60%, var(--card)); color: var(--accent); }
 .cmp__no { color: rgba(var(--text-rgb), .3); font-size: 1.2rem; }
 
-/* ---------- Video reviews ---------- */
-video-reviews { display: block; }
-.vrev { --cols: 4.4; }
-.vrev__item { scroll-snap-align: start; }
-.vrev__card { display: grid; gap: 10px; align-content: start; }
-.vrev__screen {
-  position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: calc(var(--radius-card) + 6px); background: var(--card); cursor: pointer;
-  box-shadow: 0 24px 50px rgba(var(--shadow-rgb), calc(.16 * var(--shadow-k))); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
-}
-.vrev__item:hover .vrev__screen { transform: translateY(calc(var(--depth) * -1)); }
-.vrev__video, .vrev__poster, .vrev__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vrev__art { display: grid; place-items: center; background: var(--linen); }
-.vrev__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16, 21, 18, .18) 0%, transparent 28%, transparent 55%, rgba(16, 21, 18, .55) 100%); }
-.vrev__handle { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
-.vrev__play, .vrev__mute { position: absolute; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--text); }
-.vrev__play { left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); transition: opacity .3s, transform .3s; }
-.vrev__play svg { margin-left: 3px; }
-.vrev__screen.is-playing .vrev__play { opacity: 0; transform: translate(-50%, -50%) scale(.8); pointer-events: none; }
-.vrev__mute { top: 12px; right: 12px; width: 34px; height: 34px; }
-.vrev__icon-sound, .vrev__mute[aria-pressed='true'] .vrev__icon-muted { display: none; }
-.vrev__mute[aria-pressed='true'] .vrev__icon-sound { display: block; }
-.vrev__quote { position: absolute; left: 14px; right: 14px; bottom: 14px; margin: 0; color: #fff; font: italic 400 1.15rem/1.25 var(--font-heading); text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
-.vrev__product { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 16px; background: var(--card); color: var(--text); text-decoration: none; box-shadow: 0 12px 26px rgba(var(--shadow-rgb), calc(.08 * var(--shadow-k))); }
-.vrev__thumb { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: var(--bg); }
-.vrev__thumb img { width: 100%; height: 100%; object-fit: cover; }
-.vrev__info { display: grid; min-width: 0; font-size: .8rem; }
-.vrev__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
-.vrev__go { margin-left: auto; color: var(--accent); }
-.vrev__caption { margin: 0; font-size: .85rem; color: var(--muted); }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 989px) {
   .spotlight, .quiz, .cd { grid-template-columns: 1fr; }
   .cd__clock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .vrev { --cols: 2.6; }
 }
 @media (max-width: 749px) {
   .slideshow__slide .hero__grid { padding-bottom: 96px; }
@@ -192,10 +149,7 @@ video-reviews { display: block; }
   .ugc__product { left: 6px; right: 6px; bottom: 6px; padding: 6px; gap: 6px; }
   .ugc__thumb { display: none; }
   .ugc__go { width: 26px; height: 26px; }
-  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-  .logos__name { font-size: 1.25rem; }
   .cmp th, .cmp td { padding: 12px 10px; }
-  .vrev { grid-auto-columns: 62%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; flex-wrap: wrap; width: auto; }
@@ -205,5 +159,4 @@ video-reviews { display: block; }
 }
 
 /* Placeholder art sizing */
-.vrev__thumb .cosmo { width: 80%; }
 .cmp__media .cosmo { width: 60%; }

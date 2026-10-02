@@ -1,0 +1,67 @@
+{%- comment -%}
+  Impact — "Our footprint". Progress bars (recycled materials, repairs, carbon, giving back) with figures the
+  merchant enters, beside an intro and an optional report link. Bars fill once on scroll (static for reduced motion).
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <div class="impact">
+      <div class="impact__intro">
+        {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2 impact__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte impact__text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="link-underline" href="{{ s.link | default: routes.root_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+      </div>
+      <ul class="impact__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <li class="impact__row" data-reveal {{ block.shopify_attributes }}>
+            <div class="impact__head">
+              <span class="impact__label">{{ b.label | escape }}</span>
+              <span class="impact__value">{{ b.value }}%</span>
+            </div>
+            <span class="impact__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ b.value }}" aria-label="{{ b.label | escape }}"><span style="--w: {{ b.value }}%;"></span></span>
+            {%- if b.note != blank -%}<p class="impact__note">{{ b.note | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Impact",
+  "class": "section-impact",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Our footprint" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Lighter on the places we love" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Progress, published every year. Replace these figures with your own before going live.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the impact report" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    {
+      "type": "metric", "name": "Metric",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Recycled or renewable materials" },
+        { "type": "range", "id": "value", "label": "Percentage", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
+        { "type": "text", "id": "note", "label": "Note" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Impact",
+      "blocks": [
+        { "type": "metric", "settings": { "label": "Recycled or renewable materials", "value": 60 } },
+        { "type": "metric", "settings": { "label": "PFAS-free water repellents", "value": 80 } },
+        { "type": "metric", "settings": { "label": "Plastic-free packaging", "value": 90 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{%- comment -%}
+  Pack checklist — "The weekend pack list". An interactive checklist shoppers tick off; progress is saved on their
+  device. Items can link to a product (real price shown). A photo and intro sit beside the list.
+{%- endcomment -%}
+{{ 'section-field.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <pack-checklist class="pack{% if s.image_right %} pack--image-right{% endif %}" data-key="trailz:pack:{{ section.id }}">
+      <div class="pack__media zoom-media{% if settings.grain_enable %} grain{% endif %}">
+        {%- render 'responsive-image', image: s.image, max: 1400, sizes: '(min-width: 990px) 45vw, 100vw', class: 'pack__img', art: 'pack', tone: 'sage' -%}
+      </div>
+      <div class="pack__panel">
+        {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2 pack__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte pack__text">{{ s.text }}</div>{%- endif -%}
+        <div class="pack__progress">
+          <span class="small-label" aria-live="polite"><span data-pack-done>0</span> / {{ section.blocks.size }} {{ 'sections.packed' | t }}</span>
+          <span class="pack__bar" aria-hidden="true"><span data-pack-fill></span></span>
+        </div>
+        <ul class="pack__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- assign item_id = 'Pack-' | append: section.id | append: '-' | append: forloop.index -%}
+            <li class="pack__item" {{ block.shopify_attributes }}>
+              <label class="check pack__check" for="{{ item_id }}">
+                <input type="checkbox" id="{{ item_id }}" value="{{ block.id }}" data-pack-item>
+                <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 12 %}</span>
+                <span class="pack__label">
+                  <span class="pack__name">{{ b.label | escape }}</span>
+                  {%- if b.note != blank -%}<span class="pack__note">{{ b.note | escape }}</span>{%- endif -%}
+                </span>
+              </label>
+              {%- if b.product != blank -%}
+                <a class="pack__product" href="{{ b.product.url }}">{%- render 'price', product: b.product -%}<span class="visually-hidden"> — {{ b.product.title | escape }}</span>{% render 'icon', name: 'arrow-right', size: 14 %}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="pack__actions">
+          {%- if s.button_label != blank -%}{%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}{%- endif -%}
+          <button class="btn btn--text" type="button" data-pack-reset>{{ 'sections.reset_list' | t }}</button>
+        </div>
+      </div>
+    </pack-checklist>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pack checklist",
+  "class": "section-pack-checklist",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Before you go" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The weekend pack list" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tick things off as you pack. Your list is saved on this device.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the essentials" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    {
+      "type": "item", "name": "Item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Item", "default": "Waterproof shell" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Even if the forecast says otherwise" },
+        { "type": "product", "id": "product", "label": "Linked product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pack checklist",
+      "blocks": [
+        { "type": "item", "settings": { "label": "Waterproof shell", "note": "Even if the forecast says otherwise" } },
+        { "type": "item", "settings": { "label": "Insulated mid layer", "note": "For the summit and the stops" } },
+        { "type": "item", "settings": { "label": "Map, compass & charged phone", "note": "Download offline maps" } },
+        { "type": "item", "settings": { "label": "Headtorch + spare batteries", "note": "" } },
+        { "type": "item", "settings": { "label": "Water & a way to treat it", "note": "2 L minimum" } },
+        { "type": "item", "settings": { "label": "First-aid kit", "note": "Blister care included" } },
+        { "type": "item", "settings": { "label": "Stove, fuel & a mug", "note": "Hot drinks fix most things" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
