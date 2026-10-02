@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "kicker": "Choose your terrain",
+        "heading": "All collections",
+        "shape": "portrait",
+        "columns": 4,
+        "show_count": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "statement": {
+      "type": "statement-strip",
+      "settings": {
+        "text": "<p>Made to go further, made to stay longer. We select durable materials and repairable designs to keep dependable gear in the field.</p>",
+        "link_label": "Our approach",
+        "icon": "none",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "statement"
+  ]
+}

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Trailz texture layer: topographic contour lines (+ film grain). Hidden when
+  Theme settings › Texture & depth › "Topographic contour lines" is off.
+  Usage: {% render 'decor', preset: 'hero' %}  presets: hero (lower-left rings), band (upper-right rings), corner (subtle)
+{%- endcomment -%}
+{%- if settings.decor_enable -%}
+  <div class="decor decor--{{ preset | default: 'band' }}" aria-hidden="true">
+    <span class="topo-lines"></span>
+    {%- if settings.grain_enable -%}<span class="grain-layer"></span>{%- endif -%}
+  </div>
+{%- elsif settings.grain_enable and preset == 'hero' -%}
+  <div class="decor" aria-hidden="true"><span class="grain-layer"></span></div>
+{%- endif -%}

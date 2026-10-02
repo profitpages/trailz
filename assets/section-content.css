@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Trailz content sections — community testimonials, FAQ.
+   ========================================================================== */
+
+/* ---------- Testimonials ---------- */
+.testi--community .testi__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 56px); }
+.testi__slider { display: grid; gap: 20px; }
+.testi__slides { display: grid; min-height: 180px; }
+.testi__slide { grid-area: 1 / 1; margin: 0; display: grid; gap: 16px; align-content: center; animation: fadeslide .5s ease both; }
+.testi__stars { color: var(--stars); letter-spacing: 2px; font-size: .78rem; }
+.testi__quote { margin: 0; font: 400 clamp(1.5rem, 2.4vw, 2.05rem)/1.2 var(--font-heading); letter-spacing: -.015em; }
+.testi__by { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.testi__nav { display: flex; gap: 6px; margin-left: -12px; }
+.testi--community .circle-btn { color: var(--text); }
+.testi__mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.testi__tile { aspect-ratio: 1.75; overflow: hidden; background: var(--linen); }
+.testi__tile img, .testi__tile .art-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.testi__tile:hover img { transform: scale(1.04); }
+.testi__tile--cta { display: grid; place-items: center; background: var(--blush); color: #171b18; font-size: .8rem; font-weight: 700; text-decoration: none; transition: background-color .25s; }
+.testi__tile--cta:hover { background: color-mix(in srgb, var(--blush) 85%, #fff); }
+.testi__single { margin: 0 auto; max-width: 780px; display: grid; justify-items: center; gap: 22px; text-align: center; padding-block: 12px; }
+.testi__mark { font: 400 3rem/0.5 var(--font-heading); color: var(--accent); padding-top: 16px; }
+.testi__single .testi__quote { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.testi__head { align-items: flex-end; }
+.testi__summary { display: grid; justify-items: end; gap: 6px; margin: 0; font-size: .85rem; color: var(--muted); }
+.testi__summary .testi__stars { color: var(--stars); font-size: 1rem; letter-spacing: 3px; }
+
+/* ---------- FAQ ---------- */
+.page-width--faq { max-width: 860px; }
+.faq--side { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.faq--side .sec-head { margin: 0; }
+.accordion-list--bare { border-top: 0; }
+.accordion-list--bare .acc { border-color: color-mix(in srgb, var(--blush) 75%, transparent); }
+
+@media (max-width: 989px) {
+  .testi--community .testi__grid, .faq--side { grid-template-columns: 1fr; }
+}
+@media (max-width: 749px) {
+  .testi__mosaic { gap: 8px; }
+  .testi__slides { min-height: 210px; }
+  .testi__head { align-items: flex-start; }
+  .testi__summary { justify-items: start; }
+}

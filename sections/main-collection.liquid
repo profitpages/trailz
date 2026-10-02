@@ -1,0 +1,294 @@
+{%- comment -%}
+  Trailz collection grid (Canva page 3): header row (kicker, title, live product count), toolbar with a Filter
+  button and Sort, a "Refine" sidebar on desktop that becomes a drawer on tablet/mobile, product cards,
+  optional in-grid promo, and pagination / load more. Filters are Shopify's native filters (Search & Discovery).
+{%- endcomment -%}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign show_filters = false
+  if s.enable_filters and collection.filters.size > 0
+    assign show_filters = true
+  endif
+  assign promo = nil
+  assign tab_count = 0
+  for block in section.blocks
+    if block.type == 'promo'
+      assign promo = block
+    elsif block.type == 'tab'
+      assign tab_count = tab_count | plus: 1
+    endif
+  endfor
+  assign has_active = false
+  for filter in collection.filters
+    if filter.active_values.size > 0
+      assign has_active = true
+    endif
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign has_active = true
+      endif
+    endif
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign grid_title = s.heading
+  if grid_title == blank and s.title_source == 'collection'
+    assign grid_title = collection.title
+  endif
+-%}
+<section class="section section--tight color-{{ s.color_scheme }}" id="ProductGrid" style="--cols: {{ s.columns }}; --cols-m: {{ s.columns_mobile }};">
+  <div class="page-width">
+    {%- paginate collection.products by s.per_page -%}
+      <facet-form class="coll coll--{{ s.filter_layout }}{% unless show_filters %} coll--no-filters{% endunless %}">
+        {%- if s.kicker != blank or grid_title != blank or s.show_count -%}
+          <header class="coll__head">
+            <div class="coll__head-main">
+              {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+              {%- if grid_title != blank -%}<h2 class="coll__title">{{ grid_title | escape }}</h2>{%- endif -%}
+            </div>
+            {%- if s.show_count -%}
+              <p class="coll__count" role="status">{{ 'collections.product_count_pieces' | t: count: collection.products_count }}</p>
+            {%- endif -%}
+          </header>
+        {%- endif -%}
+
+        {%- if tab_count > 0 -%}
+          <nav class="coll__tabs" aria-label="{{ 'collections.categories' | t }}">
+            {%- assign all_marked = false -%}
+            <ul role="list">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'tab' -%}
+                  {%- liquid
+                    assign tc = block.settings.collection
+                    assign tab_label = block.settings.label | default: tc.title
+                    assign tab_url = tc.url | default: routes.all_products_collection_url
+                    assign is_current = false
+                    if tc != blank and collection.handle == tc.handle
+                      assign is_current = true
+                    elsif tc == blank and collection.handle == 'all' and all_marked == false
+                      assign is_current = true
+                      assign all_marked = true
+                    endif
+                  -%}
+                  <li {{ block.shopify_attributes }}><a class="chip{% if is_current %} is-active{% endif %}" href="{{ tab_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ tab_label | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+
+        {%- if s.filter_layout == 'bar' -%}
+          <div class="coll__toolbar coll__toolbar--bar">
+            <div class="fbar">
+              {%- if show_filters -%}
+                {%- for filter in collection.filters -%}
+                  {%- liquid
+                    assign n_active = filter.active_values.size
+                    if filter.type == 'price_range'
+                      if filter.min_value.value != nil or filter.max_value.value != nil
+                        assign n_active = 1
+                      endif
+                    endif
+                  -%}
+                  <details class="fdrop" data-fdrop>
+                    <summary class="fdrop__btn{% if n_active > 0 %} is-active{% endif %}">
+                      <span>{{ filter.label | escape }}{% if n_active > 0 %} ({{ n_active }}){% endif %}</span>{% render 'icon', name: 'chevron-down', size: 14 %}
+                    </summary>
+                    <div class="fdrop__panel color-{{ s.filter_scheme }}">
+                      {%- render 'facet-values', filter: filter, form: 'FacetsForm' -%}
+                      {%- if n_active > 0 -%}<a class="link-underline link-underline--plain fdrop__clear" href="{{ filter.url_to_remove }}">{{ 'collections.clear' | t }}</a>{%- endif -%}
+                    </div>
+                  </details>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+            {%- if s.enable_sorting -%}
+              <label class="coll__sort">
+                <span class="coll__sort-label">{{ 'collections.sort_by' | t }}</span>
+                <select class="select select--sm coll__sort-select" name="sort_by" form="FacetsForm" data-facet-input>
+                  {%- for option in collection.sort_options -%}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="coll__toolbar">
+            {%- if show_filters -%}
+              <button class="coll__filter-btn" type="button" data-filter-open aria-controls="FilterDrawer" aria-expanded="false">
+                {%- render 'icon', name: 'sliders', size: 16 -%}<span>{{ 'collections.filter' | t }}</span>
+                {%- if has_active -%}<span class="coll__filter-dot" aria-hidden="true"></span>{%- endif -%}
+              </button>
+            {%- else -%}
+              <span aria-hidden="true"></span>
+            {%- endif -%}
+            {%- if s.enable_sorting -%}
+              <label class="coll__sort">
+                <span class="coll__sort-label">{{ 'collections.sort_by' | t }}</span>
+                <select class="select select--sm coll__sort-select" name="sort_by" form="FacetsForm" data-facet-input>
+                  {%- for option in collection.sort_options -%}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="coll__body">
+          <form id="FacetsForm" class="coll__filters-form" action="{{ collection.url }}" method="get" data-facets-form{% unless show_filters %} hidden{% endunless %}>
+            {%- if collection.sort_by != blank and s.enable_sorting == false -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+            {%- if show_filters and s.filter_layout != 'bar' -%}
+              <aside class="filters color-{{ s.filter_scheme }}" id="FilterDrawer" data-filter-panel aria-label="{{ 'collections.filters' | t }}">
+                <div class="filters__head">
+                  {%- assign filter_heading = s.filter_heading -%}{%- if filter_heading == blank -%}{%- assign filter_heading = 'collections.refine' | t -%}{%- endif -%}
+                  <h2 class="filters__title">{{ filter_heading | escape }}</h2>
+                  {%- if has_active -%}<a class="filters__clear" href="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}">{{ 'collections.clear_all' | t }}</a>{%- endif -%}
+                  <button class="icon-btn filters__close" type="button" data-filter-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 20 %}</button>
+                </div>
+                {%- for filter in collection.filters -%}
+                  {%- liquid
+                    assign is_open = false
+                    if forloop.index <= s.open_filters or filter.active_values.size > 0
+                      assign is_open = true
+                    endif
+                  -%}
+                  <details class="filter"{% if is_open %} open{% endif %}>
+                    <summary class="filter__title">{{ filter.label | escape }}{%- if filter.active_values.size > 0 -%}<span class="filter__count">{{ filter.active_values.size }}</span>{%- endif -%}{% render 'icon', name: 'chevron-down', size: 16 %}</summary>
+                    <div class="filter__body">{%- render 'facet-values', filter: filter -%}</div>
+                  </details>
+                {%- endfor -%}
+                <div class="filters__foot">
+                  <a class="btn btn--outline btn--sm" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
+                  <button class="btn btn--solid btn--sm" type="submit">{{ 'collections.apply' | t }}</button>
+                </div>
+              </aside>
+            {%- endif -%}
+          </form>
+
+          <div class="coll__results" data-results>
+            {%- if has_active -%}
+              <ul class="active-filters" role="list">
+                {%- for filter in collection.filters -%}
+                  {%- for v in filter.active_values -%}
+                    <li><a class="chip chip--remove" href="{{ v.url_to_remove }}">{{ v.label | escape }}{% render 'icon', name: 'close', size: 12 %}<span class="visually-hidden">{{ 'collections.remove_filter' | t }}</span></a></li>
+                  {%- endfor -%}
+                  {%- if filter.type == 'price_range' -%}
+                    {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                      <li><a class="chip chip--remove" href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }}{% render 'icon', name: 'close', size: 12 %}<span class="visually-hidden">{{ 'collections.remove_filter' | t }}</span></a></li>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <li><a class="link-underline link-underline--plain" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a></li>
+              </ul>
+            {%- endif -%}
+
+            {%- if collection.products.size > 0 -%}
+              <ul class="product-grid" role="list" data-grid>
+                {%- for product in collection.products -%}
+                  {%- if promo and forloop.index == promo.settings.position and paginate.current_page == 1 -%}
+                    <li class="grid-promo grid-promo--{{ promo.settings.width }} color-{{ promo.settings.color_scheme }}" {{ promo.shopify_attributes }}>
+                      <div class="grid-promo__media">{%- render 'responsive-image', image: promo.settings.image, max: 1200, sizes: '(min-width: 990px) 60vw, 90vw', art: 'hiker', tone: 'sage' -%}</div>
+                      <div class="grid-promo__copy">
+                        {%- if promo.settings.kicker != blank -%}<p class="kicker">{{ promo.settings.kicker | escape }}</p>{%- endif -%}
+                        <h3 class="grid-promo__title">{{ promo.settings.heading | escape }}</h3>
+                        {%- if promo.settings.text != blank -%}<div class="rte">{{ promo.settings.text }}</div>{%- endif -%}
+                        {%- if promo.settings.link_label != blank -%}<a class="link-underline" href="{{ promo.settings.link | default: routes.collections_url }}">{{ promo.settings.link_label | escape }}</a>{%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                  {%- assign lazy = true -%}
+                  {%- if forloop.index <= 3 -%}{%- assign lazy = false -%}{%- endif -%}
+                  <li class="product-grid__item">
+                    {%- render 'product-card', product: product, style: s.card_style, ratio: s.image_ratio, show_vendor: s.show_vendor, show_quick_add: s.show_quick_add, lazy: lazy, section_id: section.id, sizes: '(min-width: 1100px) 26vw, (min-width: 750px) 33vw, 50vw' -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- render 'pagination', paginate: paginate, anchor: '#ProductGrid', load_more: s.load_more -%}
+            {%- else -%}
+              <div class="empty">
+                <div class="empty__art">{%- render 'gear-art', name: 'boot', tone: 'sage' -%}</div>
+                <h2 class="h3">{{ 'collections.empty_title' | t }}</h2>
+                <p>{{ 'collections.empty_text' | t }}</p>
+                <a class="btn btn--solid" href="{% if has_active %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{% if has_active %}{{ 'collections.clear' | t }}{% else %}{{ 'general.shop_all' | t }}{% endif %}</a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </facet-form>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "class": "section-main-collection",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Heading row" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Field collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the option below." },
+    {
+      "type": "select", "id": "title_source", "label": "When the heading is empty",
+      "options": [{ "value": "collection", "label": "Show the collection title" }, { "value": "none", "label": "Show no heading" }],
+      "default": "none"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 36, "step": 3, "default": 12 },
+    { "type": "range", "id": "columns", "label": "Products per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "select", "id": "columns_mobile", "label": "Products per row (mobile)",
+      "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }],
+      "default": "2"
+    },
+    { "type": "checkbox", "id": "load_more", "label": "Show 'Load more' button", "default": true, "info": "Numbered pages stay available for search engines." },
+    { "type": "header", "content": "Filters & sorting" },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true, "info": "Set up filters (availability, price, product type, vendor, size, colour, metafields such as activity or terrain) in the Shopify Search & Discovery app." },
+    {
+      "type": "select", "id": "filter_layout", "label": "Filter layout",
+      "options": [{ "value": "sidebar", "label": "Sidebar on desktop, drawer on mobile (Canva)" }, { "value": "drawer", "label": "Drawer on all screens" }, { "value": "bar", "label": "Dropdown bar" }],
+      "default": "sidebar"
+    },
+    { "type": "text", "id": "filter_heading", "label": "Filter panel heading", "default": "Refine" },
+    { "type": "range", "id": "open_filters", "label": "Filter groups open by default", "min": 0, "max": 8, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "Product cards" },
+    {
+      "type": "select", "id": "card_style", "label": "Card style",
+      "options": [{ "value": "field", "label": "Field (badge, rating, colour dots, Quick add)" }, { "value": "trail", "label": "Trail (image stage, full-width Add to cart)" }, { "value": "kit", "label": "Kit (tile with + button)" }, { "value": "compact", "label": "Compact" }],
+      "default": "field"
+    },
+    {
+      "type": "select", "id": "image_ratio", "label": "Image ratio",
+      "options": [{ "value": "portrait", "label": "Portrait 4:5" }, { "value": "square", "label": "Square" }, { "value": "landscape", "label": "Landscape 5:4" }],
+      "default": "portrait"
+    },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true },
+    { "type": "color_scheme", "id": "filter_scheme", "label": "Filter panel color scheme", "default": "scheme-2" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "tab", "name": "Category link",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty for 'All'." },
+        { "type": "text", "id": "label", "label": "Label", "default": "All" }
+      ]
+    },
+    {
+      "type": "promo", "name": "Promo tile in grid", "limit": 1,
+      "settings": [
+        { "type": "range", "id": "position", "label": "Show before product", "min": 2, "max": 12, "step": 1, "default": 7 },
+        { "type": "select", "id": "width", "label": "Width", "options": [{ "value": "full", "label": "Full row banner" }, { "value": "half", "label": "Two columns" }], "default": "full" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Layering guide" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Start light. Add warmth. Keep moving." },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>How to build a system that handles sun, wind and rain without stopping to change.</p>" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the guide" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
+      ]
+    }
+  ]
+}
+{% endschema %}

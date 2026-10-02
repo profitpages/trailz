@@ -1,0 +1,178 @@
+{%- comment -%} Product details accordion — rows read product metafields where chosen; empty rows hide. {%- endcomment -%}
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section section--tight color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <div class="faq faq--side">
+      <header class="sec-head">
+        <div class="sec-head__main">
+          {%- if s.kicker != blank -%}<p class="kicker kicker--accent">{{ s.kicker | escape }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+        </div>
+      </header>
+      <div class="accordion-list">
+        {%- for block in section.blocks -%}
+          {%- render 'detail-row', block: block, product: product, compact: false -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product details",
+  "class": "section-product-details",
+  "max_blocks": 12,
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Every last detail"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Details"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Content source",
+          "options": [
+            {
+              "value": "description",
+              "label": "Product description"
+            },
+            {
+              "value": "features",
+              "label": "Metafield: custom.features"
+            },
+            {
+              "value": "specs",
+              "label": "Specifications (outdoor metafields)"
+            },
+            {
+              "value": "materials",
+              "label": "Metafields: material + care"
+            },
+            {
+              "value": "care",
+              "label": "Metafield: custom.care"
+            },
+            {
+              "value": "warranty",
+              "label": "Metafield: custom.warranty"
+            },
+            {
+              "value": "shipping_policy",
+              "label": "Store shipping policy"
+            },
+            {
+              "value": "refund_policy",
+              "label": "Store refund policy"
+            },
+            {
+              "value": "custom",
+              "label": "Text below"
+            }
+          ],
+          "default": "description"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "info": "Shown when the selected source is empty, or when the source is 'Text below'."
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Content from page"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Details",
+            "source": "description",
+            "open": true
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Features",
+            "source": "features"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Specifications",
+            "source": "specs"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Materials & care",
+            "source": "materials"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Warranty",
+            "source": "warranty"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Shipping & returns",
+            "source": "shipping_policy"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

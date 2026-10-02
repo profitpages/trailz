@@ -1,0 +1,272 @@
+accordion-care-copy | 100% recycled nylon face fabric with a PFAS-free durable water-repellent finish. Machine wash cold, rinse twice, and tumble dry low to reactivate the weatherproof finish. | #a8ada2 | sz16.0
+accordion-care-title | Materials & care | #eef0ea | sz16.0
+accordion-details-copy | 20,000 mm waterproof protection, fully seam-taped construction, articulated sleeves, a helmet-compatible hood, and two high-set hand pockets that stay accessible under a pack hipbelt. | #a8ada2 | sz16.0
+accordion-details-title | Details | #eef0ea | sz16.0
+accordion-shipping-copy | Orders leave our trailhead within 1–2 business days. Return unworn gear within 30 days, or contact our field team if the fit needs another look. | #a8ada2 | sz16.0
+accordion-shipping-title | Shipping & returns | #eef0ea | sz16.0
+accordion-warranty-copy | Every StormShell is covered by our Trailz lifetime workmanship warranty. If a stitch, zip, or seam lets you down, we will make it right. | #a8ada2 | sz16.0
+accordion-warranty-title | Warranty | #eef0ea | sz16.0
+account-control |  | #f7f5ef
+add-cart-button | Add to cart | #2f493c,#eef0ea | sz16.0
+announcement-bar |  | #20352a
+announcement-copy | Field tested in weather worth talking about — free shipping on adventure-ready orders | sz11.0
+announcement-text | Free shipping on adventure-ready orders over ₹5,000 | #f7f5ef | sz16.0
+availability-title | Ready to ship | #b9d5aa | sz16.0
+brand-name | TRAILZ | #f3f1ea | sz26.0
+breadcrumb-current | StormShell Jacket | #eef0ea | sz16.0
+breadcrumb-home | Home | #a8ada2 | sz16.0
+breadcrumb-outerwear | Outerwear | #a8ada2 | sz16.0
+breadcrumb-shop | Shop | #a8ada2 | sz16.0
+buy-confirm-button | Back to the trail | #2f493c,#eef0ea | sz16.0
+buy-confirm-copy | Your StormShell is reserved in your trail kit. Continue to secure checkout whenever you are ready to head out. | #a8ada2 | sz16.0
+buy-confirm-title | Ready when you are. | #eef0ea | sz24.0
+buy-now-button | Buy it now | #eef0ea | sz16.0
+cart-close-button |  | #e1e2dc,#171b18
+cart-continue-button | Continue exploring | #2f493c,#eef0ea | sz16.0
+cart-control |  | #f7f5ef
+cart-drawer-title | Your trail kit | #eef0ea | sz24.0
+cart-empty | Your kit is still open terrain. | #657067 | sz16.0
+cart-empty-text | Your bag is waiting for the next trail. | #60675f | sz14.0
+cart-heading | Your bag | #171a18 | sz24.0
+cart-title | Your field kit | #171b18 | sz24.0
+cart-total-label | Estimated total | #a8ada2 | sz16.0
+category-camp-card |  | #20352a
+category-camp-image |  | IMG https://images.pexels.com/photos/9002488/pexels-photo-9002488.jpeg
+category-camp-label | Camp | #ffffff | sz16.0
+category-climb-card |  | #20352a
+category-climb-image |  | IMG https://images.pexels.com/photos/30408284/pexels-photo-30408284.jpeg
+category-climb-label | Climb | #ffffff | sz16.0
+category-everyday-card |  | #20352a
+category-everyday-image |  | IMG https://images.pexels.com/photos/5993936/pexels-photo-5993936.jpeg
+category-everyday-label | Everyday Adventure | #ffffff | sz16.0
+category-eyebrow | Choose your terrain | #657067 | sz16.0
+category-hike-card |  | #20352a
+category-hike-image |  | IMG https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg?auto=compress&cs=tinysrgb&w=800
+category-hike-label | Hike | #ffffff | sz16.0
+category-title | Start where the trail leads | #171b18 | sz24.0
+checkout-button | Checkout securely | #20352a,#ffffff | sz16.0
+collection-hero |  | #242925
+collection-kicker | Field collection / 08 | #667066 | sz16.0
+collection-title | Made for the in-between. | #171a18 | sz24.0
+colour-label | Colour | #a8ada2 | sz16.0
+crumb-current | Outerwear | #171a18 | sz16.0
+crumb-home | Home | #60675f | sz16.0
+crumb-shop | Shop | #60675f | sz16.0
+drawer-heading | Filters | #171a18 | sz24.0
+editorial-copy | Durable materials. Considered design. A smaller footprint in the places that give us perspective. | #d4d7cf | sz16.0
+editorial-eyebrow | Trailz standard | #c4c8bd | sz16.0
+editorial-image |  | IMG https://images.pexels.com/photos/8985295/pexels-photo-8985295.jpeg
+editorial-kicker | Made for the in-between | #efae76 | sz16.0
+editorial-link | Our approach to responsible adventure | #f7f5ef | sz16.0
+editorial-panel |  | #20352a
+editorial-strip |  | #242925
+editorial-title | Go farther, stay grounded | #f7f5ef | sz24.0
+feature-breathable-copy | Moves moisture out when the pace picks up. | #a8ada2 | sz16.0
+feature-breathable-title | Breathable | #eef0ea | sz24.0
+feature-packable-copy | Packs down small enough to disappear in your day pack. | #a8ada2 | sz16.0
+feature-packable-title | Packable | #eef0ea | sz24.0
+feature-waterproof-copy | 20K membrane and fully sealed seams keep the weather outside. | #a8ada2 | sz16.0
+feature-waterproof-title | Waterproof | #eef0ea | sz24.0
+feature-windproof-copy | A quiet barrier against exposed passes and cold gusts. | #a8ada2 | sz16.0
+feature-windproof-title | Windproof | #eef0ea | sz24.0
+filter-button-text | Filter | #171a18 | sz16.0
+filter-heading | Refine | #171a18 | sz19.0
+fit-note | Regular fit. Built to layer comfortably over a fleece or insulated midlayer. | #a8ada2 | sz16.0
+fleece-badge | New | #f3f1ea,#171a18 | sz16.0
+fleece-desc | Warmth without weight | #60675f | sz16.0
+fleece-image |  | IMG https://images.pexels.com/photos/6342786/pexels-photo-6342786.jpeg?auto=compress&cs=tinysrgb&w=800
+fleece-name | Cloud Fleece Pullover | #171a18 | sz19.0
+fleece-price | $139 | #171a18 | sz16.0
+fleece-rating | ★★★★★ 4.8 | #60675f | sz16.0
+footer-brand | TRAILZ | #f3f1ea | sz16.0
+footer-copy | Technical equipment for days shaped by weather, distance and good judgement. | #c5c9c1 | sz14.0
+footer-copyright | © 2026 Trailz Outdoor Co. | #70776e | sz16.0
+footer-field-copy | Thoughtful equipment, field notes, and stories from the trail — made for changing conditions. | #a8ada2 | sz16.0
+footer-field-heading | Field notes | #f3f1ea | sz24.0
+footer-field-title | From the field | #eef0ea | sz24.0
+footer-help-heading | Support | #f3f1ea | sz24.0
+footer-help-link-one | Shipping & returns | #a8ada2 | sz16.0
+footer-help-link-two | Care guide | #a8ada2 | sz16.0
+footer-help-title | Field support | #eef0ea | sz24.0
+footer-intro | Purpose-built field gear for the places where the forecast is only a suggestion. | #a8ada2 | sz16.0
+footer-location | Made for weather | #aaa99f | sz16.0
+footer-made-for | Built for the long way round | #70776e | sz16.0
+footer-section |  | #101512
+footer-shop-heading | Shop | #f7f5ef | sz24.0
+footer-shop-link-one | New arrivals | #d4d7cf | sz16.0
+footer-shop-link-two | All collections | #d4d7cf | sz16.0
+footer-shop-title | Shop | #eef0ea | sz24.0
+footer-social-heading | Follow the trail | #f7f5ef | sz24.0
+footer-social-link-one | Instagram | #d4d7cf | sz16.0
+footer-social-link-two | Journal | #d4d7cf | sz16.0
+footer-statement | Equipment for people who keep going when the weather changes. | #d4d7cf | sz16.0
+footer-support-heading | Support | #f7f5ef | sz24.0
+footer-support-link-one | Shipping & returns | #d4d7cf | sz16.0
+footer-support-link-two | Contact the team | #d4d7cf | sz16.0
+footer-wordmark | Trailz | #f7f5ef | sz16.0
+gallery-image-note | Basalt / Alpine field test | #eef0ea | sz16.0
+hero-action | Explore the collection | #f3f1ea | sz16.0
+hero-copy | Technical gear for changing weather, longer trails and the quiet hours between. | #e8e9e4 | sz16.0
+hero-eyebrow | Made for weather systems | #e1e2dc | sz16.0
+hero-image |  | IMG https://images.pexels.com/photos/11948806/pexels-photo-11948806.jpeg
+hero-primary-cta | Shop the collection | #cd5b32,#ffffff | sz16.0
+hero-secondary-cta | Explore the story | #f7f5ef | sz16.0
+hero-title | Built for the wild | #f7f5ef | sz32.0
+journal-camp-image |  | IMG https://images.pexels.com/photos/12913674/pexels-photo-12913674.jpeg
+journal-camp-link | Read field note | #171b18 | sz16.0
+journal-camp-tag | Camp craft | #657067 | sz16.0
+journal-camp-title | How to build a better camp | #171b18 | sz19.0
+journal-eyebrow | Field notes | #657067 | sz16.0
+journal-title | Stories from outside | #171b18 | sz24.0
+journal-trace-image |  | IMG https://images.pexels.com/photos/6046661/pexels-photo-6046661.jpeg
+journal-trace-link | Read field note | #171b18 | sz16.0
+journal-trace-tag | Responsibility | #657067 | sz16.0
+journal-trace-title | Leave no trace, take more with you | #171b18 | sz19.0
+journal-weather-image |  | IMG https://images.pexels.com/photos/27033008/pexels-photo-27033008.jpeg
+journal-weather-link | Read field note | #171b18 | sz16.0
+journal-weather-tag | Skills | #657067 | sz16.0
+journal-weather-title | Reading the weather before it reads you | #171b18 | sz19.0
+menu-control |  | #f7f5ef
+merino-desc | Naturally breathable base | #60675f | sz16.0
+merino-image |  | IMG https://images.pexels.com/photos/34501796/pexels-photo-34501796.jpeg?auto=compress&cs=tinysrgb&w=800
+merino-name | Trailhead Merino Layer | #171a18 | sz19.0
+merino-price | $119 | #171a18 | sz16.0
+merino-rating | ★★★★★ 4.7 | #60675f | sz16.0
+mobile-about-link | About | #f7f5ef | sz16.0
+mobile-collections-link | Collections | #f7f5ef | sz16.0
+mobile-journal-link | Journal | #f7f5ef | sz16.0
+mobile-shop-link | Shop | #f7f5ef | sz16.0
+nav-about | About | #f7f5ef | sz16.0
+nav-collections | Collections | #f7f5ef | sz16.0
+nav-journal | Journal | #f7f5ef | sz16.0
+nav-new | New arrivals | #f3f1ea | sz16.0
+nav-shop | Shop | #f7f5ef | sz16.0
+newsletter-button | Join the dispatch | #cd5b32,#ffffff | sz16.0
+newsletter-copy | New field gear, route notes and stories worth carrying. Delivered occasionally, never loudly. | #e1e2dc | sz16.0
+newsletter-eyebrow | The Trailz dispatch | #d4d7cf | sz16.0
+newsletter-image |  | IMG https://images.pexels.com/photos/11089921/pexels-photo-11089921.jpeg
+newsletter-input | Your email address | #ffffff | sz16.0
+newsletter-label | Email address | #f7f5ef | sz16.0
+newsletter-section |  | #d8dbd3
+newsletter-success | You’re on the list. We’ll see you out there. | #e88757 | sz16.0
+newsletter-title | Meet us beyond the trailhead | #f7f5ef | sz24.0
+no-results | No gear found for this search. Try another route. | #657067 | sz16.0
+parka-badge | Best seller | #f3f1ea,#171a18 | sz16.0
+parka-desc | Deep-winter expedition warmth | #60675f | sz16.0
+parka-image |  | IMG https://images.pexels.com/photos/30592378/pexels-photo-30592378.jpeg?auto=compress&cs=tinysrgb&w=800
+parka-name | Summit Insulated Parka | #171a18 | sz19.0
+parka-price | $349 | #171a18 | sz16.0
+parka-rating | ★★★★★ 4.9 | #60675f | sz16.0
+price-label | Field price | #a8ada2 | sz16.0
+product-description | A three-layer refuge for exposed ridgelines, wet camps, and the long way back. The StormShell pairs uncompromising storm protection with the quiet, easy movement of a favourite layer. | #d9ddd4 | sz16.0
+product-hero-image |  | IMG https://images.pexels.com/photos/4761866/pexels-photo-4761866.jpeg?auto=compress&cs=tinysrgb&w=1280
+product-kicker | Technical outerwear / 2026 | #efae76 | sz16.0
+product-mug-add | Add to cart | #20352a,#ffffff | sz16.0
+product-mug-card |  | #dedfd8
+product-mug-description | Insulated steel, 350 ml | #657067 | sz16.0
+product-mug-favourite |  | #f7f5ef,#171b18
+product-mug-image |  | IMG https://images.pexels.com/photos/11657710/pexels-photo-11657710.jpeg
+product-mug-name | Ember Camp Mug | #171b18 | sz19.0
+product-mug-price | ₹420 | #171b18 | sz16.0
+product-pack-add | Add to cart | #20352a,#ffffff | sz16.0
+product-pack-card |  | #dedfd8
+product-pack-description | 38L expedition carry | #657067 | sz16.0
+product-pack-favourite |  | #f7f5ef,#171b18
+product-pack-image |  | IMG https://images.pexels.com/photos/5202030/pexels-photo-5202030.jpeg
+product-pack-name | Ridge Trail Pack | #171b18 | sz19.0
+product-pack-price | ₹1,290 | #171b18 | sz16.0
+product-shell-add | Add to cart | #20352a,#ffffff | sz16.0
+product-shell-card |  | #dedfd8
+product-shell-description | 3L weatherproof layer | #657067 | sz16.0
+product-shell-favourite |  | #f7f5ef,#171b18
+product-shell-image |  | IMG https://images.pexels.com/photos/15064135/pexels-photo-15064135.jpeg
+product-shell-name | Storm Shell | #171b18 | sz19.0
+product-shell-price | ₹1,890 | #171b18 | sz16.0
+product-tent-add | Add to cart | #20352a,#ffffff | sz16.0
+product-tent-card |  | #dedfd8
+product-tent-description | Two-person all-season shelter | #657067 | sz16.0
+product-tent-favourite |  | #f7f5ef,#171b18
+product-tent-image |  | IMG https://images.pexels.com/photos/27524826/pexels-photo-27524826.jpeg
+product-tent-name | Alpine Tent | #171b18 | sz19.0
+product-tent-price | ₹3,490 | #171b18 | sz16.0
+product-thumb-back-image |  | IMG https://images.pexels.com/photos/18714716/pexels-photo-18714716.jpeg?auto=compress&cs=tinysrgb&w=400
+product-thumb-fabric-image |  | IMG https://images.pexels.com/photos/18714714/pexels-photo-18714714.jpeg?auto=compress&cs=tinysrgb&w=400
+product-thumb-front-image |  | IMG https://images.pexels.com/photos/12581576/pexels-photo-12581576.jpeg?auto=compress&cs=tinysrgb&w=400
+product-thumb-main |  | IMG https://images.pexels.com/photos/4761866/pexels-photo-4761866.jpeg?auto=compress&cs=tinysrgb&w=400
+product-title | The StormShell Jacket | #eef0ea | sz32.0
+rainline-badge | New | #f3f1ea,#171a18 | sz16.0
+rainline-desc | Packable storm cover | #60675f | sz16.0
+rainline-image |  | IMG https://images.pexels.com/photos/16239802/pexels-photo-16239802.jpeg?auto=compress&cs=tinysrgb&w=800
+rainline-name | Rainline Overtrouser | #171a18 | sz19.0
+rainline-price | $129 | #171a18 | sz16.0
+rainline-rating | ★★★★★ 4.6 | #60675f | sz16.0
+related-kicker | Complete the kit | #efae76 | sz16.0
+related-mug-category | Camp kitchen | #a8ada2 | sz16.0
+related-mug-image |  | IMG https://images.pexels.com/photos/8341844/pexels-photo-8341844.jpeg?auto=compress&cs=tinysrgb&w=800
+related-mug-name | Cloudbreak Camp Mug | #eef0ea | sz19.0
+related-mug-price | ₹1,890 | #d9ddd4 | sz16.0
+related-note | Recently considered by fellow trail dwellers | #a8ada2 | sz16.0
+related-pack-category | Carry system | #a8ada2 | sz16.0
+related-pack-image |  | IMG https://images.pexels.com/photos/16402579/pexels-photo-16402579.jpeg?auto=compress&cs=tinysrgb&w=800
+related-pack-name | Alpine Trail Pack | #eef0ea | sz19.0
+related-pack-price | ₹11,900 | #d9ddd4 | sz16.0
+related-tent-category | Shelter | #a8ada2 | sz16.0
+related-tent-image |  | IMG https://images.pexels.com/photos/18097113/pexels-photo-18097113.jpeg?auto=compress&cs=tinysrgb&w=800
+related-tent-name | RidgeLine Tent | #eef0ea | sz19.0
+related-tent-price | ₹32,900 | #d9ddd4 | sz16.0
+related-title | You may also like | #eef0ea | sz24.0
+review-count | 142 trail reviews | #a8ada2 | sz16.0
+review-rating | 4.9 | #eef0ea | sz16.0
+ridge-badge | New | #f3f1ea,#171a18 | sz16.0
+ridge-desc | Ultralight wind defence | #60675f | sz16.0
+ridge-image |  | IMG https://images.pexels.com/photos/37171563/pexels-photo-37171563.jpeg?auto=compress&cs=tinysrgb&w=800
+ridge-name | Ridge Windbreaker | #171a18 | sz19.0
+ridge-price | $179 | #171a18 | sz16.0
+ridge-rating | ★★★★★ 4.7 | #60675f | sz16.0
+search-close-button |  | #e1e2dc,#171b18
+search-control |  | #f7f5ef
+search-input | Search jackets, tents, packs… | #ffffff,#171b18 | sz16.0
+search-label | Search products | #171b18 | sz16.0
+search-title | Search the field collection | #171b18 | sz24.0
+secure-note | Secure checkout, tracked delivery, and a 30-day field-test return window. | #a8ada2 | sz16.0
+service-one-copy | On adventure-ready orders over $150. | #60675f | sz14.0
+service-one-title | Free shipping | #171a18 | sz24.0
+service-three-copy | Made to be used hard, then used again. | #60675f | sz14.0
+service-three-title | Field-tested warranty | #171a18 | sz24.0
+service-two-copy | Try the fit. Take your time deciding. | #60675f | sz14.0
+service-two-title | 30-day returns | #171a18 | sz24.0
+shipping-note | Free shipping on adventure-ready orders | #a8ada2 | sz16.0
+shop-eyebrow | The field collection | #657067 | sz16.0
+shop-note | Four essential pieces shaped by hard weather, mountain mileage and campfire mornings. | #59615a | sz16.0
+shop-title | Gear with a reason to exist | #171b18 | sz24.0
+site-footer |  | #171a18,#f3f1ea
+site-header |  | #171a18,#f3f1ea
+size-guide-button | Size guide | #d9ddd4 | sz16.0
+size-guide-copy | Measurements are garment dimensions. For a layering-ready fit, compare against a jacket you already trust. | #a8ada2 | sz16.0
+size-guide-kicker | Find your fit | #efae76 | sz16.0
+size-guide-title | StormShell size guide | #eef0ea | sz24.0
+size-label | Select size | #a8ada2 | sz16.0
+softshell-badge | New | #f3f1ea,#171a18 | sz16.0
+softshell-desc | Stretch protection for exposed ground | #60675f | sz16.0
+softshell-image |  | IMG https://images.pexels.com/photos/17607986/pexels-photo-17607986.jpeg?auto=compress&cs=tinysrgb&w=800
+softshell-name | Breaker Softshell | #171a18 | sz19.0
+softshell-price | $219 | #171a18 | sz16.0
+softshell-rating | ★★★★★ 4.8 | #60675f | sz16.0
+sort-label | Sort by | #455046 | sz16.0
+stormshell-badge | Best seller | #f3f1ea,#171a18 | sz16.0
+stormshell-desc | 3-layer alpine shell | #60675f | sz16.0
+stormshell-image |  | IMG https://images.pexels.com/photos/15064135/pexels-photo-15064135.jpeg?auto=compress&cs=tinysrgb&w=800
+stormshell-name | The StormShell Jacket | #171a18 | sz19.0
+stormshell-price | $249 | #171a18 | sz16.0
+stormshell-rating | ★★★★★ 4.9 | #60675f | sz16.0
+subtotal-label | Subtotal | #171b18 | sz16.0
+toast-message | Added to your field kit. | #20352a,#f7f5ef | sz16.0
+vest-desc | Core warmth, free movement | #60675f | sz16.0
+vest-image |  | IMG https://images.pexels.com/photos/31896890/pexels-photo-31896890.jpeg?auto=compress&cs=tinysrgb&w=800
+vest-name | Alpine Down Vest | #171a18 | sz19.0
+vest-price | $189 | #171a18 | sz16.0
+vest-rating | ★★★★★ 4.8 | #60675f,#000000,#ffffff | sz16.0
+weather-editorial-image |  | IMG https://images.pexels.com/photos/19367245/pexels-photo-19367245.jpeg?auto=compress&cs=tinysrgb&w=128
+wordmark | Trailz | IMG https://canva-hosted-embed.com/codelet/DP_480d60ec37cf405cad73a9f94d7dc447/cm3753032v7r7npn | #f7f5ef,#161a18 | sz16.0
+zoom-button |  | #161a18,#eef0ea
+zoom-button-label | Zoom | IMG https://canva-hosted-embed.com/codelet/DP_2419d0ec83834e8cb40649f250acf875/cm37j0wbs8hya9qf | #f3f1ea | sz16.0

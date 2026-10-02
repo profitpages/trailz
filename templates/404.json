@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "Off the map.",
+        "text": "<p>Looks like this trail ends here. Let's get you back on track.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "best": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "While you are here",
+        "heading": "Gear with a reason to exist",
+        "link_label": "",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "columns_mobile": "2",
+        "panel": false,
+        "color_scheme": "scheme-1",
+        "card_style": "trail",
+        "image_ratio": "portrait",
+        "show_vendor": false,
+        "show_rating": true,
+        "show_badges": true,
+        "show_quick_add": true,
+        "show_secondary": true,
+        "text_position": "below"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "best"
+  ]
+}

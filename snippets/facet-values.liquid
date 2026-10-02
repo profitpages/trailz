@@ -1,0 +1,33 @@
+{%- comment -%}
+  Values for one Shopify filter (Search & Discovery): price range inputs, swatches or checkboxes.
+  Used by the sidebar/drawer and the dropdown bar so the markup lives in one place.
+  Usage: {% render 'facet-values', filter: filter, form: 'FacetsForm' %}  (form is only needed outside the <form>)
+{%- endcomment -%}
+{%- case filter.type -%}
+  {%- when 'price_range' -%}
+    <div class="filter__price">
+      <label><span>{{ 'collections.from' | t }}</span><input class="input input--sm" type="number" inputmode="decimal" min="0"{% if form %} form="{{ form }}"{% endif %} name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}" placeholder="0" data-facet-input></label>
+      <label><span>{{ 'collections.to' | t }}</span><input class="input input--sm" type="number" inputmode="decimal" min="0"{% if form %} form="{{ form }}"{% endif %} name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" data-facet-input></label>
+    </div>
+  {%- else -%}
+    <ul class="filter__options{% if filter.presentation == 'swatch' %} filter__options--swatch{% endif %}" role="list">
+      {%- for value in filter.values -%}
+        {%- assign disabled = false -%}
+        {%- if value.count == 0 and value.active == false -%}{%- assign disabled = true -%}{%- endif -%}
+        <li>
+          <label class="check{% if disabled %} is-disabled{% endif %}">
+            <input type="checkbox"{% if form %} form="{{ form }}"{% endif %} name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if disabled %} disabled{% endif %} data-facet-input>
+            {%- if filter.presentation == 'swatch' and value.swatch.color -%}
+              <span class="swatch" style="--swatch: {{ value.swatch.color }};" aria-hidden="true"></span>
+            {%- elsif filter.presentation == 'swatch' and value.swatch.image -%}
+              <span class="swatch" style="--swatch: url({{ value.swatch.image | image_url: width: 60 }}) center / cover;" aria-hidden="true"></span>
+            {%- else -%}
+              <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 12 %}</span>
+            {%- endif -%}
+            <span class="check__label">{{ value.label | escape }}</span>
+            <span class="check__n"><span class="visually-hidden">(</span>{{ value.count }}<span class="visually-hidden">)</span></span>
+          </label>
+        </li>
+      {%- endfor -%}
+    </ul>
+{%- endcase -%}

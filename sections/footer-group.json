@@ -1,0 +1,49 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "support": {
+          "type": "menu",
+          "settings": {
+            "heading": "Support",
+            "menu": "support"
+          }
+        },
+        "social": {
+          "type": "social",
+          "settings": {
+            "heading": "Follow the trail"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "support",
+        "social"
+      ],
+      "settings": {
+        "color_scheme": "scheme-8",
+        "blurb": "<p>Equipment for people who keep going when the weather changes.</p>",
+        "show_social": false,
+        "copyright": "",
+        "tagline": "Built for the long way round",
+        "show_policies": true,
+        "show_payment": true,
+        "show_localization": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "layout": "cover",
+        "image_position": "center center",
+        "mobile_image_position": "center center",
+        "overlay_style": "side",
+        "overlay": 85,
+        "contours": false,
+        "eyebrow": "Made for weather systems",
+        "eyebrow_style": "text",
+        "heading": "Built for the wild",
+        "text": "<p>Technical gear for changing weather, longer trails and the quiet hours between.</p>",
+        "button_label": "Shop the collection",
+        "button_link": "shopify://collections/all",
+        "button_style": "accent",
+        "button2_label": "Explore the story",
+        "button2_link": "",
+        "content_position": "bottom-left",
+        "text_align": "left",
+        "height": "full",
+        "animate": true,
+        "seal_text": "",
+        "seal_icon": "compass",
+        "color_scheme": "scheme-5"
+      }
+    },
+    "field_collection": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "The field collection",
+        "heading": "Gear with a reason to exist",
+        "text": "<p>Four essential pieces shaped by hard weather, mountain mileage and campfire mornings.</p>",
+        "text_position": "side",
+        "link_label": "",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "columns_mobile": "2",
+        "panel": false,
+        "color_scheme": "scheme-1",
+        "card_style": "trail",
+        "image_ratio": "portrait",
+        "show_vendor": false,
+        "show_rating": true,
+        "show_badges": true,
+        "show_quick_add": true,
+        "show_secondary": true
+      }
+    },
+    "standard": {
+      "type": "story",
+      "blocks": {
+        "kicker": { "type": "kicker", "settings": { "text": "Trailz standard", "accent": false } },
+        "heading": { "type": "heading", "settings": { "heading": "Go farther, stay grounded", "size": "lg" } },
+        "text": { "type": "text", "settings": { "text": "<p>Durable materials. Considered design. A smaller footprint in the places that give us perspective.</p>" } },
+        "link": { "type": "button", "settings": { "label": "Our approach to responsible adventure", "link": "", "style": "text" } }
+      },
+      "block_order": ["kicker", "heading", "text", "link"],
+      "settings": {
+        "layout": "band",
+        "image_right": false,
+        "min_height": 420,
+        "overlay": 60,
+        "caption": "",
+        "art": "mountains",
+        "texture": false,
+        "flush_top": true,
+        "color_scheme": "scheme-1",
+        "panel_scheme": "scheme-6"
+      }
+    },
+    "terrain": {
+      "type": "collection-tiles",
+      "blocks": {
+        "camp": { "type": "tile", "settings": { "label": "Camp", "text": "" } },
+        "hike": { "type": "tile", "settings": { "label": "Hike", "text": "" } },
+        "climb": { "type": "tile", "settings": { "label": "Climb", "text": "" } },
+        "everyday": { "type": "tile", "settings": { "label": "Everyday Adventure", "text": "" } }
+      },
+      "block_order": ["camp", "hike", "climb", "everyday"],
+      "settings": {
+        "kicker": "Choose your terrain",
+        "heading": "Start where the trail leads",
+        "link_label": "",
+        "columns": 4,
+        "shape": "portrait",
+        "show_count": false,
+        "texture": false,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "field_notes": {
+      "type": "blog-posts",
+      "settings": {
+        "kicker": "Field notes",
+        "heading": "Stories from outside",
+        "link_label": "",
+        "read_label": "Read field note",
+        "show_excerpt": false,
+        "limit": 3,
+        "show_date": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "dispatch": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "cover",
+        "image_opacity": 30,
+        "overlay": 65,
+        "kicker": "The Trailz dispatch",
+        "heading": "Meet us beyond the trailhead",
+        "text": "<p>New field gear, route notes and stories worth carrying. Delivered occasionally, never loudly.</p>",
+        "placeholder": "Your email address",
+        "button_label": "Join the dispatch",
+        "success": "You’re on the list. We’ll see you out there.",
+        "consent": "",
+        "decor": false,
+        "color_scheme": "scheme-5",
+        "section_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["hero", "field_collection", "standard", "terrain", "field_notes", "dispatch"]
+}

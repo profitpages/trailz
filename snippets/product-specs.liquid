@@ -1,0 +1,45 @@
+{%- comment -%}
+  Outdoor specifications read from optional product metafields (namespace "custom").
+  A row only renders when the product has a value, so gear with no data shows nothing.
+  Supported keys: weight, dimensions, packed_size, capacity, material, waterproof_rating, temperature_rating,
+  activity, terrain, season, durability. Any metafield type works (text, number, weight, dimension, volume, lists).
+  Usage: {% render 'product-specs', product: product, layout: 'list' | 'grid', heading: 'Specifications', keys: 'weight,material' %}
+{%- endcomment -%}
+{%- liquid
+  assign spec_keys = keys | default: 'weight,dimensions,packed_size,capacity,material,waterproof_rating,temperature_rating,activity,terrain,season,durability' | split: ','
+  assign spec_icons = 'weight:weight,dimensions:ruler,packed_size:package,capacity:backpack,material:layers,waterproof_rating:rain,temperature_rating:thermometer,activity:route,terrain:mountain,season:compass,durability:shield' | split: ','
+  assign spec_count = 0
+  for k in spec_keys
+    assign key = k | strip
+    if product.metafields.custom[key] != blank
+      assign spec_count = spec_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if spec_count > 0 -%}
+  <div class="specs-block specs-block--{{ layout | default: 'list' }}">
+    {%- if heading != blank -%}<p class="small-label specs-block__title">{{ heading | escape }}</p>{%- endif -%}
+    <dl class="{% if layout == 'grid' %}specs{% else %}spec-list{% endif %}" style="--cols: {{ spec_count | at_most: 4 }};">
+      {%- for k in spec_keys -%}
+        {%- assign key = k | strip -%}
+        {%- assign mf = product.metafields.custom[key] -%}
+        {%- if mf != blank -%}
+          {%- liquid
+            assign icon = 'dot'
+            for pair in spec_icons
+              assign parts = pair | split: ':'
+              if parts[0] == key
+                assign icon = parts[1]
+              endif
+            endfor
+            assign label_key = 'products.specs.' | append: key
+          -%}
+          <div class="{% if layout == 'grid' %}spec{% else %}spec-list__row{% endif %}">
+            <dt class="{% if layout == 'grid' %}spec__label{% else %}spec-list__label{% endif %}">{%- render 'icon', name: icon, size: 16 -%}{{ label_key | t }}</dt>
+            <dd class="{% if layout == 'grid' %}spec__value{% else %}spec-list__value{% endif %}">{{ mf | metafield_text }}</dd>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </dl>
+  </div>
+{%- endif -%}

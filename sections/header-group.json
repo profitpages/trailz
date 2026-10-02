@@ -1,0 +1,57 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on adventure-ready orders over $150",
+            "link": "shopify://collections/all",
+            "icon": "none"
+          }
+        },
+        "a2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Field tested in weather worth talking about",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2"
+      ],
+      "settings": {
+        "enable": true,
+        "color_scheme": "scheme-6",
+        "caps": true,
+        "interval": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "logo_position": "left",
+        "nav_style": "plain",
+        "sticky": true,
+        "cart_style": "icon",
+        "show_search": true,
+        "show_account": true,
+        "show_wishlist": false,
+        "color_scheme": "scheme-5",
+        "menu_scheme": "scheme-5",
+        "sheet_note": "Free shipping on adventure-ready orders over $150."
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

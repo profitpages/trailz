@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+ <head><script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..pVsxmuGGO4sJAEXy.FqxlM3Bw2D04Nzy2xpb8P9Qk9ITWWAU4RBUw23aYlD5ZCXQ2vXqBfnOHuQ6-ROBzNq98EYbq_MetZOxPSSteLZZnSKrV51QwW7BfdW8mjPjNUHtsXFCAJPN6jR8spuEc0n1kgR3sBFH4vHO8hL1hYTFSWlbXkBmH5su6zkb1tQ0SSgNM_ulQ1V0-RP8_H9VOZppKPcpw4hUHbEMRWnp5kiWLOXucOntgMxcS7dhc6MYrOLqeKlMttzqx8bLO_C4Kw3_LVh8MSkuAaXxhYFfcWPUXueZ_RPbn6oq5xoWrDtswkDu0w-o2ACpJ2NpxieTery3r_qDgsQjIr-nj1sCAPEBo1-9w4cEZ4YlApG0zvk2Bq62IAM-pWSwDSZ8RC1_H_CjQObamdIfxk8CyKRrCWq78yE_GDkgH9bxOP7dOU5q3Alr2fQXgBaXEqer6jDHo3k-kqdw0_2tkmMvVdFn2D_RDd87LaShjUQ.0TVbZbXG8doYm-iUrGpVEg/telemetry_sdk.js?pin_id=c1d628dd61ecb41e993a76484ba63ed0"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trailz — Outerwear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171a18;
+      --ink-soft: #242925;
+      --moss: #31463a;
+      --moss-light: #627767;
+      --fog: #d8dbd3;
+      --stone: #aaa99f;
+      --bone: #f3f1ea;
+      --ember: #ca6645;
+      --line: rgba(243,241,234,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Work Sans", sans-serif; color: var(--ink); }
+    .editorial { font-family: "Fraunces", serif; }
+    .grain::before {
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.09; mix-blend-mode:soft-light;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+    }
+    .product-card { transition: transform .28s ease, box-shadow .28s ease; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(23,26,24,.12); }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .product-image { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .focus-ring:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+    .filter-check:checked + span { border-color: var(--moss); background: var(--moss); color: white; }
+    .filter-check:checked + span svg { display: block; }
+    .drawer-open { transform: translateX(0)!important; }
+    .fade-visible { opacity: 1!important; pointer-events: auto!important; }
+    .modal-visible { opacity: 1!important; pointer-events: auto!important; }
+    .modal-visible .modal-card { transform: translateY(0) scale(1)!important; }
+    .cart-visible { transform: translateX(0)!important; }
+    .toast-visible { opacity:1!important; transform:translateY(0)!important; }
+    @media (max-width: 767px) {
+      .desktop-filter { display:none; }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..pVsxmuGGO4sJAEXy.FqxlM3Bw2D04Nzy2xpb8P9Qk9ITWWAU4RBUw23aYlD5ZCXQ2vXqBfnOHuQ6-ROBzNq98EYbq_MetZOxPSSteLZZnSKrV51QwW7BfdW8mjPjNUHtsXFCAJPN6jR8spuEc0n1kgR3sBFH4vHO8hL1hYTFSWlbXkBmH5su6zkb1tQ0SSgNM_ulQ1V0-RP8_H9VOZppKPcpw4hUHbEMRWnp5kiWLOXucOntgMxcS7dhc6MYrOLqeKlMttzqx8bLO_C4Kw3_LVh8MSkuAaXxhYFfcWPUXueZ_RPbn6oq5xoWrDtswkDu0w-o2ACpJ2NpxieTery3r_qDgsQjIr-nj1sCAPEBo1-9w4cEZ4YlApG0zvk2Bq62IAM-pWSwDSZ8RC1_H_CjQObamdIfxk8CyKRrCWq78yE_GDkgH9bxOP7dOU5q3Alr2fQXgBaXEqer6jDHo3k-kqdw0_2tkmMvVdFn2D_RDd87LaShjUQ.0TVbZbXG8doYm-iUrGpVEg/data_sdk.js?pin_id=c1d628dd61ecb41e993a76484ba63ed0" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..pVsxmuGGO4sJAEXy.FqxlM3Bw2D04Nzy2xpb8P9Qk9ITWWAU4RBUw23aYlD5ZCXQ2vXqBfnOHuQ6-ROBzNq98EYbq_MetZOxPSSteLZZnSKrV51QwW7BfdW8mjPjNUHtsXFCAJPN6jR8spuEc0n1kgR3sBFH4vHO8hL1hYTFSWlbXkBmH5su6zkb1tQ0SSgNM_ulQ1V0-RP8_H9VOZppKPcpw4hUHbEMRWnp5kiWLOXucOntgMxcS7dhc6MYrOLqeKlMttzqx8bLO_C4Kw3_LVh8MSkuAaXxhYFfcWPUXueZ_RPbn6oq5xoWrDtswkDu0w-o2ACpJ2NpxieTery3r_qDgsQjIr-nj1sCAPEBo1-9w4cEZ4YlApG0zvk2Bq62IAM-pWSwDSZ8RC1_H_CjQObamdIfxk8CyKRrCWq78yE_GDkgH9bxOP7dOU5q3Alr2fQXgBaXEqer6jDHo3k-kqdw0_2tkmMvVdFn2D_RDd87LaShjUQ.0TVbZbXG8doYm-iUrGpVEg/editing_sdk.js?pin_id=c1d628dd61ecb41e993a76484ba63ed0" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..pVsxmuGGO4sJAEXy.FqxlM3Bw2D04Nzy2xpb8P9Qk9ITWWAU4RBUw23aYlD5ZCXQ2vXqBfnOHuQ6-ROBzNq98EYbq_MetZOxPSSteLZZnSKrV51QwW7BfdW8mjPjNUHtsXFCAJPN6jR8spuEc0n1kgR3sBFH4vHO8hL1hYTFSWlbXkBmH5su6zkb1tQ0SSgNM_ulQ1V0-RP8_H9VOZppKPcpw4hUHbEMRWnp5kiWLOXucOntgMxcS7dhc6MYrOLqeKlMttzqx8bLO_C4Kw3_LVh8MSkuAaXxhYFfcWPUXueZ_RPbn6oq5xoWrDtswkDu0w-o2ACpJ2NpxieTery3r_qDgsQjIr-nj1sCAPEBo1-9w4cEZ4YlApG0zvk2Bq62IAM-pWSwDSZ8RC1_H_CjQObamdIfxk8CyKRrCWq78yE_GDkgH9bxOP7dOU5q3Alr2fQXgBaXEqer6jDHo3k-kqdw0_2tkmMvVdFn2D_RDd87LaShjUQ.0TVbZbXG8doYm-iUrGpVEg/resizing_sdk.js?pin_id=c1d628dd61ecb41e993a76484ba63ed0" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full bg-[#f3f1ea]">
+  <div data-template-id="announcement-bar" class="canva-banner bg-[#31463a] px-5 py-2.5 text-center text-xs tracking-[.14em] text-[#f3f1ea]"><span data-template-id="announcement-text" class="canva-text"></span>
+  </div>
+  <header data-template-id="site-header" class="canva-header sticky top-0 z-40 border-b border-white/10 bg-[#171a18]/95 text-[#f3f1ea] backdrop-blur">
+   <div class="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-5 px-5 py-4 lg:px-10"><button id="mobile-menu-button" type="button" aria-label="Open navigation menu" class="focus-ring rounded p-1 md:hidden"> <i data-lucide="menu" class="h-5 w-5"></i> </button> <a href="#top" class="focus-ring shrink-0 rounded"> <span data-template-id="brand-name" class="canva-text editorial text-2xl tracking-[-.06em]"></span> </a>
+    <nav aria-label="Primary navigation" class="hidden items-center gap-8 text-xs font-semibold uppercase tracking-[.16em] md:flex"><a data-template-id="nav-new" class="canva-link focus-ring rounded transition hover:text-[#ca6645]" href="#collection"></a> <a data-template-id="nav-shop" class="canva-link focus-ring rounded transition hover:text-[#ca6645]" href="#collection"></a> <a data-template-id="nav-journal" class="canva-link focus-ring rounded transition hover:text-[#ca6645]" href="#editorial"></a>
+    </nav>
+    <div class="flex items-center gap-3"><button id="search-button" type="button" aria-label="Search collection" class="focus-ring rounded p-1.5 transition hover:text-[#ca6645]"><i data-lucide="search" class="h-[18px] w-[18px]"></i></button> <button type="button" aria-label="Account" class="focus-ring hidden rounded p-1.5 transition hover:text-[#ca6645] sm:block"><i data-lucide="user-round" class="h-[18px] w-[18px]"></i></button> <button id="cart-button" type="button" aria-label="Open shopping cart" class="focus-ring relative rounded p-1.5 transition hover:text-[#ca6645]"> <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i> <span id="cart-count" class="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ca6645] px-1 text-[9px] font-bold text-white">0</span> </button>
+    </div>
+   </div>
+  </header>
+  <main id="top">
+   <section class="mx-auto w-full max-w-[1500px] px-5 pt-5 lg:px-10">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-[#60675f]"><a data-template-id="crumb-home" class="canva-link focus-ring rounded hover:text-[#31463a]" href="#top"></a> <i data-lucide="chevron-right" class="h-3 w-3"></i> <a data-template-id="crumb-shop" class="canva-link focus-ring rounded hover:text-[#31463a]" href="#collection"></a> <i data-lucide="chevron-right" class="h-3 w-3"></i> <span data-template-id="crumb-current" class="canva-text text-[#171a18]"></span>
+    </nav>
+   </section>
+   <section data-template-id="collection-hero" class="canva-banner grain relative mx-auto mt-5 min-h-[480px] w-full max-w-[1500px] overflow-hidden bg-[#242925] sm:min-h-[535px]"><img data-template-id="hero-image" loading="lazy" class="canva-image absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#111512]/90 via-[#171a18]/55 to-transparent"></div>
+    <div class="relative z-10 flex min-h-[480px] max-w-3xl flex-col justify-end px-6 py-12 text-[#f3f1ea] sm:min-h-[535px] sm:px-12 sm:py-16 lg:px-20">
+     <p data-template-id="hero-eyebrow" class="canva-text mb-4 text-xs font-semibold uppercase tracking-[.2em] text-[#d5d8ce]"></p>
+     <h1 data-template-id="hero-title" class="canva-text editorial max-w-2xl text-5xl leading-[.97] tracking-[-.055em] sm:text-6xl lg:text-7xl"></h1>
+     <p data-template-id="hero-copy" class="canva-text mt-6 max-w-xl text-sm leading-7 text-[#e2e0d8] sm:text-base"></p><a data-template-id="hero-action" class="canva-link focus-ring mt-8 flex w-fit items-center gap-2 border-b border-[#ca6645] pb-2 text-xs font-semibold uppercase tracking-[.16em] transition hover:text-[#ca6645]" href="#collection"> <span></span><i data-lucide="arrow-down-right" class="h-4 w-4"></i> </a>
+    </div>
+   </section>
+   <section id="collection" class="mx-auto w-full max-w-[1500px] px-5 py-14 lg:px-10 lg:py-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#171a18]/15 pb-5">
+     <div>
+      <p data-template-id="collection-kicker" class="canva-text text-xs font-semibold uppercase tracking-[.18em] text-[#667066]"></p>
+      <h2 data-template-id="collection-title" class="canva-text editorial mt-2 text-3xl tracking-[-.045em] text-[#171a18] sm:text-4xl"></h2>
+     </div>
+     <p id="product-count" aria-live="polite" class="text-sm text-[#60675f]"></p>
+    </div>
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-3"><button id="filter-open" type="button" class="focus-ring flex items-center gap-2 rounded-sm border border-[#171a18] px-4 py-3 text-xs font-semibold uppercase tracking-[.13em] transition hover:bg-[#171a18] hover:text-[#f3f1ea]"> <i data-lucide="sliders-horizontal" class="h-4 w-4"></i><span data-template-id="filter-button-text" class="canva-text"></span> </button> <label class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.13em] text-[#455046]" for="sort-select"> <span data-template-id="sort-label" class="canva-text"></span> <select id="sort-select" class="focus-ring rounded-sm border border-[#aaa99f] bg-transparent px-3 py-3 text-xs font-semibold text-[#171a18]"> <option value="featured">Featured</option> <option value="newest">Newest</option> <option value="low">Price low to high</option> <option value="high">Price high to low</option> </select> </label>
+    </div>
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[235px_minmax(0,1fr)]">
+     <aside class="desktop-filter self-start border-t border-[#171a18]/20 lg:sticky lg:top-20">
+      <div class="flex items-center justify-between border-b border-[#171a18]/15 py-5">
+       <h3 data-template-id="filter-heading" class="canva-text editorial text-xl"></h3><button id="clear-filters" type="button" class="focus-ring rounded text-xs font-semibold uppercase tracking-[.13em] text-[#ca6645] underline underline-offset-4">Clear all</button>
+      </div>
+      <div id="filter-content" class="divide-y divide-[#171a18]/15"></div>
+     </aside>
+     <div id="product-grid" class="grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="stormshell" data-price="249" data-new="3" data-category="Waterproof Windproof" data-activity="Hiking" data-colour="Forest" data-size="S M L XL">
+       <div class="group relative aspect-[4/5] overflow-hidden bg-[#c5c9c1]"><button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View The StormShell Jacket" data-product="stormshell"></button> <img data-template-id="stormshell-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"> <span data-template-id="stormshell-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span> <button type="button" aria-label="Add The StormShell Jacket to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2 text-[#171a18]" data-product="stormshell"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4"><button type="button" class="quick-view focus-ring text-left" data-product="stormshell"><h3 data-template-id="stormshell-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="stormshell-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between gap-2">
+         <span data-template-id="stormshell-price" class="canva-text text-sm font-semibold"></span><span data-template-id="stormshell-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5" aria-label="Available colours">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#31463a]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#202421]"></span>
+         </div><button data-product="stormshell" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea] transition hover:bg-[#31463a]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="fleece" data-price="139" data-new="2" data-category="Fleece" data-activity="Camping Hiking" data-colour="Stone" data-size="S M L XL">
+       <div class="group relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Cloud Fleece Pullover" data-product="fleece"></button><img data-template-id="fleece-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><span data-template-id="fleece-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span><button type="button" aria-label="Add Cloud Fleece Pullover to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="fleece"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="fleece"><h3 data-template-id="fleece-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="fleece-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="fleece-price" class="canva-text text-sm font-semibold"></span><span data-template-id="fleece-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#aaa99f]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#31463a]"></span>
+         </div><button data-product="fleece" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="ridge" data-price="179" data-new="1" data-category="Windproof" data-activity="Running Hiking" data-colour="Charcoal" data-size="S M L">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Ridge Windbreaker" data-product="ridge"></button><img data-template-id="ridge-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><span data-template-id="ridge-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span><button type="button" aria-label="Add Ridge Windbreaker to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="ridge"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="ridge"><h3 data-template-id="ridge-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="ridge-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="ridge-price" class="canva-text text-sm font-semibold"></span><span data-template-id="ridge-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#242925]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#627767]"></span>
+         </div><button data-product="ridge" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="vest" data-price="189" data-new="5" data-category="Insulated" data-activity="Camping Hiking" data-colour="Forest" data-size="S M L XL">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Alpine Down Vest" data-product="vest"></button><img data-template-id="vest-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><button type="button" aria-label="Add Alpine Down Vest to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="vest"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="vest"><h3 data-template-id="vest-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="vest-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="vest-price" class="canva-text text-sm font-semibold"></span><span data-template-id="vest-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#31463a]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#9b8060]"></span>
+         </div><button data-product="vest" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="rainline" data-price="129" data-new="4" data-category="Waterproof" data-activity="Hiking Camping" data-colour="Charcoal" data-size="S M L XL">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Rainline Overtrouser" data-product="rainline"></button><img data-template-id="rainline-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><span data-template-id="rainline-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span><button type="button" aria-label="Add Rainline Overtrouser to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="rainline"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="rainline"><h3 data-template-id="rainline-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="rainline-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="rainline-price" class="canva-text text-sm font-semibold"></span><span data-template-id="rainline-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#242925]"></span>
+         </div><button data-product="rainline" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="parka" data-price="349" data-new="7" data-category="Insulated Waterproof" data-activity="Hiking" data-colour="Ember" data-size="S M L XL">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Summit Insulated Parka" data-product="parka"></button><img data-template-id="parka-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><span data-template-id="parka-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span><button type="button" aria-label="Add Summit Insulated Parka to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="parka"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="parka"><h3 data-template-id="parka-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="parka-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="parka-price" class="canva-text text-sm font-semibold"></span><span data-template-id="parka-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#ca6645]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#242925]"></span>
+         </div><button data-product="parka" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="merino" data-price="119" data-new="6" data-category="Fleece" data-activity="Hiking Running" data-colour="Stone" data-size="S M L XL">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Trailhead Merino Layer" data-product="merino"></button><img data-template-id="merino-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><button type="button" aria-label="Add Trailhead Merino Layer to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="merino"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="merino"><h3 data-template-id="merino-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="merino-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="merino-price" class="canva-text text-sm font-semibold"></span><span data-template-id="merino-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#aaa99f]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#55594f]"></span>
+         </div><button data-product="merino" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+      <article class="product-card product-item overflow-hidden bg-[#e7e6df]" data-id="softshell" data-price="219" data-new="8" data-category="Windproof" data-activity="Hiking Running" data-colour="Forest" data-size="S M L XL">
+       <div class="relative aspect-[4/5] overflow-hidden">
+        <button type="button" class="quick-view focus-ring absolute inset-0 z-10" aria-label="View Breaker Softshell" data-product="softshell"></button><img data-template-id="softshell-image" loading="lazy" class="canva-image product-image h-full w-full object-cover"><span data-template-id="softshell-badge" class="canva-tag absolute left-3 top-3 bg-[#f3f1ea] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-[#171a18]"></span><button type="button" aria-label="Add Breaker Softshell to favourites" class="favourite focus-ring absolute right-3 top-3 z-20 rounded-full bg-[#f3f1ea]/90 p-2" data-product="softshell"><i data-lucide="heart" class="h-4 w-4"></i></button>
+       </div>
+       <div class="p-4">
+        <button type="button" class="quick-view focus-ring text-left" data-product="softshell"><h3 data-template-id="softshell-name" class="canva-text editorial text-xl tracking-[-.03em]"></h3></button>
+        <p data-template-id="softshell-desc" class="canva-text mt-1 text-xs text-[#60675f]"></p>
+        <div class="mt-4 flex items-center justify-between">
+         <span data-template-id="softshell-price" class="canva-text text-sm font-semibold"></span><span data-template-id="softshell-rating" class="canva-text text-xs text-[#60675f]"></span>
+        </div>
+        <div class="mt-3 flex items-center justify-between">
+         <div class="flex gap-1.5">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#31463a]"></span><span class="h-3.5 w-3.5 rounded-full border border-black/20 bg-[#55594f]"></span>
+         </div><button data-product="softshell" type="button" class="quick-add focus-ring rounded-sm bg-[#171a18] px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#f3f1ea]">Quick add</button>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="editorial" data-template-id="editorial-strip" class="canva-banner grain relative mx-auto w-full max-w-[1500px] overflow-hidden bg-[#242925]"><img data-template-id="editorial-image" loading="lazy" class="canva-image absolute inset-0 h-full w-full object-cover">
+    <div class="absolute inset-0 bg-[#171a18]/60"></div>
+    <div class="relative mx-auto grid min-h-[410px] max-w-[1500px] items-end px-6 py-12 sm:px-12 lg:grid-cols-2 lg:px-20 lg:py-16">
+     <div class="text-[#f3f1ea]">
+      <p data-template-id="editorial-eyebrow" class="canva-text text-xs font-semibold uppercase tracking-[.19em] text-[#d5d8ce]"></p>
+      <h2 data-template-id="editorial-title" class="canva-text editorial mt-4 max-w-lg text-4xl leading-none tracking-[-.05em] sm:text-6xl"></h2>
+      <p data-template-id="editorial-copy" class="canva-text mt-6 max-w-md text-sm leading-7 text-[#e2e0d8]"></p><a data-template-id="editorial-link" class="canva-link focus-ring mt-8 inline-flex border-b border-[#ca6645] pb-2 text-xs font-semibold uppercase tracking-[.15em] hover:text-[#ca6645]" href="#collection"></a>
+     </div>
+    </div>
+   </section>
+   <section class="mx-auto w-full max-w-[1500px] px-5 py-14 lg:px-10">
+    <div class="grid divide-y divide-[#171a18]/15 border-y border-[#171a18]/15 md:grid-cols-3 md:divide-x md:divide-y-0">
+     <div class="p-7 md:p-9">
+      <i data-lucide="package-check" class="mb-6 h-6 w-6 text-[#31463a]"></i>
+      <h2 data-template-id="service-one-title" class="canva-text editorial text-xl"></h2>
+      <p data-template-id="service-one-copy" class="canva-text mt-2 text-sm leading-6 text-[#60675f]"></p>
+     </div>
+     <div class="p-7 md:p-9">
+      <i data-lucide="rotate-ccw" class="mb-6 h-6 w-6 text-[#31463a]"></i>
+      <h2 data-template-id="service-two-title" class="canva-text editorial text-xl"></h2>
+      <p data-template-id="service-two-copy" class="canva-text mt-2 text-sm leading-6 text-[#60675f]"></p>
+     </div>
+     <div class="p-7 md:p-9">
+      <i data-lucide="shield-check" class="mb-6 h-6 w-6 text-[#31463a]"></i>
+      <h2 data-template-id="service-three-title" class="canva-text editorial text-xl"></h2>
+      <p data-template-id="service-three-copy" class="canva-text mt-2 text-sm leading-6 text-[#60675f]"></p>
+     </div>
+    </div>
+   </section>
+   <section data-template-id="newsletter-section" class="canva-section bg-[#d8dbd3] px-5 py-16 lg:px-10 lg:py-20">
+    <div class="mx-auto grid w-full max-w-[1000px] gap-8 md:grid-cols-[1fr_.9fr] md:items-end">
+     <div>
+      <p data-template-id="newsletter-eyebrow" class="canva-text text-xs font-semibold uppercase tracking-[.18em] text-[#627767]"></p>
+      <h2 data-template-id="newsletter-title" class="canva-text editorial mt-3 text-4xl leading-none tracking-[-.05em] sm:text-5xl"></h2>
+     </div>
+     <form id="newsletter-form" class="w-full"><label data-template-id="newsletter-label" class="canva-text mb-2 block text-xs font-semibold uppercase tracking-[.12em]" for="newsletter-email"></label>
+      <div class="flex border-b border-[#171a18]">
+       <input id="newsletter-email" class="focus-ring min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-[#60675f]" type="email" required><button data-template-id="newsletter-button" type="submit" class="canva-button focus-ring px-3 text-xs font-bold uppercase tracking-[.13em]"></button>
+      </div>
+      <p id="newsletter-message" class="mt-3 text-xs text-[#31463a]" aria-live="polite"></p>
+     </form>
+    </div>
+   </section>
+  </main>
+  <footer data-template-id="site-footer" class="canva-footer bg-[#171a18] px-5 py-14 text-[#f3f1ea] lg:px-10">
+   <div class="mx-auto grid w-full max-w-[1500px] gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <div>
+     <p data-template-id="footer-brand" class="canva-text editorial text-4xl tracking-[-.07em]"></p>
+     <p data-template-id="footer-copy" class="canva-text mt-4 max-w-xs text-sm leading-6 text-[#c5c9c1]"></p>
+    </div>
+    <div>
+     <h2 data-template-id="footer-shop-heading" class="canva-text text-xs font-bold uppercase tracking-[.16em]"></h2>
+     <div class="mt-5 flex flex-col gap-3 text-sm text-[#c5c9c1]">
+      <a data-template-id="footer-shop-link-one" class="canva-link focus-ring rounded hover:text-[#ca6645]" href="#collection"></a><a data-template-id="footer-shop-link-two" class="canva-link focus-ring rounded hover:text-[#ca6645]" href="#collection"></a>
+     </div>
+    </div>
+    <div>
+     <h2 data-template-id="footer-help-heading" class="canva-text text-xs font-bold uppercase tracking-[.16em]"></h2>
+     <div class="mt-5 flex flex-col gap-3 text-sm text-[#c5c9c1]">
+      <a data-template-id="footer-help-link-one" class="canva-link focus-ring rounded hover:text-[#ca6645]" href="#top"></a><a data-template-id="footer-help-link-two" class="canva-link focus-ring rounded hover:text-[#ca6645]" href="#top"></a>
+     </div>
+    </div>
+    <div>
+     <h2 data-template-id="footer-field-heading" class="canva-text text-xs font-bold uppercase tracking-[.16em]"></h2>
+     <p data-template-id="footer-field-copy" class="canva-text mt-5 text-sm leading-6 text-[#c5c9c1]"></p>
+    </div>
+   </div>
+   <div class="mx-auto mt-12 flex w-full max-w-[1500px] flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-[11px] uppercase tracking-[.13em] text-[#aaa99f]">
+    <span data-template-id="footer-copyright" class="canva-text"></span><span data-template-id="footer-location" class="canva-text"></span>
+   </div>
+  </footer>
+  <div id="filter-overlay" class="fixed inset-0 z-50 bg-black/40 opacity-0 pointer-events-none transition-opacity"></div>
+  <aside id="filter-drawer" aria-label="Filters" class="fixed bottom-0 left-0 top-0 z-[60] w-[min(90vw,380px)] -translate-x-full overflow-y-auto bg-[#f3f1ea] p-6 transition-transform duration-300">
+   <div class="flex items-center justify-between border-b border-[#171a18]/15 pb-5">
+    <h2 data-template-id="drawer-heading" class="canva-text editorial text-2xl"></h2><button id="filter-close" type="button" aria-label="Close filters" class="focus-ring rounded p-2"><i data-lucide="x" class="h-5 w-5"></i></button>
+   </div>
+   <div id="drawer-filter-content"></div><button id="drawer-clear" type="button" class="focus-ring mt-6 w-full rounded-sm bg-[#171a18] py-3 text-xs font-bold uppercase tracking-[.13em] text-[#f3f1ea]">Clear all filters</button>
+  </aside>
+  <div id="cart-overlay" class="fixed inset-0 z-50 bg-black/40 opacity-0 pointer-events-none transition-opacity"></div>
+  <aside id="cart-drawer" aria-label="Shopping cart" class="fixed bottom-0 right-0 top-0 z-[60] flex w-[min(94vw,420px)] translate-x-full flex-col bg-[#f3f1ea] p-6 shadow-2xl transition-transform duration-300">
+   <div class="flex items-center justify-between border-b border-[#171a18]/15 pb-5">
+    <h2 data-template-id="cart-heading" class="canva-text editorial text-2xl"></h2><button id="cart-close" type="button" aria-label="Close cart" class="focus-ring rounded p-2"><i data-lucide="x" class="h-5 w-5"></i></button>
+   </div>
+   <div id="cart-items" class="flex-1 divide-y divide-[#171a18]/10 py-3"></div>
+   <p id="cart-empty" data-template-id="cart-empty-text" class="canva-text py-10 text-center text-sm text-[#60675f]"></p>
+   <div class="border-t border-[#171a18]/15 pt-5">
+    <div class="mb-5 flex justify-between text-sm font-semibold">
+     <span data-template-id="cart-total-label" class="canva-text"></span><span id="cart-total">$0</span>
+    </div><button data-template-id="checkout-button" type="button" class="canva-button focus-ring w-full rounded-sm bg-[#31463a] py-4 text-xs font-bold uppercase tracking-[.14em] text-white"></button>
+   </div>
+  </aside>
+  <div id="quick-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-4 opacity-0 pointer-events-none transition-opacity">
+   <div class="modal-card relative grid w-full max-w-3xl overflow-hidden bg-[#f3f1ea] shadow-2xl transition duration-300 sm:grid-cols-2" style="transform:translateY(18px) scale(.98)"><button id="modal-close" type="button" aria-label="Close product quick view" class="focus-ring absolute right-3 top-3 z-10 rounded-full bg-[#f3f1ea] p-2"><i data-lucide="x" class="h-4 w-4"></i></button>
+    <div class="h-72 bg-[#d8dbd3] sm:h-full">
+     <img id="modal-image" class="h-full w-full object-cover" alt="">
+    </div>
+    <div class="flex flex-col p-7">
+     <p id="modal-label" class="text-xs font-semibold uppercase tracking-[.14em] text-[#627767]"></p>
+     <h2 id="modal-title" class="editorial mt-3 text-3xl tracking-[-.045em]"></h2>
+     <p id="modal-desc" class="mt-4 text-sm leading-6 text-[#60675f]"></p>
+     <p id="modal-price" class="mt-6 text-lg font-semibold"></p><button id="modal-add" type="button" class="focus-ring mt-auto rounded-sm bg-[#171a18] py-4 text-xs font-bold uppercase tracking-[.14em] text-[#f3f1ea]">Add to bag</button>
+    </div>
+   </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 translate-y-4 rounded-sm bg-[#171a18] px-5 py-3 text-sm text-[#f3f1ea] opacity-0 shadow-xl transition">
+   Added to your Trailz bag.
+  </div>
+  <script>
+    const products = {
+      stormshell: { name: "The StormShell Jacket", desc: "3-layer alpine shell", price: 249, image: "https://images.pexels.com/photos/15064135/pexels-photo-15064135.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      fleece: { name: "Cloud Fleece Pullover", desc: "Warmth without weight", price: 139, image: "https://images.pexels.com/photos/6342786/pexels-photo-6342786.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      ridge: { name: "Ridge Windbreaker", desc: "Ultralight wind defence", price: 179, image: "https://images.pexels.com/photos/37171563/pexels-photo-37171563.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      vest: { name: "Alpine Down Vest", desc: "Core warmth, free movement", price: 189, image: "https://images.pexels.com/photos/31896890/pexels-photo-31896890.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      rainline: { name: "Rainline Overtrouser", desc: "Packable storm cover", price: 129, image: "https://images.pexels.com/photos/16239802/pexels-photo-16239802.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      parka: { name: "Summit Insulated Parka", desc: "Deep-winter expedition warmth", price: 349, image: "https://images.pexels.com/photos/30592378/pexels-photo-30592378.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      merino: { name: "Trailhead Merino Layer", desc: "Naturally breathable base", price: 119, image: "https://images.pexels.com/photos/34501796/pexels-photo-34501796.jpeg?auto=compress&cs=tinysrgb&w=800" },
+      softshell: { name: "Breaker Softshell", desc: "Stretch protection for exposed ground", price: 219, image: "https://images.pexels.com/photos/17607986/pexels-photo-17607986.jpeg?auto=compress&cs=tinysrgb&w=800" }
+    };
+    let cart = [];
+    let activeProduct = null;
+    const grid = document.getElementById('product-grid');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('toast-visible');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('toast-visible'), 2400);
+    }
+
+    function formatPrice(amount) { return '$' + amount.toFixed(0); }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items');
+      const empty = document.getElementById('cart-empty');
+      list.innerHTML = '';
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      empty.classList.toggle('hidden', cart.length > 0);
+      cart.forEach(item => {
+        const product = products[item.id];
+        const line = document.createElement('div');
+        line.className = 'flex gap-3 py-4';
+        line.innerHTML = `<img src="${product.image}" alt="" class="h-16 w-14 object-cover"><div class="min-w-0 flex-1"><p class="editorial text-lg leading-tight">${product.name}</p><p class="mt-1 text-xs text-[#60675f]">${formatPrice(product.price)}</p><div class="mt-3 flex items-center gap-3"><button class="cart-qty focus-ring rounded border border-[#aaa99f] px-2" data-id="${item.id}" data-change="-1" aria-label="Decrease quantity">−</button><span class="text-xs font-semibold">${item.qty}</span><button class="cart-qty focus-ring rounded border border-[#aaa99f] px-2" data-id="${item.id}" data-change="1" aria-label="Increase quantity">+</button><button class="cart-remove focus-ring ml-auto text-xs text-[#ca6645] underline" data-id="${item.id}">Remove</button></div></div>`;
+        list.appendChild(line);
+      });
+      document.getElementById('cart-total').textContent = formatPrice(cart.reduce((sum, item) => sum + products[item.id].price * item.qty, 0));
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      renderCart();
+      showToast(products[id].name + ' added to your Trailz bag.');
+    }
+
+    function updateCount() {
+      const visible = [...document.querySelectorAll('.product-item')].filter(card => !card.classList.contains('hidden')).length;
+      document.getElementById('product-count').textContent = visible + (visible === 1 ? ' piece for the weather' : ' pieces for the weather');
+    }
+
+    const filterGroups = [
+      { name: 'Weather', key: 'category', options: ['Waterproof', 'Insulated', 'Fleece', 'Windproof'] },
+      { name: 'Activity', key: 'activity', options: ['Hiking', 'Camping', 'Running'] },
+      { name: 'Colour', key: 'colour', options: ['Forest', 'Charcoal', 'Stone', 'Ember'] },
+      { name: 'Size', key: 'size', options: ['S', 'M', 'L', 'XL'] }
+    ];
+
+    function filterMarkup(prefix) {
+      return filterGroups.map(group => `<fieldset class="py-5"><legend class="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#171a18]">${group.name}</legend><div class="space-y-2.5">${group.options.map(option => `<label class="flex cursor-pointer items-center gap-3 text-sm text-[#4c544d]"><input class="filter-check sr-only" type="checkbox" data-filter-key="${group.key}" value="${option}"><span class="flex h-4 w-4 items-center justify-center border border-[#aaa99f]"><svg class="hidden h-3 w-3" viewBox="0 0 16 16" fill="none"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2"/></svg></span>${option}</label>`).join('')}</div></fieldset>`).join('') + `<fieldset class="border-t border-[#171a18]/15 py-5"><legend class="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#171a18]">Price range</legend><label class="flex items-center gap-3 text-sm text-[#4c544d]" for="${prefix}-price">Up to <output id="${prefix}-price-output">$400</output></label><input id="${prefix}-price" class="mt-3 w-full accent-[#31463a]" type="range" min="100" max="400" step="25" value="400" data-price-range></fieldset>`;
+    }
+
+    document.getElementById('filter-content').innerHTML = filterMarkup('desktop');
+    document.getElementById('drawer-filter-content').innerHTML = filterMarkup('drawer');
+
+    function syncFilters(source) {
+      const checks = [...source.querySelectorAll('[data-filter-key]:checked')];
+      const selected = {};
+      checks.forEach(check => { (selected[check.dataset.filterKey] ||= []).push(check.value); });
+      const priceInput = source.querySelector('[data-price-range]');
+      const maxPrice = Number(priceInput.value);
+      document.querySelectorAll('.product-item').forEach(card => {
+        const passesChecks = Object.entries(selected).every(([key, values]) => values.some(value => card.dataset[key].split(' ').includes(value)));
+        card.classList.toggle('hidden', !(passesChecks && Number(card.dataset.price) <= maxPrice));
+      });
+      document.querySelectorAll('[data-filter-key]').forEach(input => {
+        if (input.closest('#filter-content') !== source && input.closest('#drawer-filter-content') !== source) return;
+      });
+      updateCount();
+    }
+
+    function mirrorFilterState(source) {
+      const other = source.id === 'filter-content' ? document.getElementById('drawer-filter-content') : document.getElementById('filter-content');
+      source.querySelectorAll('[data-filter-key]').forEach(input => {
+        const matching = other.querySelector(`[data-filter-key="${input.dataset.filterKey}"][value="${input.value}"]`);
+        if (matching) matching.checked = input.checked;
+      });
+      const value = source.querySelector('[data-price-range]').value;
+      other.querySelector('[data-price-range]').value = value;
+      other.querySelector('output').textContent = '$' + value;
+    }
+
+    function bindFilters(holder) {
+      holder.addEventListener('change', event => {
+        if (event.target.matches('[data-filter-key], [data-price-range]')) {
+          if (event.target.matches('[data-price-range]')) holder.querySelector('output').textContent = '$' + event.target.value;
+          mirrorFilterState(holder); syncFilters(holder);
+        }
+      });
+    }
+    bindFilters(document.getElementById('filter-content'));
+    bindFilters(document.getElementById('drawer-filter-content'));
+
+    function clearFilters() {
+      document.querySelectorAll('[data-filter-key]').forEach(input => input.checked = false);
+      document.querySelectorAll('[data-price-range]').forEach(input => { input.value = 400; input.parentElement.querySelector('output').textContent = '$400'; });
+      document.querySelectorAll('.product-item').forEach(card => card.classList.remove('hidden'));
+      updateCount();
+    }
+    document.getElementById('clear-filters').addEventListener('click', clearFilters);
+    document.getElementById('drawer-clear').addEventListener('click', clearFilters);
+
+    document.getElementById('sort-select').addEventListener('change', event => {
+      const cards = [...grid.children];
+      cards.sort((a, b) => {
+        if (event.target.value === 'low') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (event.target.value === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+        if (event.target.value === 'newest') return Number(b.dataset.new) - Number(a.dataset.new);
+        return Number(a.dataset.new) - Number(b.dataset.new);
+      }).forEach(card => grid.appendChild(card));
+    });
+
+    document.querySelectorAll('.quick-add').forEach(button => button.addEventListener('click', () => addToCart(button.dataset.product)));
+    document.querySelectorAll('.favourite').forEach(button => button.addEventListener('click', () => {
+      const selected = button.classList.toggle('text-[#ca6645]');
+      button.setAttribute('aria-pressed', String(selected));
+      button.querySelector('svg').style.fill = selected ? 'currentColor' : 'none';
+    }));
+
+    function openModal(id) {
+      activeProduct = id;
+      const product = products[id];
+      document.getElementById('modal-image').src = product.image;
+      document.getElementById('modal-image').alt = product.name;
+      document.getElementById('modal-label').textContent = 'Trailz outerwear';
+      document.getElementById('modal-title').textContent = product.name;
+      document.getElementById('modal-desc').textContent = product.desc + '. Built for movement through changing mountain weather.';
+      document.getElementById('modal-price').textContent = formatPrice(product.price);
+      document.getElementById('quick-modal').classList.add('modal-visible');
+    }
+    function closeModal() { document.getElementById('quick-modal').classList.remove('modal-visible'); }
+    document.querySelectorAll('.quick-view').forEach(button => button.addEventListener('click', () => openModal(button.dataset.product)));
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('quick-modal').addEventListener('click', event => { if (event.target.id === 'quick-modal') closeModal(); });
+    document.getElementById('modal-add').addEventListener('click', () => { if (activeProduct) { addToCart(activeProduct); closeModal(); } });
+
+    function toggleFilters(show) {
+      document.getElementById('filter-drawer').classList.toggle('drawer-open', show);
+      document.getElementById('filter-overlay').classList.toggle('fade-visible', show);
+    }
+    document.getElementById('filter-open').addEventListener('click', () => toggleFilters(true));
+    document.getElementById('filter-close').addEventListener('click', () => toggleFilters(false));
+    document.getElementById('filter-overlay').addEventListener('click', () => toggleFilters(false));
+
+    function toggleCart(show) {
+      document.getElementById('cart-drawer').classList.toggle('cart-visible', show);
+      document.getElementById('cart-overlay').classList.toggle('fade-visible', show);
+    }
+    document.getElementById('cart-button').addEventListener('click', () => toggleCart(true));
+    document.getElementById('cart-close').addEventListener('click', () => toggleCart(false));
+    document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
+    document.getElementById('cart-items').addEventListener('click', event => {
+      const id = event.target.dataset.id;
+      if (!id) return;
+      if (event.target.classList.contains('cart-remove')) cart = cart.filter(item => item.id !== id);
+      if (event.target.classList.contains('cart-qty')) {
+        const item = cart.find(entry => entry.id === id);
+        item.qty += Number(event.target.dataset.change);
+        if (item.qty < 1) cart = cart.filter(entry => entry.id !== id);
+      }
+      renderCart();
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('newsletter-email');
+      if (email.validity.valid) {
+        document.getElementById('newsletter-message').textContent = 'You are on the field notes list.';
+        email.value = '';
+      }
+    });
+    document.getElementById('search-button').addEventListener('click', () => document.getElementById('collection').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('checkout-button').addEventListener('click', () => showToast('Your bag is ready for checkout.'));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModal(); toggleCart(false); toggleFilters(false); } });
+
+    updateCount();
+    renderCart();
+    lucide.createIcons();
+  </script>
+ </body>
+</html>

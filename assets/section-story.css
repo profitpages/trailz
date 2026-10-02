@@ -1,0 +1,59 @@
+/* ---------- Image with text (Trailz editorial) ---------- */
+.story { position: relative; overflow: hidden; }
+.story__grid { position: relative; z-index: 1; }
+.story__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.story--image-right .story__media { order: 2; }
+.story__media { position: relative; min-height: var(--min-h, 420px); }
+.story__frame { position: absolute; inset: 0; overflow: hidden; background: var(--stage, var(--linen)); }
+.story__img, .story__frame .art-fallback { width: 100%; height: 100%; object-fit: cover; }
+.story__copy { display: grid; align-content: center; justify-items: start; padding: clamp(36px, 5vw, 64px); }
+.story__copy > * { margin: 0; }
+.story__copy > .kicker + .story__title { margin-top: 16px; }
+.story__copy > .story__title + .story__text, .story__copy > .story__text + * { margin-top: 24px; }
+.story__copy > * + .story__cta { margin-top: 32px; }
+.story__copy > .story__text + .tick-list, .story__copy > .story__text + .story__chips { margin-top: 20px; }
+.story__title { max-width: 16ch; line-height: 1.05; }
+.story__title--xl { font-size: calc(clamp(2.25rem, 5vw, 3.75rem) * var(--heading-scale)); line-height: 1; }
+.story__text { max-width: 28rem; line-height: 1.75; color: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+.story__caption { left: 20px; bottom: 20px; }
+/* Band: rounded container holding the image and a colored panel */
+.story--band .story__inner { overflow: hidden; border-radius: var(--radius-panel); background: var(--bg); color: var(--text); }
+.story--band .story__copy { padding: clamp(40px, 5vw, 64px) clamp(32px, 5.5vw, 64px); }
+/* Split: framed image + copy */
+.story--split .story__inner { gap: clamp(28px, 5vw, 64px); align-items: center; }
+.story--split .story__media { min-height: 0; aspect-ratio: 4 / 3.2; }
+.story--split .story__copy { padding: 0; }
+/* Full-bleed split */
+.story--full .story__copy { padding: clamp(40px, 6vw, 80px) clamp(22px, 6vw, 80px); max-width: 640px; }
+/* Cover: photo behind a dark wash, copy anchored bottom-left */
+.story--cover .story__inner { position: relative; display: block; min-height: var(--min-h, 410px); overflow: hidden; border-radius: var(--radius-card); color: #f3f1ea; background: var(--ink); isolation: isolate; }
+.story--cover .story__media { position: absolute; inset: 0; min-height: 0; z-index: -1; }
+.story--cover .story__media::after { content: ''; position: absolute; inset: 0; background: rgba(var(--ink-rgb), var(--shade, .6)); }
+.story--cover .story__copy { min-height: var(--min-h, 410px); align-content: end; max-width: 50%; padding: clamp(40px, 5vw, 64px) clamp(24px, 6vw, 80px); }
+.story--cover .kicker { color: #d5d8ce; }
+.story--cover .story__text { color: #e2e0d8; }
+.story--cover .story__title { max-width: 14ch; }
+/* Feature chips */
+.story__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.story__chips li { padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--text) 28%, transparent); border-radius: var(--radius-btn); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+/* Featured product */
+.story__product { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: var(--radius-card); border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 5%, transparent); color: var(--text); text-decoration: none; }
+.story__product-media { width: 56px; height: 64px; overflow: hidden; border-radius: var(--radius-card); background: var(--stage, var(--linen)); }
+.story__product-media img, .story__product-media .art-fallback { width: 100%; height: 100%; object-fit: cover; }
+.story__product-title { display: block; font: var(--font-heading-weight) 1.05rem/1.2 var(--font-heading); letter-spacing: -.02em; }
+.story__product .price { font-size: .84rem; }
+
+@media (max-width: 989px) {
+  .story__inner { grid-template-columns: 1fr; }
+  .story--image-right .story__media { order: 0; }
+  .story__media { min-height: 340px; }
+  .story--split .story__media { min-height: 0; }
+  .story--cover .story__copy { max-width: none; }
+}
+@media (max-width: 749px) {
+  .story__media { min-height: 300px; }
+  .story--band .story__copy { padding: 36px 24px 40px; }
+  .story--cover .story__inner, .story--cover .story__copy { min-height: 440px; }
+  .story--cover .story__copy { padding: 40px 24px; }
+  .story--cover .story__media::after { background: linear-gradient(0deg, rgba(var(--ink-rgb), calc(var(--shade) * 1.3)) 0%, rgba(var(--ink-rgb), calc(var(--shade) * .6)) 100%); }
+}

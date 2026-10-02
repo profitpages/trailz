@@ -1,0 +1,63 @@
+/* ---------- Trailz hero (Canva homepage) ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero.grain::after { z-index: 1; }
+.hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding-block: clamp(112px, 9vw, 128px) clamp(64px, 7vw, 96px); }
+.hero--md .hero__grid { min-height: 540px; }
+.hero--lg .hero__grid { min-height: 680px; }
+.hero--full .hero__grid { min-height: calc(100svh - var(--header-h, 112px)); }
+.hero--bottom-left .hero__grid, .hero--bottom-center .hero__grid { align-content: end; }
+.hero--middle-left .hero__grid, .hero--center .hero__grid { align-content: center; }
+.hero--text-center .hero__grid { justify-items: center; text-align: center; }
+.hero--text-center .btn-row { justify-content: center; }
+.hero__copy { display: grid; justify-items: start; max-width: 768px; }
+.hero--text-center .hero__copy { justify-items: center; }
+.hero__eyebrow { margin: 0 0 20px; font-size: .75rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: color-mix(in srgb, currentColor 88%, transparent); }
+.hero__eyebrow--pill { display: inline-flex; padding: 8px 15px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; letter-spacing: .16em; }
+.hero__title { margin: 0; max-width: 13ch; }
+.hero__text { margin-top: 28px; max-width: 36rem; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.75; }
+.hero__ctas { margin-top: 36px; }
+
+/* Cover */
+.hero--cover { color: #f7f5ef; }
+.hero__bg { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+.hero__bg-img, .hero__bg picture { width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos); display: block; }
+.hero__bg-img--mob { display: none; }
+.hero__bg-art { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(160deg, #2f493c, #171b18); }
+.hero__bg-art .cosmo { color: #e1e2dc; opacity: .35; width: min(40%, 320px); }
+.hero__shade { position: absolute; inset: 0; }
+.hero__shade--side { background: linear-gradient(90deg, rgba(16, 21, 18, var(--shade)) 0%, rgba(16, 21, 18, calc(var(--shade) * .53)) 50%, rgba(16, 21, 18, calc(var(--shade) * .18)) 100%); }
+.hero__shade--bottom { background: linear-gradient(0deg, rgba(16, 21, 18, var(--shade)) 0%, rgba(16, 21, 18, calc(var(--shade) * .35)) 60%, rgba(16, 21, 18, calc(var(--shade) * .12)) 100%); }
+.hero__shade--even { background: rgba(16, 21, 18, calc(var(--shade) * .6)); }
+.hero--cover .decor { z-index: 1; }
+.hero--cover .topo-lines { opacity: .7; background-image: repeating-radial-gradient(ellipse at 10% 80%, transparent 0 11px, rgba(247, 245, 239, .1) 12px 13px, transparent 14px 28px); }
+.hero--cover .hero__text { color: #e8e9e4; }
+.hero__seal { position: absolute; z-index: 3; right: clamp(18px, 6vw, 72px); bottom: clamp(18px, 3vw, 28px); text-decoration: none; }
+
+/* Split */
+.hero--split .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-block: clamp(56px, 7vw, 96px); }
+.hero--split .hero__frame { aspect-ratio: 5 / 4; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos); }
+.hero__img--mob { display: none; }
+.hero--split .hero__seal { right: 50%; transform: translateX(50%); }
+
+@media (max-width: 989px) {
+  .hero--split .hero__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 749px) {
+  .hero__grid { padding-block: 96px 56px; }
+  .hero--lg .hero__grid, .hero--md .hero__grid { min-height: 78svh; }
+  .hero--full .hero__grid { min-height: calc(100svh - var(--header-h, 100px)); }
+  .hero__shade--side { background: linear-gradient(0deg, rgba(16, 21, 18, var(--shade)) 0%, rgba(16, 21, 18, calc(var(--shade) * .45)) 55%, rgba(16, 21, 18, calc(var(--shade) * .2)) 100%); }
+  .hero__title { max-width: none; }
+  .hero__title.display { font-size: calc(clamp(2.75rem, 12.5vw, 3.5rem) * var(--heading-scale)); }
+  .hero__text { margin-top: 20px; }
+  .hero__ctas { margin-top: 28px; width: 100%; }
+  .hero__ctas .btn { flex: 1 1 auto; }
+  .hero__bg-img--mob, .hero__img--mob { object-position: var(--img-pos-m); }
+  .hero__frame.has-mobile .hero__img--desk, .hero__bg:has(.hero__bg-img--mob) .hero__bg-img--desk { display: none; }
+  .hero__img--mob, .hero__bg-img--mob { display: block; }
+  .hero__seal { top: 18px; bottom: auto; right: 16px; }
+}
+@media (max-width: 400px) {
+  .hero__ctas { flex-direction: column; }
+}

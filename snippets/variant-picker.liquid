@@ -1,0 +1,81 @@
+{%- comment -%}
+  Variant picker — square option buttons (Canva product page), swatches when an option has swatch data,
+  or dropdowns. Works with any option (Size, Colour, Style, Material…). Paired with the product form via data-form;
+  theme.js finds the matching variant and updates price, availability, media and the variant ID.
+  Size options show a "Size guide" link (opens the size-guide dialog) and an optional fit note.
+  Usage: {% render 'variant-picker', product: product, form_id: 'x', uid: section.id,
+           size_guide_id: 'SizeGuide-x', has_size_guide: true, fit_note: 'Regular fit', style: 'buttons' %}
+{%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  {%- assign size_words = 'size,taille,größe,grösse,talla,taglia,maat,sizes' | split: ',' -%}
+  <variant-picker class="variants" data-variant-picker data-form="{{ form_id }}">
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign has_swatch = false
+        for value in option.values
+          if value.swatch.color or value.swatch.image
+            assign has_swatch = true
+            break
+          endif
+        endfor
+        assign option_down = option.name | downcase | strip
+        assign is_size = false
+        if size_words contains option_down
+          assign is_size = true
+        endif
+        assign use_dropdown = false
+        if style == 'dropdown' and has_swatch == false
+          assign use_dropdown = true
+        endif
+        assign select_id = uid | append: '-select-' | append: option.position
+      -%}
+      <fieldset class="variants__group{% if is_size %} variants__group--size{% endif %}">
+        <legend class="variants__legend">
+          <span class="small-label">{{ option.name | escape }}</span>
+          {%- if has_swatch -%}<span class="variants__selected" data-selected-value>{{ option.selected_value | escape }}</span>{%- endif -%}
+        </legend>
+        {%- if is_size and has_size_guide -%}
+          <button class="variants__guide" type="button" data-dialog-open="{{ size_guide_id }}" aria-haspopup="dialog">{%- render 'icon', name: 'ruler', size: 16 -%}{{ 'products.size_guide' | t }}</button>
+        {%- endif -%}
+
+        {%- if use_dropdown -%}
+          <label class="visually-hidden" for="{{ select_id }}">{{ option.name | escape }}</label>
+          <select class="select variants__select" id="{{ select_id }}" data-option-select>
+            {%- for value in option.values -%}
+              <option value="{{ value | escape }}"{% if value.selected %} selected{% endif %}>{{ value | escape }}{% unless value.available %} — {{ 'products.unavailable' | t }}{% endunless %}</option>
+            {%- endfor -%}
+          </select>
+          {%- comment -%} Hidden radios keep one code path for variant matching {%- endcomment -%}
+          <div class="visually-hidden" aria-hidden="true">
+            {%- for value in option.values -%}
+              <input type="radio" tabindex="-1" name="{{ option.name | escape }}-{{ uid }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="variants__list{% if has_swatch %} variants__list--swatch{% endif %}">
+            {%- for value in option.values -%}
+              {%- assign input_id = uid | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+              <input class="visually-hidden variants__input" type="radio" id="{{ input_id }}" name="{{ option.name | escape }}-{{ uid }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}>
+              <label class="variants__pill{% unless value.available %} is-unavailable{% endunless %}{% if has_swatch %} variants__pill--swatch{% endif %}" for="{{ input_id }}"{% if has_swatch %} title="{{ value | escape }}"{% endif %}>
+                {%- if value.swatch.image -%}
+                  <span class="swatch" style="--swatch: url({{ value.swatch.image | image_url: width: 80 }}) center / cover;" aria-hidden="true"></span>
+                {%- elsif value.swatch.color -%}
+                  <span class="swatch" style="--swatch: {{ value.swatch.color }};" aria-hidden="true"></span>
+                {%- endif -%}
+                <span class="variants__value">{{ value | escape }}</span>
+                {%- unless has_swatch -%}
+                  {%- assign opt_note = value.variant.metafields.custom.option_note.value | default: value.variant.metafields.custom.option_note -%}
+                  {%- if product.options.size == 1 and opt_note != blank -%}<small class="variants__note">{{ opt_note | escape }}</small>{%- endif -%}
+                {%- endunless -%}
+                {%- unless value.available -%}<span class="visually-hidden"> — {{ 'products.unavailable' | t }}</span>{%- endunless -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if is_size and fit_note != blank -%}<p class="variants__fit">{{ fit_note | escape }}</p>{%- endif -%}
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  </variant-picker>
+{%- endunless -%}

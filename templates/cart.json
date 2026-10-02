@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "express": true,
+        "summary_scheme": "scheme-3",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "also": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "Complete the kit",
+        "heading": "Before you head out",
+        "link_label": "",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "columns_mobile": "2",
+        "panel": false,
+        "color_scheme": "scheme-1",
+        "card_style": "trail",
+        "image_ratio": "portrait",
+        "show_vendor": false,
+        "show_rating": true,
+        "show_badges": true,
+        "show_quick_add": true,
+        "show_secondary": true,
+        "text_position": "below"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "also"
+  ]
+}

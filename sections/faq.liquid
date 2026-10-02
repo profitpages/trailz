@@ -1,0 +1,95 @@
+{%- assign s = section.settings -%}
+{{ 'section-content.css' | asset_url | stylesheet_tag }}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width{% if s.layout == 'stacked' %} page-width--faq{% endif %}">
+    <div class="faq faq--{{ s.layout }}">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.align -%}
+      <div class="accordion-list{% if s.style == 'faq' %} accordion-list--bare{% endif %}">
+        {%- for block in section.blocks -%}
+          <details class="acc{% if s.style == 'faq' %} acc--faq{% endif %}" data-accordion{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="acc__q">{{ block.settings.question | escape }}<span class="acc__plus" aria-hidden="true"></span></summary>
+            <div class="acc__a"><div class="acc__inner rte">{{ block.settings.answer }}</div></div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- if s.schema_markup and section.blocks.size > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign sep = '' -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.answer != blank -%}
+              {{ sep }}{ "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }
+              {%- assign sep = ',' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "section-faq",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trail questions, answered" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [{ "value": "stacked", "label": "Narrow, stacked" }, { "value": "side", "label": "Heading beside questions" }],
+      "default": "stacked"
+    },
+    {
+      "type": "select", "id": "style", "label": "Question style",
+      "options": [{ "value": "faq", "label": "Arrow marker, sans" }, { "value": "plus", "label": "Serif with plus" }],
+      "default": "plus"
+    },
+    {
+      "type": "select", "id": "align", "label": "Heading alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "schema_markup", "label": "Add FAQ markup for search engines", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "question", "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does shipping take?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Orders are prepared within 24 hours on business days and usually arrive in 2–5 days.</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "When will my order ship?", "answer": "<p>Orders leave our warehouse within 1–2 business days.</p>" } },
+        { "type": "question", "settings": { "question": "What is your returns policy?", "answer": "<p>Take it out, use it, and return it within 30 days if it isn't right.</p>" } },
+        { "type": "question", "settings": { "question": "How do I choose the right size?", "answer": "<p>Every product page lists fit notes and measurements. Our team can help by email.</p>" } },
+        { "type": "question", "settings": { "question": "Do you repair gear?", "answer": "<p>Yes — many of our products have replaceable parts and a repair programme.</p>" } }
+      ]
+    },
+    {
+      "name": "FAQ — product",
+      "settings": { "kicker": "Good to know", "heading": "Trail questions, answered", "schema_markup": true },
+      "blocks": [
+        { "type": "question", "settings": { "question": "Will two people fit comfortably?", "answer": "<p>Add your sizing details here.</p>" } },
+        { "type": "question", "settings": { "question": "How does it handle rough weather?", "answer": "<p>Add your weather testing details here.</p>" } },
+        { "type": "question", "settings": { "question": "How long does setup take?", "answer": "<p>Add setup time and tips here.</p>" } },
+        { "type": "question", "settings": { "question": "What is the return policy?", "answer": "<p>30-day trail-tested returns.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

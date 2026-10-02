@@ -1,0 +1,207 @@
+{%- comment -%} Statement strip — one line of brand voice with a link, in a thin colored band. {%- endcomment -%}
+{{ 'section-trailz.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="strip color-{{ s.color_scheme }}">
+  <div class="page-width strip__inner">
+    {%- if s.icon != 'none' -%}<span class="strip__icon">{%- render 'icon', name: s.icon, size: 22 -%}</span>{%- endif -%}
+    <div class="rte strip__text">{{ s.text }}</div>
+    {%- if s.link_label != blank -%}<a class="link-arrow strip__link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label | escape }} {% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement strip",
+  "class": "section-statement-strip",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Made to go further, made to stay longer. We select durable materials and repairable designs to keep dependable gear in the field.</p>"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Our approach"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "rain",
+          "label": "Waterproof"
+        },
+        {
+          "value": "wind",
+          "label": "Windproof"
+        },
+        {
+          "value": "waves",
+          "label": "Breathable"
+        },
+        {
+          "value": "package",
+          "label": "Packable"
+        },
+        {
+          "value": "feather",
+          "label": "Lightweight"
+        },
+        {
+          "value": "shield",
+          "label": "Protection / warranty"
+        },
+        {
+          "value": "layers",
+          "label": "Layering"
+        },
+        {
+          "value": "flame",
+          "label": "Warmth"
+        },
+        {
+          "value": "snowflake",
+          "label": "Cold rated"
+        },
+        {
+          "value": "thermometer",
+          "label": "Temperature"
+        },
+        {
+          "value": "mountain",
+          "label": "Mountain"
+        },
+        {
+          "value": "tent",
+          "label": "Camp"
+        },
+        {
+          "value": "backpack",
+          "label": "Pack"
+        },
+        {
+          "value": "boot",
+          "label": "Footwear"
+        },
+        {
+          "value": "compass",
+          "label": "Navigation"
+        },
+        {
+          "value": "map",
+          "label": "Map"
+        },
+        {
+          "value": "route",
+          "label": "Trail"
+        },
+        {
+          "value": "lantern",
+          "label": "Light"
+        },
+        {
+          "value": "sleep",
+          "label": "Sleep"
+        },
+        {
+          "value": "weight",
+          "label": "Weight"
+        },
+        {
+          "value": "ruler",
+          "label": "Fit / size"
+        },
+        {
+          "value": "timer",
+          "label": "Fast setup"
+        },
+        {
+          "value": "bolt",
+          "label": "Speed"
+        },
+        {
+          "value": "wrench",
+          "label": "Repairable"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycled"
+        },
+        {
+          "value": "leaf",
+          "label": "Low impact"
+        },
+        {
+          "value": "globe",
+          "label": "Worldwide"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "package-check",
+          "label": "Free shipping"
+        },
+        {
+          "value": "rotate",
+          "label": "Returns"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "tag",
+          "label": "Offer"
+        },
+        {
+          "value": "sparkle",
+          "label": "New"
+        },
+        {
+          "value": "star",
+          "label": "Rated"
+        },
+        {
+          "value": "heart",
+          "label": "Favourite"
+        },
+        {
+          "value": "mail",
+          "label": "Email"
+        },
+        {
+          "value": "clock",
+          "label": "Hours"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Statement strip"
+    }
+  ]
+}
+{% endschema %}

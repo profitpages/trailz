@@ -1,0 +1,87 @@
+{%- comment -%}
+  Outdoor specifications — weight, material, waterproof rating, temperature rating, capacity, activity, terrain, season…
+  Reads optional product metafields (namespace "custom"); the whole section hides when the product has none,
+  so a mug never shows a waterproof rating. Extra rows can be added as blocks (connect them to any metafield).
+{%- endcomment -%}
+{{ 'section-trailz.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  capture specs_html
+    render 'product-specs', product: product, layout: s.layout, keys: s.keys
+  endcapture
+  assign extra = 0
+  for block in section.blocks
+    if block.settings.value != blank
+      assign extra = extra | plus: 1
+    endif
+  endfor
+  assign specs_html = specs_html | strip
+-%}
+{%- if specs_html != blank or extra > 0 -%}
+  <section class="section color-{{ s.color_scheme }}" id="Specs-{{ section.id }}">
+    <div class="page-width">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text -%}
+      <div class="specs-wrap specs-wrap--{{ s.layout }}">
+        {{ specs_html }}
+        {%- if extra > 0 -%}
+          <dl class="{% if s.layout == 'grid' %}specs{% else %}spec-list{% endif %}" style="--cols: {{ extra | at_most: 4 }};">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.value != blank -%}
+                <div class="{% if s.layout == 'grid' %}spec{% else %}spec-list__row{% endif %}" {{ block.shopify_attributes }}>
+                  <dt class="{% if s.layout == 'grid' %}spec__label{% else %}spec-list__label{% endif %}">{%- if block.settings.icon != 'none' -%}{%- render 'icon', name: block.settings.icon, size: 16 -%}{%- endif -%}{{ block.settings.label | escape }}</dt>
+                  <dd class="{% if s.layout == 'grid' %}spec__value{% else %}spec-list__value{% endif %}">{{ block.settings.value }}</dd>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <div class="page-width"><p class="setup-hint">{% render 'icon', name: 'ruler', size: 20 %} {{ 'sections.specs_hint' | t }}</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product specifications",
+  "class": "section-product-specifications",
+  "enabled_on": { "templates": ["product"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Field specs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built to the numbers" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [{ "value": "grid", "label": "Tiles" }, { "value": "list", "label": "Two-column list" }],
+      "default": "grid"
+    },
+    {
+      "type": "text", "id": "keys", "label": "Metafields to show (in order)",
+      "default": "weight,dimensions,packed_size,capacity,material,waterproof_rating,temperature_rating,activity,terrain,season,durability",
+      "info": "Keys in the 'custom' namespace, separated by commas. Rows without data are skipped."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+  ],
+  "blocks": [
+    {
+      "type": "spec", "name": "Extra specification",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Seam construction" },
+        { "type": "richtext", "id": "value", "label": "Value", "info": "Use the dynamic-source button to connect any product metafield. Empty rows are hidden." },
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" }, { "value": "rain", "label": "Waterproof" }, { "value": "wind", "label": "Windproof" },
+            { "value": "waves", "label": "Breathable" }, { "value": "weight", "label": "Weight" }, { "value": "ruler", "label": "Fit / size" },
+            { "value": "layers", "label": "Layering" }, { "value": "thermometer", "label": "Temperature" }, { "value": "shield", "label": "Protection" }
+          ],
+          "default": "none"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product specifications" }]
+}
+{% endschema %}

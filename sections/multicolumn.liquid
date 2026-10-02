@@ -1,0 +1,515 @@
+{%- comment -%}
+  Multicolumn — columns of image / icon / numeral + text in Trailz's design language.
+  Styles: editorial (paper frame cards) | open (image + hairline) | numbered (large serif numerals) | icon (arch icon wells)
+{%- endcomment -%}
+{{ 'section-features.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'tent,cookset,pack,lantern,boot,mountains' | split: ','
+-%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align -%}
+    <ul class="lcol lcol--{{ s.style }} lcol--{{ s.text_align }}{% if s.swipe %} lcol--swipe{% endif %}" role="list" style="--cols: {{ s.columns }};">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign i = forloop.index0 | modulo: 6 -%}
+        <li class="lcol__item" data-reveal {{ block.shopify_attributes }}>
+          {%- case s.style -%}
+            {%- when 'numbered' -%}
+              <span class="lcol__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {%- when 'icon' -%}
+              <span class="lcol__icon">
+                {%- if b.image != blank -%}
+                  {{ b.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40 }}
+                {%- else -%}
+                  {%- render 'icon', name: b.icon, size: 24 -%}
+                {%- endif -%}
+              </span>
+            {%- else -%}
+              {%- liquid
+                assign shape = s.shape
+                if shape == 'mixed'
+                  assign shape = 'square'
+                  if forloop.first
+                    assign shape = 'corner'
+                  elsif forloop.index == 2
+                    assign shape = 'arch'
+                  endif
+                endif
+              -%}
+              <span class="lcol__media lcol__media--{{ shape }}">
+                {%- render 'responsive-image', image: b.image, max: 900, sizes: '(min-width: 990px) 30vw, 80vw', class: 'lcol__img', art: arts[i], tone: 'linen' -%}
+              </span>
+          {%- endcase -%}
+          <div class="lcol__body">
+            {%- if b.kicker != blank -%}<p class="kicker">{{ b.kicker | escape }}</p>{%- endif -%}
+            {%- if b.title != blank -%}<h3 class="lcol__title">{{ b.title | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="rte lcol__text">{{ b.text }}</div>{%- endif -%}
+            {%- if b.link_label != blank -%}<a class="link-underline lcol__link" href="{{ b.link | default: routes.all_products_collection_url }}">{{ b.link_label | escape }}</a>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}<div class="btn-row lcol__cta lcol__cta--{{ s.heading_align }}">{%- render 'button', label: s.button_label, url: s.button_link, style: 'outline' -%}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Multicolumn",
+  "class": "section-multicolumn",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Built for every outing"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gear that fits the day."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Column style",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial cards (paper frame)"
+        },
+        {
+          "value": "open",
+          "label": "Open (image + hairline)"
+        },
+        {
+          "value": "numbered",
+          "label": "Numbered (large numerals)"
+        },
+        {
+          "value": "icon",
+          "label": "Icons"
+        }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape 4:3"
+        },
+        {
+          "value": "arch",
+          "label": "Arch"
+        },
+        {
+          "value": "corner",
+          "label": "Curved corner"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "mixed",
+          "label": "Mixed (corner, arch, square)"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe",
+      "label": "Swipe on mobile",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "In the Icons style, an uploaded image replaces the icon."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon (Icons style)",
+          "options": [
+            {
+              "value": "rain",
+              "label": "Waterproof"
+            },
+            {
+              "value": "wind",
+              "label": "Windproof"
+            },
+            {
+              "value": "waves",
+              "label": "Breathable"
+            },
+            {
+              "value": "package",
+              "label": "Packable"
+            },
+            {
+              "value": "feather",
+              "label": "Lightweight"
+            },
+            {
+              "value": "shield",
+              "label": "Protection / warranty"
+            },
+            {
+              "value": "layers",
+              "label": "Layering"
+            },
+            {
+              "value": "flame",
+              "label": "Warmth"
+            },
+            {
+              "value": "snowflake",
+              "label": "Cold rated"
+            },
+            {
+              "value": "thermometer",
+              "label": "Temperature"
+            },
+            {
+              "value": "mountain",
+              "label": "Mountain"
+            },
+            {
+              "value": "tent",
+              "label": "Camp"
+            },
+            {
+              "value": "backpack",
+              "label": "Pack"
+            },
+            {
+              "value": "boot",
+              "label": "Footwear"
+            },
+            {
+              "value": "compass",
+              "label": "Navigation"
+            },
+            {
+              "value": "map",
+              "label": "Map"
+            },
+            {
+              "value": "route",
+              "label": "Trail"
+            },
+            {
+              "value": "lantern",
+              "label": "Light"
+            },
+            {
+              "value": "sleep",
+              "label": "Sleep"
+            },
+            {
+              "value": "weight",
+              "label": "Weight"
+            },
+            {
+              "value": "ruler",
+              "label": "Fit / size"
+            },
+            {
+              "value": "timer",
+              "label": "Fast setup"
+            },
+            {
+              "value": "bolt",
+              "label": "Speed"
+            },
+            {
+              "value": "wrench",
+              "label": "Repairable"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycled"
+            },
+            {
+              "value": "leaf",
+              "label": "Low impact"
+            },
+            {
+              "value": "globe",
+              "label": "Worldwide"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "package-check",
+              "label": "Free shipping"
+            },
+            {
+              "value": "rotate",
+              "label": "Returns"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "tag",
+              "label": "Offer"
+            },
+            {
+              "value": "sparkle",
+              "label": "New"
+            },
+            {
+              "value": "star",
+              "label": "Rated"
+            },
+            {
+              "value": "heart",
+              "label": "Favourite"
+            },
+            {
+              "value": "mail",
+              "label": "Email"
+            },
+            {
+              "value": "clock",
+              "label": "Hours"
+            }
+          ],
+          "default": "sparkle"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Day hikes"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Light packs and layers for a fast, easy day out.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop day hiking"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multicolumn",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Overnights",
+            "text": "<p>Shelter, sleep and stove for a night under the stars.</p>",
+            "link_label": "Shop camping"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Basecamp",
+            "text": "<p>Roomy tents, chairs and kitchens for slow weekends.</p>",
+            "link_label": "Shop basecamp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Multicolumn — icons",
+      "settings": {
+        "style": "icon",
+        "kicker": "The Trailz promise",
+        "heading": "Small details, carefully kept.",
+        "columns": 4,
+        "text_align": "center",
+        "heading_align": "center",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary shipping",
+            "text": "<p>On every order over $75.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "title": "60-day trail guarantee",
+            "text": "<p>Take it out. Bring it back if it isn't right.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "recycle",
+            "title": "Repairable",
+            "text": "<p>Parts and repairs for the long haul.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "leaf",
+            "title": "1% for the trails",
+            "text": "<p>Every order supports trail crews.</p>",
+            "link_label": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Multicolumn — numbered",
+      "settings": {
+        "style": "numbered",
+        "kicker": "How it works",
+        "heading": "Your next trip, in three steps.",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "title": "Pick your route",
+            "text": "<p>Day hike, overnight or basecamp.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Pack the essentials",
+            "text": "<p>Use our checklists to cover every base.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Get out there",
+            "text": "<p>We're a message away if plans change.</p>",
+            "link_label": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

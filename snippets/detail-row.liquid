@@ -1,0 +1,57 @@
+{%- comment -%}
+  Accordion row whose content comes from the product, a product metafield, a store policy or a page.
+  Rows with no content are skipped, so products without data never show empty panels.
+  Usage: {% render 'detail-row', block: block, product: product, compact: false %}
+{%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  assign body = ''
+  case b.source
+    when 'description'
+      assign body = product.description
+    when 'features'
+      if product.metafields.custom.features != blank
+        assign body = product.metafields.custom.features | metafield_tag
+      endif
+    when 'materials'
+      if product.metafields.custom.material != blank
+        assign mat = product.metafields.custom.material | metafield_text
+        assign body = '<p><strong>' | append: mat | append: '</strong></p>'
+      endif
+      if product.metafields.custom.care != blank
+        assign care = product.metafields.custom.care | metafield_tag
+        assign body = body | append: care
+      endif
+    when 'care'
+      if product.metafields.custom.care != blank
+        assign body = product.metafields.custom.care | metafield_tag
+      endif
+    when 'warranty'
+      if product.metafields.custom.warranty != blank
+        assign body = product.metafields.custom.warranty | metafield_tag
+      endif
+    when 'specs'
+      capture body
+        render 'product-specs', product: product, layout: 'list'
+      endcapture
+    when 'shipping_policy'
+      assign body = shop.shipping_policy.body
+    when 'refund_policy'
+      assign body = shop.refund_policy.body
+  endcase
+  assign body = body | strip
+  if body == blank
+    assign body = b.content
+  endif
+-%}
+{%- if body != blank or b.page != blank -%}
+  <details class="acc{% if compact %} acc--compact{% endif %}" data-accordion{% if b.open %} open{% endif %} {{ block.shopify_attributes }}>
+    <summary class="acc__q">{{ b.heading | escape }}<span class="acc__plus" aria-hidden="true"></span></summary>
+    <div class="acc__a">
+      <div class="acc__inner rte">
+        {{ body }}
+        {%- if b.page != blank -%}{{ b.page.content }}{%- endif -%}
+      </div>
+    </div>
+  </details>
+{%- endif -%}

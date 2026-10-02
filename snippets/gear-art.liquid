@@ -1,0 +1,84 @@
+{%- comment -%}
+  Trailz placeholder art: field-sketch line drawings of outdoor gear, shown wherever an image hasn't been chosen yet.
+  Usage: {% render 'gear-art', name: 'tent', tone: 'sand' %}
+  names: tent, pack, boot, lantern, cookset, flask, mountains, hiker
+  (legacy names map automatically: serum→tent, pump→pack, compact→boot, tube→lantern, jar→cookset, lipstick→flask, swatch→mountains, portrait→hiker)
+  tones: sand, sage, ember
+{%- endcomment -%}
+{%- liquid
+  assign art_name = name | default: 'tent'
+  case art_name
+    when 'serum'
+      assign art_name = 'tent'
+    when 'pump'
+      assign art_name = 'pack'
+    when 'compact'
+      assign art_name = 'boot'
+    when 'tube'
+      assign art_name = 'lantern'
+    when 'jar'
+      assign art_name = 'cookset'
+    when 'lipstick'
+      assign art_name = 'flask'
+    when 'swatch'
+      assign art_name = 'mountains'
+    when 'portrait'
+      assign art_name = 'hiker'
+  endcase
+  case tone
+    when 'ember', 'peach', 'blush'
+      assign art_tone = 'ember'
+    when 'sage', 'lilac', 'linen'
+      assign art_tone = 'sage'
+    else
+      assign art_tone = 'sand'
+  endcase
+-%}
+<span class="cosmo cosmo--{{ art_name }} cosmo-tone--{{ art_tone }}" aria-hidden="true">
+  <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+    <ellipse class="cosmo__floor" cx="80" cy="146" rx="60" ry="5" stroke="none"/>
+    {%- case art_name -%}
+      {%- when 'pack' -%}
+        <rect class="cosmo__fill" x="46" y="40" width="68" height="100" rx="18"/>
+        <rect x="46" y="40" width="68" height="100" rx="18"/>
+        <path d="M64 40V30a16 16 0 0 1 32 0v10"/>
+        <rect x="58" y="92" width="44" height="30" rx="6"/>
+        <path d="M58 70h44M80 92v-8M46 76c-8 4-10 18-6 34M114 76c8 4 10 18 6 34"/>
+      {%- when 'boot' -%}
+        <path class="cosmo__fill" d="M44 34h40v52l30 14c8 4 12 10 12 18v14H36V86z"/>
+        <path d="M44 34h40v52l30 14c8 4 12 10 12 18v14H36V86z"/>
+        <path d="M36 122h90M52 50h20M52 62h20M52 74h20"/>
+        <path d="M84 100l-8 8M96 106l-8 8" opacity=".5"/>
+      {%- when 'lantern' -%}
+        <path class="cosmo__fill" d="M56 54h48l-6 76H62z"/>
+        <path d="M56 54h48l-6 76H62zM62 130h36v8H62zM60 54l6-14h28l6 14"/>
+        <path d="M80 40V28m-14 0h28a8 8 0 0 0-28 0"/>
+        <path d="M80 76v24M72 88h16" opacity=".6"/>
+      {%- when 'cookset' -%}
+        <path class="cosmo__fill" d="M34 78h92v38a18 18 0 0 1-18 18H52a18 18 0 0 1-18-18z"/>
+        <path d="M34 78h92v38a18 18 0 0 1-18 18H52a18 18 0 0 1-18-18zM126 86h18M30 78h100"/>
+        <path d="M62 62c0-8 8-8 8-16M80 62c0-8 8-8 8-16M98 62c0-8 8-8 8-16" opacity=".55"/>
+      {%- when 'flask' -%}
+        <rect class="cosmo__fill" x="58" y="46" width="44" height="94" rx="12"/>
+        <rect x="58" y="46" width="44" height="94" rx="12"/>
+        <path d="M66 46V34h28v12M64 28h32v6H64z"/>
+        <path d="M58 72h44M58 116h44" opacity=".55"/>
+      {%- when 'mountains' -%}
+        <path class="cosmo__fill" d="M16 136 62 58l24 38 16-22 42 62z"/>
+        <path d="M16 136 62 58l24 38 16-22 42 62z"/>
+        <path d="m52 74 10 10 8-8M96 86l6 6 6-6"/>
+        <circle cx="122" cy="40" r="10"/>
+      {%- when 'hiker' -%}
+        <path class="cosmo__fill" d="M10 140c30-24 56-34 84-30s40 14 56 30z"/>
+        <path d="M10 140c30-24 56-34 84-30s40 14 56 30"/>
+        <circle cx="86" cy="40" r="9"/>
+        <path d="M84 50l-8 30 10 14-4 26M76 80l-12 18M86 58l14 12M70 54h-8l-6 26 14 4"/>
+        <path d="M100 70l6 52" opacity=".6"/>
+      {%- else -%}
+        <path class="cosmo__fill" d="M20 136 80 36l60 100z"/>
+        <path d="M20 136 80 36l60 100z"/>
+        <path d="M80 36v100M64 136l16-30 16 30"/>
+        <path d="M12 136h136M80 36 72 24M80 36l8-12" opacity=".6"/>
+    {%- endcase -%}
+  </svg>
+</span>

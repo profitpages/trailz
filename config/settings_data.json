@@ -1,0 +1,288 @@
+{
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#f7f5ef",
+          "background_gradient": "",
+          "text": "#171b18",
+          "muted": "#657067",
+          "accent": "#cd5b32",
+          "card": "#e7e6df",
+          "border": "#d3d5ce",
+          "button": "#20352a",
+          "button_label": "#f7f5ef",
+          "secondary_button_label": "#171b18",
+          "shadow": "#171b18"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#f3f1ea",
+          "background_gradient": "",
+          "text": "#171a18",
+          "muted": "#60675f",
+          "accent": "#ca6645",
+          "card": "#e7e6df",
+          "border": "#d6d5cc",
+          "button": "#171a18",
+          "button_label": "#f3f1ea",
+          "secondary_button_label": "#171a18",
+          "shadow": "#171a18"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#e1e2dc",
+          "background_gradient": "",
+          "text": "#171b18",
+          "muted": "#59615a",
+          "accent": "#cd5b32",
+          "card": "#f7f5ef",
+          "border": "#c9cbc3",
+          "button": "#20352a",
+          "button_label": "#f7f5ef",
+          "secondary_button_label": "#171b18",
+          "shadow": "#171b18"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#d8dbd3",
+          "background_gradient": "",
+          "text": "#171a18",
+          "muted": "#4c544d",
+          "accent": "#31463a",
+          "card": "#eceee8",
+          "border": "#b9bdb3",
+          "button": "#171a18",
+          "button_label": "#f3f1ea",
+          "secondary_button_label": "#171a18",
+          "shadow": "#171a18"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#171b18",
+          "background_gradient": "",
+          "text": "#f7f5ef",
+          "muted": "#d4d7cf",
+          "accent": "#efae76",
+          "card": "#202622",
+          "border": "#2f3631",
+          "button": "#cd5b32",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#f7f5ef",
+          "shadow": "#000000"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#20352a",
+          "background_gradient": "",
+          "text": "#f7f5ef",
+          "muted": "#c4c8bd",
+          "accent": "#efae76",
+          "card": "#2a4235",
+          "border": "#3a5045",
+          "button": "#cd5b32",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#f7f5ef",
+          "shadow": "#000000"
+        }
+      },
+      "scheme-7": {
+        "settings": {
+          "background": "#161a18",
+          "background_gradient": "",
+          "text": "#eef0ea",
+          "muted": "#a8ada2",
+          "accent": "#efae76",
+          "card": "#202622",
+          "border": "#2c322e",
+          "button": "#2f493c",
+          "button_label": "#eef0ea",
+          "secondary_button_label": "#eef0ea",
+          "shadow": "#000000"
+        }
+      },
+      "scheme-8": {
+        "settings": {
+          "background": "#101512",
+          "background_gradient": "",
+          "text": "#f7f5ef",
+          "muted": "#a8ada2",
+          "accent": "#e88757",
+          "card": "#171b18",
+          "border": "#262c28",
+          "button": "#cd5b32",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#f7f5ef",
+          "shadow": "#000000"
+        }
+      },
+      "scheme-9": {
+        "settings": {
+          "background": "#202622",
+          "background_gradient": "",
+          "text": "#eef0ea",
+          "muted": "#a8ada2",
+          "accent": "#efae76",
+          "card": "#2a302c",
+          "border": "#353b37",
+          "button": "#2f493c",
+          "button_label": "#eef0ea",
+          "secondary_button_label": "#eef0ea",
+          "shadow": "#000000"
+        }
+      }
+    },
+    "use_signature_fonts": true,
+    "cart_type": "drawer",
+    "free_shipping_threshold": 150
+  },
+  "presets": {
+    "Default": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#f7f5ef",
+            "background_gradient": "",
+            "text": "#171b18",
+            "muted": "#657067",
+            "accent": "#cd5b32",
+            "card": "#e7e6df",
+            "border": "#d3d5ce",
+            "button": "#20352a",
+            "button_label": "#f7f5ef",
+            "secondary_button_label": "#171b18",
+            "shadow": "#171b18"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#f3f1ea",
+            "background_gradient": "",
+            "text": "#171a18",
+            "muted": "#60675f",
+            "accent": "#ca6645",
+            "card": "#e7e6df",
+            "border": "#d6d5cc",
+            "button": "#171a18",
+            "button_label": "#f3f1ea",
+            "secondary_button_label": "#171a18",
+            "shadow": "#171a18"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#e1e2dc",
+            "background_gradient": "",
+            "text": "#171b18",
+            "muted": "#59615a",
+            "accent": "#cd5b32",
+            "card": "#f7f5ef",
+            "border": "#c9cbc3",
+            "button": "#20352a",
+            "button_label": "#f7f5ef",
+            "secondary_button_label": "#171b18",
+            "shadow": "#171b18"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#d8dbd3",
+            "background_gradient": "",
+            "text": "#171a18",
+            "muted": "#4c544d",
+            "accent": "#31463a",
+            "card": "#eceee8",
+            "border": "#b9bdb3",
+            "button": "#171a18",
+            "button_label": "#f3f1ea",
+            "secondary_button_label": "#171a18",
+            "shadow": "#171a18"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#171b18",
+            "background_gradient": "",
+            "text": "#f7f5ef",
+            "muted": "#d4d7cf",
+            "accent": "#efae76",
+            "card": "#202622",
+            "border": "#2f3631",
+            "button": "#cd5b32",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#f7f5ef",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#20352a",
+            "background_gradient": "",
+            "text": "#f7f5ef",
+            "muted": "#c4c8bd",
+            "accent": "#efae76",
+            "card": "#2a4235",
+            "border": "#3a5045",
+            "button": "#cd5b32",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#f7f5ef",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#161a18",
+            "background_gradient": "",
+            "text": "#eef0ea",
+            "muted": "#a8ada2",
+            "accent": "#efae76",
+            "card": "#202622",
+            "border": "#2c322e",
+            "button": "#2f493c",
+            "button_label": "#eef0ea",
+            "secondary_button_label": "#eef0ea",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#101512",
+            "background_gradient": "",
+            "text": "#f7f5ef",
+            "muted": "#a8ada2",
+            "accent": "#e88757",
+            "card": "#171b18",
+            "border": "#262c28",
+            "button": "#cd5b32",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#f7f5ef",
+            "shadow": "#000000"
+          }
+        },
+        "scheme-9": {
+          "settings": {
+            "background": "#202622",
+            "background_gradient": "",
+            "text": "#eef0ea",
+            "muted": "#a8ada2",
+            "accent": "#efae76",
+            "card": "#2a302c",
+            "border": "#353b37",
+            "button": "#2f493c",
+            "button_label": "#eef0ea",
+            "secondary_button_label": "#eef0ea",
+            "shadow": "#000000"
+          }
+        }
+      },
+      "use_signature_fonts": true,
+      "cart_type": "drawer",
+      "free_shipping_threshold": 150
+    }
+  }
+}

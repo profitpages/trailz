@@ -1,0 +1,18 @@
+{%- comment -%}
+  Size-guide dialog (Canva: "StormShell size guide"). Content comes from a page (theme setting or the product's
+  custom.size_guide page reference) or the custom.size_guide_text rich-text metafield; tables inside are styled.
+  Opened by any [data-dialog-open="<id>"] button, e.g. the link the variant picker shows beside size options.
+  Usage: {% render 'size-guide', id: 'SizeGuide-x', page: page, text: html, product: product, kicker: 'Find your fit' %}
+{%- endcomment -%}
+<dialog class="modal size-guide" id="{{ id }}" aria-labelledby="{{ id }}-title" data-dialog>
+  <div class="modal__panel">
+    <button class="icon-btn modal__close" type="button" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 20 %}</button>
+    {%- if kicker != blank -%}<p class="kicker kicker--accent">{{ kicker | escape }}</p>{%- endif -%}
+    <h2 class="modal__title" id="{{ id }}-title">
+      {%- if page != blank -%}{{ page.title | escape }}{%- else -%}{{ 'products.size_guide_title' | t: title: product.title }}{%- endif -%}
+    </h2>
+    <div class="rte modal__body size-guide__body">
+      {%- if text != blank -%}{{ text }}{%- else -%}{{ page.content }}{%- endif -%}
+    </div>
+  </div>
+</dialog>

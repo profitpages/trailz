@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Trailz sections — collection tiles, spec tiles, statement strip.
+   ========================================================================== */
+
+/* ---------- Collection tiles (Canva: "Start where the trail leads") ---------- */
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+.tile__link { position: relative; display: block; overflow: hidden; aspect-ratio: .8; border-radius: var(--radius-image); background: var(--stage, var(--linen)); color: #fff; text-decoration: none; }
+.tiles--landscape .tile__link { aspect-ratio: 1.35; }
+.tiles--square .tile__link { aspect-ratio: 1; }
+.tile__img, .tile__link .art-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.tile__link:hover .tile__img { transform: scale(var(--img-zoom)); }
+.tile__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, calc(.75 * var(--tile-shade, 1))) 0%, rgba(0, 0, 0, calc(.1 * var(--tile-shade, 1))) 50%, transparent 100%); }
+.tile__body { position: absolute; left: 20px; right: 56px; bottom: 20px; display: grid; gap: 4px; }
+.tile__label { font: var(--font-heading-weight) calc(1.875rem * var(--heading-scale))/1.05 var(--font-heading); letter-spacing: -.04em; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
+.tile__text { font-size: .85rem; opacity: .9; }
+.tile__count { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.tile__go { position: absolute; right: 16px; bottom: 20px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); color: #fff; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s, background-color .2s; }
+.tile__link:hover .tile__go, .tile__link:focus-visible .tile__go { opacity: 1; transform: none; }
+.tile__link:hover .tile__go { background: var(--ember); border-color: var(--ember); }
+
+/* ---------- Spec tiles ---------- */
+.specs { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 10px; margin: 0; }
+.spec { display: grid; gap: 6px; align-content: start; padding: 18px 16px; border-radius: var(--radius-card); background: var(--card); }
+.spec__label { display: flex; align-items: center; gap: 6px; font: var(--font-heading-weight) .92rem var(--font-heading); color: color-mix(in srgb, var(--text) 70%, var(--bg)); }
+.spec__label .icon { color: var(--accent); }
+.spec__value { margin: 0; font: var(--font-heading-weight) 1.05rem/1.25 var(--font-heading); }
+.spec__value p { margin: 0; }
+
+/* ---------- Statement strip ---------- */
+.strip { padding-block: 22px; }
+.strip__inner { display: flex; align-items: center; gap: 16px 28px; }
+.strip__icon { color: var(--pine); display: grid; }
+.strip__text { flex: 1; font-weight: 600; max-width: 70ch; }
+.strip__link { flex-shrink: 0; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+
+/* ---------- Best sellers (collection tabs): heading left, pill tabs right ---------- */
+.ctabs__head { align-items: flex-end; }
+.ctabs__head .h2 { margin-top: 4px; }
+
+/* ---------- Testimonials (cards on a dark band) ---------- */
+.testi--cards .testi__head { justify-content: center; text-align: center; }
+.testi--cards .testi__head .sec-head__main { justify-items: center; }
+.testi--cards .quote figure { gap: 16px; background: color-mix(in srgb, var(--card) 85%, transparent); }
+.testi--cards .quote__by { order: -1; display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; font-size: .9rem; }
+.testi--cards .quote__avatar { grid-row: 1 / span 2; width: 44px; height: 44px; }
+.testi--cards .quote__name { grid-column: 2; font-weight: 800; }
+.testi--cards .quote__by span:not(.quote__name) { grid-column: 2; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.quote__by:not(:has(.quote__avatar)) { grid-template-columns: 1fr; }
+.quote__by:not(:has(.quote__avatar)) span { grid-column: 1 !important; }
+.testi--cards .quote__text { font-size: 1.02rem; }
+
+@media (max-width: 989px) {
+  .tiles { grid-template-columns: repeat(min(var(--cols, 4), 2), minmax(0, 1fr)); }
+  .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 749px) {
+  .tiles { gap: 10px; }
+  .tile__link { aspect-ratio: .85; }
+  .tiles--landscape { grid-template-columns: 1fr; }
+  .tiles--landscape .tile__link { aspect-ratio: 1.6; }
+  .tile__body { left: 14px; bottom: 14px; right: 14px; }
+  .tile__label { font-size: 1.35rem; }
+  .tile__go { display: none; }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip__inner { flex-direction: column; align-items: flex-start; }
+}

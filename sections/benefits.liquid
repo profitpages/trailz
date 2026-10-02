@@ -1,0 +1,435 @@
+{%- comment -%}
+  Benefits — icon + title + text blocks. Styles: standard (statement + columns), cards, divided (Canva product feature strip
+  and collection service strip), panel, pills. Every benefit is an editable block; nothing is hard-coded.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section{% if s.padding == 'none' %} section--strip{% elsif s.padding == 'compact' %} section--compact{% endif %} color-{{ s.section_scheme }}">
+  {%- if s.texture -%}{%- render 'decor', preset: 'band' -%}{%- endif -%}
+  <div class="page-width" style="position: relative; z-index: 1;">
+    <div class="{% if s.style == 'panel' %}panel color-{{ s.color_scheme }}{% endif %} benefits benefits--{{ s.style }}">
+      {%- if s.style == 'standard' and s.heading != blank -%}
+        <header class="benefits__head">
+          {%- if s.kicker != blank -%}<p class="kicker kicker--accent">{{ s.kicker | escape }}</p>{%- endif -%}
+          <div class="benefits__statement">
+            {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+            {%- if s.text != blank -%}<div class="rte sec-head__text">{{ s.text }}</div>{%- endif -%}
+          </div>
+        </header>
+      {%- else -%}
+        {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text -%}
+      {%- endif -%}
+      <ul class="feature-grid" role="list" style="--cols: {{ s.columns }};">
+        {%- for block in section.blocks -%}
+          <li class="feature"{% unless s.style == 'divided' %} data-reveal{% endunless %} {{ block.shopify_attributes }}>
+            <span class="feature__icon">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 28, height: 28 }}
+              {%- else -%}
+                {%- render 'icon', name: block.settings.icon, size: 22 -%}
+              {%- endif -%}
+            </span>
+            {%- if block.settings.title != blank -%}<h3 class="feature__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="feature__text rte">{{ block.settings.text }}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits",
+  "class": "section-benefits",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "divided",
+          "label": "Divided strip (Canva)"
+        },
+        {
+          "value": "standard",
+          "label": "Statement + columns"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "panel",
+          "label": "Inside a panel"
+        },
+        {
+          "value": "pills",
+          "label": "Compact pills"
+        }
+      ],
+      "default": "divided"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Section spacing",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "none",
+          "label": "None (edge-to-edge strip)"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "checkbox",
+      "id": "texture",
+      "label": "Topographic texture",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Panel color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "Section color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "rain",
+              "label": "Waterproof"
+            },
+            {
+              "value": "wind",
+              "label": "Windproof"
+            },
+            {
+              "value": "waves",
+              "label": "Breathable"
+            },
+            {
+              "value": "package",
+              "label": "Packable"
+            },
+            {
+              "value": "feather",
+              "label": "Lightweight"
+            },
+            {
+              "value": "shield",
+              "label": "Protection / warranty"
+            },
+            {
+              "value": "layers",
+              "label": "Layering"
+            },
+            {
+              "value": "flame",
+              "label": "Warmth"
+            },
+            {
+              "value": "snowflake",
+              "label": "Cold rated"
+            },
+            {
+              "value": "thermometer",
+              "label": "Temperature"
+            },
+            {
+              "value": "mountain",
+              "label": "Mountain"
+            },
+            {
+              "value": "tent",
+              "label": "Camp"
+            },
+            {
+              "value": "backpack",
+              "label": "Pack"
+            },
+            {
+              "value": "boot",
+              "label": "Footwear"
+            },
+            {
+              "value": "compass",
+              "label": "Navigation"
+            },
+            {
+              "value": "map",
+              "label": "Map"
+            },
+            {
+              "value": "route",
+              "label": "Trail"
+            },
+            {
+              "value": "lantern",
+              "label": "Light"
+            },
+            {
+              "value": "sleep",
+              "label": "Sleep"
+            },
+            {
+              "value": "weight",
+              "label": "Weight"
+            },
+            {
+              "value": "ruler",
+              "label": "Fit / size"
+            },
+            {
+              "value": "timer",
+              "label": "Fast setup"
+            },
+            {
+              "value": "bolt",
+              "label": "Speed"
+            },
+            {
+              "value": "wrench",
+              "label": "Repairable"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycled"
+            },
+            {
+              "value": "leaf",
+              "label": "Low impact"
+            },
+            {
+              "value": "globe",
+              "label": "Worldwide"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "package-check",
+              "label": "Free shipping"
+            },
+            {
+              "value": "rotate",
+              "label": "Returns"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "tag",
+              "label": "Offer"
+            },
+            {
+              "value": "sparkle",
+              "label": "New"
+            },
+            {
+              "value": "star",
+              "label": "Rated"
+            },
+            {
+              "value": "heart",
+              "label": "Favourite"
+            },
+            {
+              "value": "mail",
+              "label": "Email"
+            },
+            {
+              "value": "clock",
+              "label": "Hours"
+            }
+          ],
+          "default": "rain"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Weather resistant"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Sealed seams and storm-ready fabrics when the forecast changes its mind.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits — divided strip",
+      "settings": {
+        "style": "divided",
+        "columns": 4,
+        "padding": "none",
+        "section_scheme": "scheme-9"
+      },
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "rain",
+            "title": "Waterproof",
+            "text": "<p>20K membrane and fully sealed seams keep the weather outside.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "wind",
+            "title": "Windproof",
+            "text": "<p>A quiet barrier against exposed passes and cold gusts.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "waves",
+            "title": "Breathable",
+            "text": "<p>Moves moisture out when the pace picks up.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "package",
+            "title": "Packable",
+            "text": "<p>Packs down small enough to disappear in your day pack.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benefits — service strip",
+      "settings": {
+        "style": "divided",
+        "columns": 3,
+        "padding": "compact",
+        "section_scheme": "scheme-2"
+      },
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "package-check",
+            "title": "Free shipping",
+            "text": "<p>On adventure-ready orders over $150.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "rotate",
+            "title": "30-day returns",
+            "text": "<p>Try the fit. Take your time deciding.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Field-tested warranty",
+            "text": "<p>Made to be used hard, then used again.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benefits — built for the trail",
+      "settings": {
+        "style": "standard",
+        "kicker": "Built for the trail",
+        "heading": "Gear that earns its place in the pack",
+        "columns": 3,
+        "section_scheme": "scheme-1"
+      },
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "feather",
+            "title": "Lightweight",
+            "text": "<p>Every gram considered, so the miles feel shorter.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Built to last",
+            "text": "<p>Abrasion-resistant fabrics and repairable hardware.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "mountain",
+            "title": "Trail tested",
+            "text": "<p>Proven above the treeline before it reaches you.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

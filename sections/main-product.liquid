@@ -1,0 +1,450 @@
+{%- comment -%}
+  Trailz product page (Canva page 2): gallery with thumbnails + zoom, and a block-based info column
+  (kicker, title + wishlist, rating, description, price/availability, variants, buy box, secure note, accordions).
+  Everything reads from the product object and optional metafields.
+{%- endcomment -%}
+{{ 'component-product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign media_count = product.media.size
+  assign first_media_id = current_variant.featured_media.id | default: product.featured_media.id
+  case s.media_ratio
+    when 'portrait'
+      assign media_ratio = 0.8
+    when 'square'
+      assign media_ratio = 1
+    else
+      assign media_ratio = 1.13
+  endcase
+
+  assign size_guide_page = product.metafields.custom.size_guide.value | default: s.size_guide_page
+  assign size_guide_text = ''
+  if product.metafields.custom.size_guide_text != blank
+    assign size_guide_text = product.metafields.custom.size_guide_text | metafield_tag
+  endif
+  assign has_size_guide = false
+  if size_guide_page != blank or size_guide_text != blank
+    assign has_size_guide = true
+  endif
+  assign size_guide_id = 'SizeGuide-' | append: section.id
+-%}
+<product-info class="pdp color-{{ s.color_scheme }}" data-section="{{ section.id }}" data-url="{{ product.url }}" data-product-handle="{{ product.handle }}" data-recent {% if s.sticky_bar %}data-sticky{% endif %}>
+  <div class="page-width">
+    {%- if s.show_breadcrumb -%}{%- render 'breadcrumb' -%}{%- endif -%}
+
+    <div class="pdp__grid">
+      {%- comment -%} ── Gallery ── {%- endcomment -%}
+      <media-gallery class="gallery gallery--thumbs-{{ s.thumb_position }}{% if settings.grain_enable %} grain{% endif %}" style="--media-ratio: {{ media_ratio }};" data-gallery>
+        <div class="gallery__stage">
+          {%- assign media_badge = product.metafields.custom.media_badge.value | default: s.media_badge -%}
+          {%- if media_badge != blank -%}<span class="caption-chip gallery__note">{{ media_badge | escape }}</span>{%- endif -%}
+          {%- if media_count > 1 -%}<span class="gallery__count" aria-hidden="true"><span data-gallery-index>1</span> / {{ media_count }}</span>{%- endif -%}
+
+          <ul class="gallery__track" role="list" data-gallery-track>
+            {%- if media_count > 0 -%}
+              {%- for media in product.media -%}
+                <li class="gallery__slide" data-media-id="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}">
+                  {%- case media.media_type -%}
+                    {%- when 'image' -%}
+                      {%- liquid
+                        assign media_alt = media.alt | default: product.title
+                        assign media_load = 'lazy'
+                        if media.id == first_media_id or forloop.first
+                          assign media_load = 'eager'
+                        endif
+                      -%}
+                      {%- if media_load == 'eager' -%}
+                        {{ media | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 960, 1200, 1500, 1800', sizes: '(min-width: 990px) 56vw, 100vw', alt: media_alt, class: 'gallery__img' }}
+                      {%- else -%}
+                        {{ media | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1500, 1800', sizes: '(min-width: 990px) 56vw, 100vw', alt: media_alt, class: 'gallery__img' }}
+                      {%- endif -%}
+                      {%- if s.enable_zoom -%}<button class="gallery__zoom-hit" type="button" data-zoom="{{ media.id }}" aria-label="{{ 'products.zoom' | t }}"></button>{%- endif -%}
+                    {%- when 'video', 'external_video' -%}
+                      <div class="gallery__video">{{ media | media_tag: image_size: '1500x', autoplay: false, loop: false, controls: true, preload: 'none' }}</div>
+                    {%- when 'model' -%}
+                      <div class="gallery__video">{{ media | model_viewer_tag: image_size: '1500x', reveal: 'interaction', toggleable: true }}</div>
+                  {%- endcase -%}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              <li class="gallery__slide gallery__slide--art">{%- render 'gear-art', name: 'tent', tone: 'sage' -%}</li>
+            {%- endif -%}
+          </ul>
+          <span class="gallery__fade" aria-hidden="true"></span>
+
+          <div class="gallery__controls">
+            {%- if media_count > 1 -%}
+              <button class="circle-btn circle-btn--glass" type="button" data-gallery-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+              <button class="circle-btn circle-btn--glass" type="button" data-gallery-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+            {%- endif -%}
+            {%- if s.enable_zoom and media_count > 0 -%}
+              <button class="pill-btn pill-btn--glass" type="button" data-zoom>{% render 'icon', name: 'expand', size: 16 %}<span>{{ 'products.zoom_short' | t }}</span></button>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if media_count > 1 -%}
+          <ul class="gallery__thumbs" role="list">
+            {%- for media in product.media -%}
+              <li>
+                <button class="gallery__thumb{% if media.id == first_media_id %} is-active{% endif %}" type="button" data-thumb="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}"{% if media.id == first_media_id %} aria-current="true"{% endif %}>
+                  {{ media.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120, 240' }}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="gallery__thumb-play">{% render 'icon', name: 'play', size: 14 %}</span>{%- endif -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if s.enable_zoom and media_count > 0 -%}
+          <dialog class="zoom" data-zoom-dialog aria-label="{{ 'products.zoom' | t }}">
+            <button class="icon-btn icon-btn--ring zoom__close" type="button" data-zoom-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+            <div class="zoom__list">
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'image' -%}
+                  {%- assign zoom_alt = media.alt | default: product.title -%}
+                  <div class="zoom__item" data-zoom-item="{{ media.id }}">{{ media | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '1000, 1600, 2400', sizes: '100vw', alt: zoom_alt }}</div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </dialog>
+        {%- endif -%}
+      </media-gallery>
+
+      {%- comment -%} ── Info ── {%- endcomment -%}
+      <div class="pdp__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'kicker' -%}
+              {%- liquid
+                assign kicker_text = block.settings.text
+                if kicker_text == blank
+                  assign kicker_text = product.metafields.custom.kicker.value | default: product.metafields.custom.badge.value | default: product.type
+                endif
+              -%}
+              {%- if kicker_text != blank or block.settings.show_share -%}
+                <div class="pdp__top" {{ block.shopify_attributes }}>
+                  {%- if kicker_text != blank -%}
+                    {%- if block.settings.style == 'pill' -%}
+                      <p class="pill pill--blush pdp__badge">{{ kicker_text | escape }}</p>
+                    {%- else -%}
+                      <p class="kicker kicker--accent pdp__kicker">{{ kicker_text | escape }}</p>
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- if block.settings.show_share -%}
+                    <button class="icon-btn pdp__share-btn" type="button" data-share data-url="{{ request.origin }}{{ product.url }}" data-title="{{ product.title | escape }}" aria-label="{{ 'products.share' | t }}">{% render 'icon', name: 'share', size: 18 %}</button>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'title' -%}
+              <div class="pdp__title-row" {{ block.shopify_attributes }}>
+                <div class="pdp__title-wrap">
+                  <h1 class="pdp__title">{{ product.title | escape }}</h1>
+                  {%- if block.settings.show_vendor and product.vendor != blank -%}<p class="pdp__vendor">{{ product.vendor | escape }}</p>{%- endif -%}
+                </div>
+                {%- if block.settings.show_wishlist -%}{%- render 'wishlist-button', product: product, class: 'wish--square' -%}{%- endif -%}
+              </div>
+
+            {%- when 'description' -%}
+              <div class="pdp__lead rte" {{ block.shopify_attributes }}>
+                {%- if block.settings.text != blank -%}{{ block.settings.text }}{%- else -%}<p>{{ product.description | strip_html | truncatewords: block.settings.words }}</p>{%- endif -%}
+              </div>
+
+            {%- when 'rating' -%}
+              {%- if product.metafields.reviews.rating.value != blank -%}
+                <div class="pdp__rating" {{ block.shopify_attributes }}>{%- render 'rating', product: product, show_count: true, link: '#reviews' -%}</div>
+              {%- endif -%}
+
+            {%- when 'divider' -%}
+              <hr class="pdp__rule" {{ block.shopify_attributes }}>
+
+            {%- when 'price' -%}
+              <div class="pdp__price-row" {{ block.shopify_attributes }}>
+                <div class="pdp__price-main">
+                  {%- if block.settings.label != blank -%}<p class="small-label pdp__price-label">{{ block.settings.label | escape }}</p>{%- endif -%}
+                  <div class="pdp__price" data-product-price>
+                    {%- render 'price', product: product, variant: current_variant, size: 'lg', show_save: true -%}
+                  </div>
+                </div>
+                {%- if block.settings.show_stock or block.settings.note != blank -%}
+                  <div class="pdp__avail">
+                    {%- if block.settings.show_stock -%}
+                      <p class="pdp__avail-title" data-availability>
+                        {%- if current_variant.available -%}
+                          {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.threshold -%}
+                            <span class="is-low">{{ 'products.low_stock' | t: count: current_variant.inventory_quantity }}</span>
+                          {%- else -%}
+                            {%- assign in_stock_msg = block.settings.in_stock_text -%}
+                            {%- if in_stock_msg == blank -%}{%- assign in_stock_msg = 'products.in_stock' | t -%}{%- endif -%}
+                            <span>{{ in_stock_msg | escape }}</span>
+                          {%- endif -%}
+                        {%- else -%}
+                          <span class="is-out">{{ 'products.sold_out' | t }}</span>
+                        {%- endif -%}
+                      </p>
+                    {%- endif -%}
+                    {%- if block.settings.note != blank -%}<p class="pdp__avail-note">{{ block.settings.note | escape }}</p>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+              {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+                <p class="pdp__tax">
+                  {%- if cart.taxes_included -%}{{ 'products.taxes_included' | t }} {% endif -%}
+                  {%- if shop.shipping_policy.body != blank -%}{{ 'products.shipping_at_checkout_html' | t: link: shop.shipping_policy.url }}{%- endif -%}
+                </p>
+              {%- endif -%}
+
+            {%- when 'inventory' -%}
+              <p class="pdp__stock" data-inventory {{ block.shopify_attributes }}>
+                {%- if current_variant.available -%}
+                  {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.threshold -%}
+                    <span class="dot dot--low"></span>{{ 'products.low_stock' | t: count: current_variant.inventory_quantity }}
+                  {%- else -%}
+                    <span class="dot"></span>{%- if block.settings.in_stock_text != blank -%}{{ block.settings.in_stock_text | escape }}{%- else -%}{{ 'products.in_stock' | t }}{%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
+              </p>
+
+            {%- when 'highlights' -%}
+              {%- liquid
+                assign pills = product.metafields.custom.highlights.value
+                if pills == blank
+                  assign pills = block.settings.items | newline_to_br | split: '<br />'
+                endif
+              -%}
+              <ul class="story__chips pdp__chips" role="list" {{ block.shopify_attributes }}>
+                {%- for p in pills -%}{%- assign pt = p | strip -%}{%- if pt != blank -%}<li>{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+
+            {%- when 'variant_picker' -%}
+              {%- assign fit_note = product.metafields.custom.fit_note.value | default: block.settings.fit_note -%}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'variant-picker', product: product, form_id: form_id, uid: section.id, size_guide_id: size_guide_id, has_size_guide: has_size_guide, fit_note: fit_note, style: block.settings.style -%}
+              </div>
+
+            {%- when 'buy_buttons' -%}
+              <div class="pdp__buy" {{ block.shopify_attributes }}>
+                {%- render 'product-form', product: product, form_id: form_id, variant: current_variant, show_qty: block.settings.show_qty, show_buy_now: block.settings.show_buy_now, show_wishlist: false -%}
+              </div>
+
+            {%- when 'secure_note' -%}
+              {%- if block.settings.text != blank -%}
+                <p class="pdp__secure" {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon, size: 20 -%}<span>{{ block.settings.text | escape }}</span></p>
+              {%- endif -%}
+
+            {%- when 'reassurance' -%}
+              <ul class="reassure color-{{ block.settings.color_scheme }}" role="list" {{ block.shopify_attributes }}>
+                {%- assign r_icons = 'truck,rotate,shield,gift' | split: ',' -%}
+                {%- for i in (1..4) -%}
+                  {%- assign key = 'text_' | append: i -%}
+                  {%- if block.settings[key] != blank -%}
+                    <li>{%- render 'icon', name: r_icons[forloop.index0], size: 20 -%}<span>{{ block.settings[key] | escape }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'specs' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'product-specs', product: product, layout: 'list', heading: block.settings.heading -%}</div>
+
+            {%- when 'collapsible' -%}
+              {%- render 'detail-row', block: block, product: product, compact: true -%}
+
+            {%- when 'share' -%}
+              <button class="link-underline pdp__share" type="button" data-share data-url="{{ request.origin }}{{ product.url }}" data-title="{{ product.title | escape }}" {{ block.shopify_attributes }}>{% render 'icon', name: 'share', size: 16 %} {{ 'products.share' | t }}</button>
+
+            {%- when 'custom_liquid' -%}
+              <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if has_size_guide -%}
+    {%- render 'size-guide', id: size_guide_id, page: size_guide_page, text: size_guide_text, product: product, kicker: s.size_guide_kicker -%}
+  {%- endif -%}
+
+  {%- if s.sticky_bar and product.available -%}
+    <div class="sticky-buy color-{{ s.color_scheme }}" data-sticky-bar aria-hidden="true">
+      <div class="sticky-buy__media">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</div>
+      <div class="sticky-buy__info">
+        <p class="sticky-buy__title">{{ product.title | escape }}</p>
+        <div class="sticky-buy__meta" data-sticky-price>{%- render 'price', product: product, variant: current_variant -%}</div>
+      </div>
+      <button class="btn btn--solid btn--sm" type="submit" form="{{ form_id }}" name="add" tabindex="-1" data-sticky-add>{{ 'products.add_to_cart' | t }}</button>
+    </div>
+  {%- endif -%}
+</product-info>
+
+{%- comment -%} Product structured data {%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "description": {{ product.description | strip_html | json }},
+    {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
+    {%- if current_variant.barcode != blank -%}"gtin": {{ current_variant.barcode | json }},{%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    {%- assign r = product.metafields.reviews.rating.value -%}
+    {%- if r != blank -%}
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ r.rating | json }}, "bestRating": {{ r.scale_max | json }}, "reviewCount": {{ product.metafields.reviews.rating_count.value | default: 1 | json }} },
+    {%- endif -%}
+    "offers": [
+      {%- for variant in product.variants -%}
+        { "@type": "Offer", {% if variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %} "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}", "price": {{ variant.price | divided_by: 100.00 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "url": {{ request.origin | append: variant.url | json }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "header", "content": "Media" },
+    {
+      "type": "select", "id": "media_ratio", "label": "Main image shape",
+      "options": [{ "value": "landscape", "label": "Landscape (Canva)" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait 4:5" }],
+      "default": "landscape"
+    },
+    {
+      "type": "select", "id": "thumb_position", "label": "Thumbnails",
+      "options": [{ "value": "grid", "label": "Grid of four under the image" }, { "value": "row", "label": "Scrolling row" }],
+      "default": "grid"
+    },
+    { "type": "checkbox", "id": "enable_zoom", "label": "Enable image zoom", "default": true },
+    { "type": "text", "id": "media_badge", "label": "Image caption", "info": "Small caption on the main image, e.g. 'Alpine field test'. The product metafield custom.media_badge overrides it." },
+    { "type": "header", "content": "Size guide" },
+    { "type": "page", "id": "size_guide_page", "label": "Size guide page", "info": "Adds a 'Size guide' link beside size options. A product's custom.size_guide (page reference) or custom.size_guide_text (rich text) metafield overrides it." },
+    { "type": "text", "id": "size_guide_kicker", "label": "Size guide kicker", "default": "Find your fit" },
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add-to-cart bar", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "kicker", "name": "Kicker", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "info": "Defaults to the custom.kicker metafield, then custom.badge, then the product type." },
+        { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "label", "label": "Accent label" }, { "value": "pill", "label": "Pill" }], "default": "label" },
+        { "type": "checkbox", "id": "show_share", "label": "Show share button", "default": false }
+      ]
+    },
+    {
+      "type": "title", "name": "Title", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+        { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button beside the title", "default": true }
+      ]
+    },
+    {
+      "type": "description", "name": "Short description", "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "info": "Connect a metafield, or leave empty to use the start of the description." },
+        { "type": "range", "id": "words", "label": "Words from description", "min": 10, "max": 80, "step": 5, "default": 40 }
+      ]
+    },
+    { "type": "rating", "name": "Rating", "limit": 1 },
+    { "type": "divider", "name": "Divider" },
+    {
+      "type": "price", "name": "Price & availability", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label above the price", "default": "Field price" },
+        { "type": "checkbox", "id": "show_stock", "label": "Show availability", "default": true },
+        { "type": "text", "id": "in_stock_text", "label": "In-stock message", "default": "Ready to ship" },
+        { "type": "range", "id": "threshold", "label": "Show low stock below", "min": 1, "max": 20, "step": 1, "default": 5 },
+        { "type": "text", "id": "note", "label": "Note under availability", "default": "Free shipping on adventure-ready orders" }
+      ]
+    },
+    {
+      "type": "inventory", "name": "Stock status", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "in_stock_text", "label": "In-stock message", "default": "In stock — ships within 1–2 business days" },
+        { "type": "range", "id": "threshold", "label": "Show low stock below", "min": 1, "max": 20, "step": 1, "default": 5 }
+      ]
+    },
+    {
+      "type": "highlights", "name": "Feature chips", "limit": 1,
+      "settings": [
+        { "type": "textarea", "id": "items", "label": "Chips (one per line)", "default": "Waterproof\nPackable", "info": "The product metafield custom.highlights (list) overrides these." }
+      ]
+    },
+    {
+      "type": "variant_picker", "name": "Variant picker", "limit": 1,
+      "settings": [
+        { "type": "select", "id": "style", "label": "Option style", "options": [{ "value": "buttons", "label": "Buttons" }, { "value": "dropdown", "label": "Dropdowns" }], "default": "buttons", "info": "Colour options with swatches always show as swatches." },
+        { "type": "text", "id": "fit_note", "label": "Fit note under size options", "info": "The product metafield custom.fit_note overrides it." }
+      ]
+    },
+    {
+      "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_qty", "label": "Show quantity selector", "default": true },
+        { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy it now", "default": true, "info": "Shopify's dynamic checkout button." }
+      ]
+    },
+    {
+      "type": "secure_note", "name": "Secure note", "limit": 2,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Secure checkout, tracked delivery, and a 30-day field-test return window." },
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Delivery" }, { "value": "rotate", "label": "Returns" }, { "value": "package-check", "label": "Parcel" }, { "value": "leaf", "label": "Leaf" }], "default": "shield" }
+      ]
+    },
+    {
+      "type": "reassurance", "name": "Reassurance panel", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text_1", "label": "Shipping", "default": "Free shipping on orders over $150" },
+        { "type": "text", "id": "text_2", "label": "Returns", "default": "30-day field-test returns" },
+        { "type": "text", "id": "text_3", "label": "Security", "default": "Secure checkout" },
+        { "type": "text", "id": "text_4", "label": "Gift", "default": "Lifetime workmanship warranty" },
+        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+      ]
+    },
+    {
+      "type": "specs", "name": "Specifications list", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Specifications" },
+        { "type": "paragraph", "content": "Lists the outdoor metafields (weight, material, waterproof rating…) that this product has. Hidden when it has none." }
+      ]
+    },
+    {
+      "type": "collapsible", "name": "Collapsible row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+        {
+          "type": "select", "id": "source", "label": "Content source",
+          "options": [
+            { "value": "description", "label": "Product description" },
+            { "value": "features", "label": "Metafield: custom.features" },
+            { "value": "specs", "label": "Specifications (outdoor metafields)" },
+            { "value": "materials", "label": "Metafields: material + care" },
+            { "value": "care", "label": "Metafield: custom.care" },
+            { "value": "warranty", "label": "Metafield: custom.warranty" },
+            { "value": "shipping_policy", "label": "Store shipping policy" },
+            { "value": "refund_policy", "label": "Store refund policy" },
+            { "value": "custom", "label": "Text below" }
+          ],
+          "default": "description"
+        },
+        { "type": "richtext", "id": "content", "label": "Text", "info": "Shown when the selected source is empty, or when the source is 'Text below'." },
+        { "type": "page", "id": "page", "label": "Content from page" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    { "type": "share", "name": "Share", "limit": 1 },
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid" }] }
+  ]
+}
+{% endschema %}
