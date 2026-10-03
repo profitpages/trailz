@@ -228,6 +228,16 @@
                 {%- render 'variant-picker', product: product, form_id: form_id, uid: section.id, size_guide_id: size_guide_id, has_size_guide: has_size_guide, fit_note: fit_note, style: block.settings.style -%}
               </div>
 
+            {%- when 'quantity_breaks' -%}
+              <div class="pdp__qb" {{ block.shopify_attributes }}>
+                {%- render 'pp-quantity-breaks', product: product, variant: current_variant, form_id: form_id, heading: block.settings.heading, uid: section.id -%}
+              </div>
+
+            {%- when 'bundle' -%}
+              <div class="pdp__bundle" {{ block.shopify_attributes }}>
+                {%- render 'pp-bundle', product: product, variant: current_variant, heading: block.settings.heading -%}
+              </div>
+
             {%- when 'buy_buttons' -%}
               <div class="pdp__buy" {{ block.shopify_attributes }}>
                 {%- render 'product-form', product: product, form_id: form_id, variant: current_variant, show_qty: block.settings.show_qty, show_buy_now: block.settings.show_buy_now, show_wishlist: false -%}
@@ -311,140 +321,530 @@
   "name": "Product information",
   "class": "section-main-product",
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "header", "content": "Media" },
     {
-      "type": "select", "id": "media_ratio", "label": "Main image shape",
-      "options": [{ "value": "landscape", "label": "Landscape (Canva)" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait 4:5" }],
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Main image shape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape (Canva)"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        }
+      ],
       "default": "landscape"
     },
     {
-      "type": "select", "id": "thumb_position", "label": "Thumbnails",
-      "options": [{ "value": "grid", "label": "Grid of four under the image" }, { "value": "row", "label": "Scrolling row" }],
+      "type": "select",
+      "id": "thumb_position",
+      "label": "Thumbnails",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid of four under the image"
+        },
+        {
+          "value": "row",
+          "label": "Scrolling row"
+        }
+      ],
       "default": "grid"
     },
-    { "type": "checkbox", "id": "enable_zoom", "label": "Enable image zoom", "default": true },
-    { "type": "text", "id": "media_badge", "label": "Image caption", "info": "Small caption on the main image, e.g. 'Alpine field test'. The product metafield custom.media_badge overrides it." },
-    { "type": "header", "content": "Size guide" },
-    { "type": "page", "id": "size_guide_page", "label": "Size guide page", "info": "Adds a 'Size guide' link beside size options. A product's custom.size_guide (page reference) or custom.size_guide_text (rich text) metafield overrides it." },
-    { "type": "text", "id": "size_guide_kicker", "label": "Size guide kicker", "default": "Find your fit" },
-    { "type": "header", "content": "Layout" },
-    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add-to-cart bar", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable image zoom",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "media_badge",
+      "label": "Image caption",
+      "info": "Small caption on the main image, e.g. 'Alpine field test'. The product metafield custom.media_badge overrides it."
+    },
+    {
+      "type": "header",
+      "content": "Size guide"
+    },
+    {
+      "type": "page",
+      "id": "size_guide_page",
+      "label": "Size guide page",
+      "info": "Adds a 'Size guide' link beside size options. A product's custom.size_guide (page reference) or custom.size_guide_text (rich text) metafield overrides it."
+    },
+    {
+      "type": "text",
+      "id": "size_guide_kicker",
+      "label": "Size guide kicker",
+      "default": "Find your fit"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_bar",
+      "label": "Sticky add-to-cart bar",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-7"
+    }
   ],
   "blocks": [
-    { "type": "@app" },
     {
-      "type": "kicker", "name": "Kicker", "limit": 1,
-      "settings": [
-        { "type": "text", "id": "text", "label": "Text", "info": "Defaults to the custom.kicker metafield, then custom.badge, then the product type." },
-        { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "label", "label": "Accent label" }, { "value": "pill", "label": "Pill" }], "default": "label" },
-        { "type": "checkbox", "id": "show_share", "label": "Show share button", "default": false }
-      ]
+      "type": "@app"
     },
     {
-      "type": "title", "name": "Title", "limit": 1,
+      "type": "kicker",
+      "name": "Kicker",
+      "limit": 1,
       "settings": [
-        { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
-        { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button beside the title", "default": true }
-      ]
-    },
-    {
-      "type": "description", "name": "Short description", "limit": 1,
-      "settings": [
-        { "type": "richtext", "id": "text", "label": "Text", "info": "Connect a metafield, or leave empty to use the start of the description." },
-        { "type": "range", "id": "words", "label": "Words from description", "min": 10, "max": 80, "step": 5, "default": 40 }
-      ]
-    },
-    { "type": "rating", "name": "Rating", "limit": 1 },
-    { "type": "divider", "name": "Divider" },
-    {
-      "type": "price", "name": "Price & availability", "limit": 1,
-      "settings": [
-        { "type": "text", "id": "label", "label": "Label above the price", "default": "Field price" },
-        { "type": "checkbox", "id": "show_stock", "label": "Show availability", "default": true },
-        { "type": "text", "id": "in_stock_text", "label": "In-stock message", "default": "Ready to ship" },
-        { "type": "range", "id": "threshold", "label": "Show low stock below", "min": 1, "max": 20, "step": 1, "default": 5 },
-        { "type": "text", "id": "note", "label": "Note under availability", "default": "Free shipping on adventure-ready orders" }
-      ]
-    },
-    {
-      "type": "inventory", "name": "Stock status", "limit": 1,
-      "settings": [
-        { "type": "text", "id": "in_stock_text", "label": "In-stock message", "default": "In stock — ships within 1–2 business days" },
-        { "type": "range", "id": "threshold", "label": "Show low stock below", "min": 1, "max": 20, "step": 1, "default": 5 }
-      ]
-    },
-    {
-      "type": "highlights", "name": "Feature chips", "limit": 1,
-      "settings": [
-        { "type": "textarea", "id": "items", "label": "Chips (one per line)", "default": "Waterproof\nPackable", "info": "The product metafield custom.highlights (list) overrides these." }
-      ]
-    },
-    {
-      "type": "variant_picker", "name": "Variant picker", "limit": 1,
-      "settings": [
-        { "type": "select", "id": "style", "label": "Option style", "options": [{ "value": "buttons", "label": "Buttons" }, { "value": "dropdown", "label": "Dropdowns" }], "default": "buttons", "info": "Colour options with swatches always show as swatches." },
-        { "type": "text", "id": "fit_note", "label": "Fit note under size options", "info": "The product metafield custom.fit_note overrides it." }
-      ]
-    },
-    {
-      "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
-      "settings": [
-        { "type": "checkbox", "id": "show_qty", "label": "Show quantity selector", "default": true },
-        { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy it now", "default": true, "info": "Shopify's dynamic checkout button." }
-      ]
-    },
-    {
-      "type": "secure_note", "name": "Secure note", "limit": 2,
-      "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Secure checkout, tracked delivery, and a 30-day field-test return window." },
-        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Delivery" }, { "value": "rotate", "label": "Returns" }, { "value": "package-check", "label": "Parcel" }, { "value": "leaf", "label": "Leaf" }], "default": "shield" }
-      ]
-    },
-    {
-      "type": "reassurance", "name": "Reassurance panel", "limit": 1,
-      "settings": [
-        { "type": "text", "id": "text_1", "label": "Shipping", "default": "Free shipping on orders over $150" },
-        { "type": "text", "id": "text_2", "label": "Returns", "default": "30-day field-test returns" },
-        { "type": "text", "id": "text_3", "label": "Security", "default": "Secure checkout" },
-        { "type": "text", "id": "text_4", "label": "Gift", "default": "Lifetime workmanship warranty" },
-        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
-      ]
-    },
-    {
-      "type": "specs", "name": "Specifications list", "limit": 1,
-      "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Specifications" },
-        { "type": "paragraph", "content": "Lists the outdoor metafields (weight, material, waterproof rating…) that this product has. Hidden when it has none." }
-      ]
-    },
-    {
-      "type": "collapsible", "name": "Collapsible row",
-      "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
         {
-          "type": "select", "id": "source", "label": "Content source",
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "Defaults to the custom.kicker metafield, then custom.badge, then the product type."
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
           "options": [
-            { "value": "description", "label": "Product description" },
-            { "value": "features", "label": "Metafield: custom.features" },
-            { "value": "specs", "label": "Specifications (outdoor metafields)" },
-            { "value": "materials", "label": "Metafields: material + care" },
-            { "value": "care", "label": "Metafield: custom.care" },
-            { "value": "warranty", "label": "Metafield: custom.warranty" },
-            { "value": "shipping_policy", "label": "Store shipping policy" },
-            { "value": "refund_policy", "label": "Store refund policy" },
-            { "value": "custom", "label": "Text below" }
+            {
+              "value": "label",
+              "label": "Accent label"
+            },
+            {
+              "value": "pill",
+              "label": "Pill"
+            }
+          ],
+          "default": "label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_share",
+          "label": "Show share button",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_wishlist",
+          "label": "Show wishlist button beside the title",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Short description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "info": "Connect a metafield, or leave empty to use the start of the description."
+        },
+        {
+          "type": "range",
+          "id": "words",
+          "label": "Words from description",
+          "min": 10,
+          "max": 80,
+          "step": 5,
+          "default": 40
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Rating",
+      "limit": 1
+    },
+    {
+      "type": "divider",
+      "name": "Divider"
+    },
+    {
+      "type": "price",
+      "name": "Price & availability",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label above the price",
+          "default": "Field price"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_stock",
+          "label": "Show availability",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "in_stock_text",
+          "label": "In-stock message",
+          "default": "Ready to ship"
+        },
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "Show low stock below",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note under availability",
+          "default": "Free shipping on adventure-ready orders"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "Stock status",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "in_stock_text",
+          "label": "In-stock message",
+          "default": "In stock — ships within 1–2 business days"
+        },
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "Show low stock below",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    },
+    {
+      "type": "highlights",
+      "name": "Feature chips",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "Chips (one per line)",
+          "default": "Waterproof\nPackable",
+          "info": "The product metafield custom.highlights (list) overrides these."
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Option style",
+          "options": [
+            {
+              "value": "buttons",
+              "label": "Buttons"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdowns"
+            }
+          ],
+          "default": "buttons",
+          "info": "Colour options with swatches always show as swatches."
+        },
+        {
+          "type": "text",
+          "id": "fit_note",
+          "label": "Fit note under size options",
+          "info": "The product metafield custom.fit_note overrides it."
+        }
+      ]
+    },
+    {
+      "type": "quantity_breaks",
+      "name": "Quantity breaks",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Stock up and save"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the tiers you set up in Profit Pages → Bundle Offers → Quantity breaks. Hidden on products without a rule."
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bought together",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Build your kit"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the bundle you set up in Profit Pages → Bundle Offers → Bought together. Hidden on products without one."
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_qty",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_buy_now",
+          "label": "Show Buy it now",
+          "default": true,
+          "info": "Shopify's dynamic checkout button."
+        }
+      ]
+    },
+    {
+      "type": "secure_note",
+      "name": "Secure note",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Secure checkout, tracked delivery, and a 30-day field-test return window."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "rotate",
+              "label": "Returns"
+            },
+            {
+              "value": "package-check",
+              "label": "Parcel"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            }
+          ],
+          "default": "shield"
+        }
+      ]
+    },
+    {
+      "type": "reassurance",
+      "name": "Reassurance panel",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Shipping",
+          "default": "Free shipping on orders over $150"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Returns",
+          "default": "30-day field-test returns"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Security",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "Gift",
+          "default": "Lifetime workmanship warranty"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-7"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "name": "Specifications list",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Specifications"
+        },
+        {
+          "type": "paragraph",
+          "content": "Lists the outdoor metafields (weight, material, waterproof rating…) that this product has. Hidden when it has none."
+        }
+      ]
+    },
+    {
+      "type": "collapsible",
+      "name": "Collapsible row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Details"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Content source",
+          "options": [
+            {
+              "value": "description",
+              "label": "Product description"
+            },
+            {
+              "value": "features",
+              "label": "Metafield: custom.features"
+            },
+            {
+              "value": "specs",
+              "label": "Specifications (outdoor metafields)"
+            },
+            {
+              "value": "materials",
+              "label": "Metafields: material + care"
+            },
+            {
+              "value": "care",
+              "label": "Metafield: custom.care"
+            },
+            {
+              "value": "warranty",
+              "label": "Metafield: custom.warranty"
+            },
+            {
+              "value": "shipping_policy",
+              "label": "Store shipping policy"
+            },
+            {
+              "value": "refund_policy",
+              "label": "Store refund policy"
+            },
+            {
+              "value": "custom",
+              "label": "Text below"
+            }
           ],
           "default": "description"
         },
-        { "type": "richtext", "id": "content", "label": "Text", "info": "Shown when the selected source is empty, or when the source is 'Text below'." },
-        { "type": "page", "id": "page", "label": "Content from page" },
-        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "info": "Shown when the selected source is empty, or when the source is 'Text below'."
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Content from page"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
       ]
     },
-    { "type": "share", "name": "Share", "limit": 1 },
-    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid" }] }
+    {
+      "type": "share",
+      "name": "Share",
+      "limit": 1
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

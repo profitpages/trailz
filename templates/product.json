@@ -3,20 +3,125 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "kicker": { "type": "kicker", "settings": { "text": "", "style": "label", "show_share": false } },
-        "title": { "type": "title", "settings": { "show_vendor": false, "show_wishlist": true } },
-        "rating": { "type": "rating", "settings": {} },
-        "description": { "type": "description", "settings": { "text": "", "words": 40 } },
-        "price": { "type": "price", "settings": { "label": "Field price", "show_stock": true, "in_stock_text": "Ready to ship", "threshold": 5, "note": "Free shipping on adventure-ready orders" } },
-        "variants": { "type": "variant_picker", "settings": { "style": "buttons", "fit_note": "" } },
-        "buy": { "type": "buy_buttons", "settings": { "show_qty": true, "show_buy_now": true } },
-        "secure": { "type": "secure_note", "settings": { "text": "Secure checkout, tracked delivery, and a 30-day field-test return window.", "icon": "shield" } },
-        "details": { "type": "collapsible", "settings": { "heading": "Details", "source": "description", "content": "", "open": true } },
-        "care": { "type": "collapsible", "settings": { "heading": "Materials & care", "source": "materials", "content": "" } },
-        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "source": "shipping_policy", "content": "<p>Orders leave our trailhead within 1–2 business days. Return unworn gear within 30 days, or contact our field team if the fit needs another look.</p>" } },
-        "warranty": { "type": "collapsible", "settings": { "heading": "Warranty", "source": "warranty", "content": "<p>Every piece is covered by our Trailz lifetime workmanship warranty. If a stitch, zip or seam lets you down, we will make it right.</p>" } }
+        "kicker": {
+          "type": "kicker",
+          "settings": {
+            "text": "",
+            "style": "label",
+            "show_share": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": false,
+            "show_wishlist": true
+          }
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text": "",
+            "words": 40
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "label": "Field price",
+            "show_stock": true,
+            "in_stock_text": "Ready to ship",
+            "threshold": 5,
+            "note": "Free shipping on adventure-ready orders"
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "buttons",
+            "fit_note": ""
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_qty": true,
+            "show_buy_now": true
+          }
+        },
+        "secure": {
+          "type": "secure_note",
+          "settings": {
+            "text": "Secure checkout, tracked delivery, and a 30-day field-test return window.",
+            "icon": "shield"
+          }
+        },
+        "details": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Details",
+            "source": "description",
+            "content": "",
+            "open": true
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Materials & care",
+            "source": "materials",
+            "content": ""
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping & returns",
+            "source": "shipping_policy",
+            "content": "<p>Orders leave our trailhead within 1–2 business days. Return unworn gear within 30 days, or contact our field team if the fit needs another look.</p>"
+          }
+        },
+        "warranty": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Warranty",
+            "source": "warranty",
+            "content": "<p>Every piece is covered by our Trailz lifetime workmanship warranty. If a stitch, zip or seam lets you down, we will make it right.</p>"
+          }
+        },
+        "quantity_breaks": {
+          "type": "quantity_breaks",
+          "settings": {
+            "heading": "Stock up and save"
+          }
+        },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Build your kit"
+          }
+        }
       },
-      "block_order": ["kicker", "title", "rating", "description", "price", "variants", "buy", "secure", "details", "care", "shipping", "warranty"],
+      "block_order": [
+        "kicker",
+        "title",
+        "rating",
+        "description",
+        "price",
+        "variants",
+        "quantity_breaks",
+        "buy",
+        "bundle",
+        "secure",
+        "details",
+        "care",
+        "shipping",
+        "warranty"
+      ],
       "settings": {
         "show_breadcrumb": true,
         "media_ratio": "landscape",
@@ -31,41 +136,168 @@
     "features": {
       "type": "benefits",
       "blocks": {
-        "waterproof": { "type": "benefit", "settings": { "icon": "rain", "title": "Waterproof", "text": "<p>Sealed seams and storm-ready fabric keep the weather outside.</p>" } },
-        "windproof": { "type": "benefit", "settings": { "icon": "wind", "title": "Windproof", "text": "<p>A quiet barrier against exposed passes and cold gusts.</p>" } },
-        "breathable": { "type": "benefit", "settings": { "icon": "waves", "title": "Breathable", "text": "<p>Moves moisture out when the pace picks up.</p>" } },
-        "packable": { "type": "benefit", "settings": { "icon": "package", "title": "Packable", "text": "<p>Packs down small enough to disappear in your day pack.</p>" } }
+        "waterproof": {
+          "type": "benefit",
+          "settings": {
+            "icon": "rain",
+            "title": "Waterproof",
+            "text": "<p>Sealed seams and storm-ready fabric keep the weather outside.</p>"
+          }
+        },
+        "windproof": {
+          "type": "benefit",
+          "settings": {
+            "icon": "wind",
+            "title": "Windproof",
+            "text": "<p>A quiet barrier against exposed passes and cold gusts.</p>"
+          }
+        },
+        "breathable": {
+          "type": "benefit",
+          "settings": {
+            "icon": "waves",
+            "title": "Breathable",
+            "text": "<p>Moves moisture out when the pace picks up.</p>"
+          }
+        },
+        "packable": {
+          "type": "benefit",
+          "settings": {
+            "icon": "package",
+            "title": "Packable",
+            "text": "<p>Packs down small enough to disappear in your day pack.</p>"
+          }
+        }
       },
-      "block_order": ["waterproof", "windproof", "breathable", "packable"],
-      "settings": { "kicker": "", "heading": "", "style": "divided", "columns": 4, "padding": "none", "texture": false, "color_scheme": "scheme-9", "section_scheme": "scheme-9" }
+      "block_order": [
+        "waterproof",
+        "windproof",
+        "breathable",
+        "packable"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "",
+        "style": "divided",
+        "columns": 4,
+        "padding": "none",
+        "texture": false,
+        "color_scheme": "scheme-9",
+        "section_scheme": "scheme-9"
+      }
     },
     "specs": {
       "type": "product-specifications",
-      "settings": { "kicker": "Field specs", "heading": "Built to the numbers", "layout": "grid", "keys": "weight,dimensions,packed_size,capacity,material,waterproof_rating,temperature_rating,activity,terrain,season,durability", "color_scheme": "scheme-7" }
+      "settings": {
+        "kicker": "Field specs",
+        "heading": "Built to the numbers",
+        "layout": "grid",
+        "keys": "weight,dimensions,packed_size,capacity,material,waterproof_rating,temperature_rating,activity,terrain,season,durability",
+        "color_scheme": "scheme-7"
+      }
     },
     "journey": {
       "type": "story",
       "blocks": {
-        "kicker": { "type": "kicker", "settings": { "text": "Made for the in-between", "accent": true } },
-        "heading": { "type": "heading", "settings": { "heading": "Weather is part of the journey", "size": "lg" } },
-        "text": { "type": "text", "settings": { "text": "<p>The best days outside are rarely bluebird perfect. Stay dry through sudden rain, protected from sharp wind, and comfortable as the forecast changes its mind halfway to camp.</p>" } },
-        "link": { "type": "button", "settings": { "label": "Explore the field notes", "link": "shopify://blogs/news", "style": "link" } }
+        "kicker": {
+          "type": "kicker",
+          "settings": {
+            "text": "Made for the in-between",
+            "accent": true
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Weather is part of the journey",
+            "size": "lg"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The best days outside are rarely bluebird perfect. Stay dry through sudden rain, protected from sharp wind, and comfortable as the forecast changes its mind halfway to camp.</p>"
+          }
+        },
+        "link": {
+          "type": "button",
+          "settings": {
+            "label": "Explore the field notes",
+            "link": "shopify://blogs/news",
+            "style": "link"
+          }
+        }
       },
-      "block_order": ["kicker", "heading", "text", "link"],
-      "settings": { "layout": "band", "image_right": false, "min_height": 450, "overlay": 60, "caption": "", "art": "mountains", "texture": false, "flush_top": false, "color_scheme": "scheme-7", "panel_scheme": "scheme-9" }
+      "block_order": [
+        "kicker",
+        "heading",
+        "text",
+        "link"
+      ],
+      "settings": {
+        "layout": "band",
+        "image_right": false,
+        "min_height": 450,
+        "overlay": 60,
+        "caption": "",
+        "art": "mountains",
+        "texture": false,
+        "flush_top": false,
+        "color_scheme": "scheme-7",
+        "panel_scheme": "scheme-9"
+      }
     },
     "reviews": {
       "type": "reviews",
-      "settings": { "kicker": "From the trail", "heading": "Trail reviews", "write_label": "Write a review", "color_scheme": "scheme-7" }
+      "settings": {
+        "kicker": "From the trail",
+        "heading": "Trail reviews",
+        "write_label": "Write a review",
+        "color_scheme": "scheme-7"
+      }
     },
     "related": {
       "type": "product-recommendations",
-      "settings": { "intent": "related", "kicker": "Complete the kit", "heading": "You may also like", "text": "<p>Recently considered by fellow trail dwellers</p>", "kicker_accent": true, "limit": 3, "columns": 3, "layout": "grid", "card_style": "kit", "image_ratio": "kit", "columns_mobile": "1", "color_scheme": "scheme-7" }
+      "settings": {
+        "intent": "related",
+        "kicker": "Complete the kit",
+        "heading": "You may also like",
+        "text": "<p>Recently considered by fellow trail dwellers</p>",
+        "kicker_accent": true,
+        "limit": 3,
+        "columns": 3,
+        "layout": "grid",
+        "card_style": "kit",
+        "image_ratio": "kit",
+        "columns_mobile": "1",
+        "color_scheme": "scheme-7"
+      }
     },
     "complete": {
       "type": "product-recommendations",
-      "settings": { "intent": "complementary", "kicker": "Complete your adventure", "heading": "Pair it with", "text": "", "kicker_accent": true, "limit": 4, "columns": 4, "layout": "grid", "card_style": "kit", "image_ratio": "kit", "columns_mobile": "2", "color_scheme": "scheme-7" }
+      "settings": {
+        "intent": "complementary",
+        "kicker": "Complete your adventure",
+        "heading": "Pair it with",
+        "text": "",
+        "kicker_accent": true,
+        "limit": 4,
+        "columns": 4,
+        "layout": "grid",
+        "card_style": "kit",
+        "image_ratio": "kit",
+        "columns_mobile": "2",
+        "color_scheme": "scheme-7"
+      }
     }
   },
-  "order": ["main", "features", "specs", "journey", "reviews", "related", "complete"]
+  "order": [
+    "main",
+    "features",
+    "specs",
+    "journey",
+    "reviews",
+    "related",
+    "complete"
+  ]
 }

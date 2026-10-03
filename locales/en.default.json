@@ -37,8 +37,8 @@
     "add_to_cart": "Add to cart",
     "added": "Added to your field kit.",
     "based_on": {
-      "one": "Based on {{ count }} trail review.",
-      "other": "Based on {{ count }} trail reviews."
+      "one": "Based on {{ count }} review",
+      "other": "Based on {{ count }} reviews"
     },
     "choose_options": "Choose options",
     "choose_options_for": "Choose options for {{ title }}",
@@ -69,7 +69,7 @@
     "wishlist_add": "Save {{ title }} to your trail kit",
     "zoom": "Open image zoom",
     "zoom_short": "Zoom",
-    "average_from": "{{ rating }} average from {{ count }} verified reviews",
+    "average_from": "{{ rating }} average from {{ count }} reviews",
     "low_stock_short": "Low stock",
     "out_of": "out of {{ max }}",
     "add_title_to_cart": "Add {{ title }} to cart",
@@ -313,5 +313,25 @@
     "kicker": "Your gift card",
     "shop": "Start shopping",
     "title": "{{ value }} gift card"
+  },
+  "addons": {
+    "qb_heading": "Stock up and save",
+    "qb_each": "{{ price }} each",
+    "qb_save": "Save {{ amount }}",
+    "bundle_kicker": "Build your kit",
+    "bundle_this": "This item",
+    "bundle_save": "Save {{ amount }}",
+    "bundle_total": "Kit total",
+    "bundle_add": "Add the kit to cart",
+    "reviews_more": "More reviews",
+    "reward_percent_html": "You're <strong>{{ amount }}</strong> away from {{ percent }}% off.",
+    "reward_gift_html": "You're <strong>{{ amount }}</strong> away from a free gift.",
+    "reward_all": "You've unlocked every reward.",
+    "reward_ship_short": "Free shipping",
+    "reward_percent_short": "{{ percent }}% off",
+    "reward_gift_short": "Free gift",
+    "timer_default": "Your gear is held for {{ time }}",
+    "upsells_heading": "Pack these too",
+    "payment_methods": "Payment methods we accept"
   }
 }
