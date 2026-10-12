@@ -244,7 +244,11 @@
               </div>
 
             {%- when 'secure_note' -%}
-              {%- if block.settings.text != blank -%}
+              {%- assign note_parts = block.settings.text | replace: ' · ', '|' | replace: ' • ', '|' | replace: '; ', '|' | replace: ' | ', '|' | split: '|' -%}
+              {%- if note_parts.size > 1 -%}
+                {%- capture note_class -%}pdp__secure{%- endcapture -%}
+                {%- render 'note-list', block: block, parts: note_parts, class: note_class, size: 20 -%}
+              {%- elsif block.settings.text != blank -%}
                 <p class="pdp__secure" {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon, size: 20 -%}<span>{{ block.settings.text | escape }}</span></p>
               {%- endif -%}
 
@@ -676,6 +680,63 @@
           "type": "select",
           "id": "icon",
           "label": "Icon",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "rotate",
+              "label": "Returns"
+            },
+            {
+              "value": "package-check",
+              "label": "Parcel"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "Second item icon",
+          "info": "When the text lists items separated by ·",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "rotate",
+              "label": "Returns"
+            },
+            {
+              "value": "package-check",
+              "label": "Parcel"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            }
+          ],
+          "default": "rotate"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "Third item icon",
           "options": [
             {
               "value": "shield",

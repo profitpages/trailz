@@ -191,3 +191,8 @@ media-gallery { display: grid; gap: 12px; min-width: 0; position: sticky; top: c
   .spec-list__row { grid-template-columns: 1fr 1fr; }
   .sticky-buy { bottom: 10px; }
 }
+
+/* Notes listing several items, each with its own icon (snippets/note-list.liquid). */
+.note-list { flex-wrap: wrap; align-items: center; gap: 8px 20px; list-style: none; padding-inline-start: 0; text-align: left; }
+.note-list li { display: inline-flex; align-items: center; gap: 7px; }
+.note-list li > svg, .note-list li > .icon { flex: none; }
