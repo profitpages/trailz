@@ -139,7 +139,8 @@
     },
     "use_signature_fonts": true,
     "cart_type": "drawer",
-    "free_shipping_threshold": 150
+    "free_shipping_threshold": 150,
+    "cart_reassurance": ""
   },
   "presets": {
     "Default": {
@@ -282,7 +283,8 @@
       },
       "use_signature_fonts": true,
       "cart_type": "drawer",
-      "free_shipping_threshold": 150
+      "free_shipping_threshold": 150,
+      "cart_reassurance": ""
     }
   }
 }

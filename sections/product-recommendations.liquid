@@ -35,7 +35,7 @@
 
 {% schema %}
 {
-  "name": "Product recommendations",
+  "name": "t:sections.product-recommendations.name",
   "class": "section-recommendations",
   "enabled_on": {
     "templates": [
@@ -46,55 +46,55 @@
     {
       "type": "select",
       "id": "intent",
-      "label": "Type",
+      "label": "t:sections.product-recommendations.settings.intent.label",
       "options": [
         {
           "value": "related",
-          "label": "Related (You may also like)"
+          "label": "t:sections.product-recommendations.settings.intent.options__1.label"
         },
         {
           "value": "complementary",
-          "label": "Complementary (Complete your adventure)"
+          "label": "t:sections.product-recommendations.settings.intent.options__2.label"
         }
       ],
       "default": "related",
-      "info": "Complementary products are chosen in the Search & Discovery app."
+      "info": "t:sections.product-recommendations.settings.intent.info"
     },
     {
       "type": "product_list",
       "id": "products",
-      "label": "Or pick products",
+      "label": "t:sections.product-recommendations.settings.products.label",
       "limit": 10,
-      "info": "Overrides automatic recommendations on every product using this template."
+      "info": "t:sections.product-recommendations.settings.products.info"
     },
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "t:sections.product-recommendations.settings.kicker.label",
       "default": "Complete the kit"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.product-recommendations.settings.heading.label",
       "default": "You may also like"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "Note beside the heading",
+      "label": "t:sections.product-recommendations.settings.text.label",
       "default": "<p>Recently considered by fellow trail dwellers</p>"
     },
     {
       "type": "checkbox",
       "id": "kicker_accent",
-      "label": "Accent-colored kicker",
+      "label": "t:sections.product-recommendations.settings.kicker_accent.label",
       "default": true
     },
     {
       "type": "range",
       "id": "limit",
-      "label": "Products",
+      "label": "t:sections.product-recommendations.settings.limit.label",
       "min": 2,
       "max": 10,
       "step": 1,
@@ -103,7 +103,7 @@
     {
       "type": "range",
       "id": "columns",
-      "label": "Columns (desktop)",
+      "label": "t:sections.product-recommendations.settings.columns.label",
       "min": 2,
       "max": 5,
       "step": 1,
@@ -112,15 +112,15 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "t:sections.product-recommendations.settings.layout.label",
       "options": [
         {
           "value": "grid",
-          "label": "Grid"
+          "label": "t:sections.product-recommendations.settings.layout.options__1.label"
         },
         {
           "value": "carousel",
-          "label": "Carousel"
+          "label": "t:sections.product-recommendations.settings.layout.options__2.label"
         }
       ],
       "default": "grid"
@@ -128,23 +128,23 @@
     {
       "type": "select",
       "id": "card_style",
-      "label": "Card style",
+      "label": "t:sections.product-recommendations.settings.card_style.label",
       "options": [
         {
           "value": "kit",
-          "label": "Kit (tile with + button)"
+          "label": "t:sections.product-recommendations.settings.card_style.options__1.label"
         },
         {
           "value": "trail",
-          "label": "Trail (image stage, full-width Add to cart)"
+          "label": "t:sections.product-recommendations.settings.card_style.options__2.label"
         },
         {
           "value": "field",
-          "label": "Field (badge, rating, colour dots, Quick add)"
+          "label": "t:sections.product-recommendations.settings.card_style.options__3.label"
         },
         {
           "value": "compact",
-          "label": "Compact"
+          "label": "t:sections.product-recommendations.settings.card_style.options__4.label"
         }
       ],
       "default": "kit"
@@ -152,39 +152,43 @@
     {
       "type": "select",
       "id": "image_ratio",
-      "label": "Image ratio",
+      "label": "t:sections.product-recommendations.settings.image_ratio.label",
       "options": [
         {
+          "value": "adapt",
+          "label": "t:sections.product-recommendations.settings.image_ratio.options__1.label"
+        },
+        {
           "value": "kit",
-          "label": "Near-square (Canva)"
+          "label": "t:sections.product-recommendations.settings.image_ratio.options__2.label"
         },
         {
           "value": "square",
-          "label": "Square"
+          "label": "t:sections.product-recommendations.settings.image_ratio.options__3.label"
         },
         {
           "value": "portrait",
-          "label": "Portrait 4:5"
+          "label": "t:sections.product-recommendations.settings.image_ratio.options__4.label"
         },
         {
           "value": "landscape",
-          "label": "Landscape 5:4"
+          "label": "t:sections.product-recommendations.settings.image_ratio.options__5.label"
         }
       ],
-      "default": "kit"
+      "default": "adapt"
     },
     {
       "type": "select",
       "id": "columns_mobile",
-      "label": "Products per row (mobile)",
+      "label": "t:sections.product-recommendations.settings.columns_mobile.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:sections.product-recommendations.settings.columns_mobile.options__1.label"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:sections.product-recommendations.settings.columns_mobile.options__2.label"
         }
       ],
       "default": "1"
@@ -192,16 +196,16 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.product-recommendations.settings.color_scheme.label",
       "default": "scheme-7"
     }
   ],
   "presets": [
     {
-      "name": "Product recommendations"
+      "name": "t:sections.product-recommendations.presets.presets__1.name"
     },
     {
-      "name": "Complete your adventure",
+      "name": "t:sections.product-recommendations.presets.presets__2.name",
       "settings": {
         "intent": "complementary",
         "kicker": "Complete your adventure",

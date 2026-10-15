@@ -30,7 +30,9 @@
     "country": "Country / region",
     "language": "Language",
     "opens_new_window": "opens in a new window",
-    "update": "Update"
+    "update": "Update",
+    "image_placeholder": "Image placeholder",
+    "product_details": "Product details"
   },
   "products": {
     "add_title": "Add {{ title }} to cart",

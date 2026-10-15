@@ -40,38 +40,38 @@
 
 {% schema %}
 {
-  "name": "As seen on",
+  "name": "t:sections.logo-list.name",
   "class": "section-logo-list",
   "max_blocks": 12,
   "settings": [
     {
       "type": "text",
       "id": "heading",
-      "label": "Kicker",
+      "label": "t:sections.logo-list.settings.heading.label",
       "default": "As seen on"
     },
     {
       "type": "text",
       "id": "title",
-      "label": "Heading (quotes layout)",
+      "label": "t:sections.logo-list.settings.title.label",
       "default": "Tested by the people who test gear"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "t:sections.logo-list.settings.layout.label",
       "options": [
         {
           "value": "strip",
-          "label": "Logo strip"
+          "label": "t:sections.logo-list.settings.layout.options__1.label"
         },
         {
           "value": "quotes",
-          "label": "Logos with press quotes"
+          "label": "t:sections.logo-list.settings.layout.options__2.label"
         },
         {
           "value": "marquee",
-          "label": "Scrolling logos"
+          "label": "t:sections.logo-list.settings.layout.options__3.label"
         }
       ],
       "default": "strip"
@@ -79,51 +79,51 @@
     {
       "type": "checkbox",
       "id": "mono",
-      "label": "Greyscale logos (colour on hover)",
+      "label": "t:sections.logo-list.settings.mono.label",
       "default": true
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.logo-list.settings.color_scheme.label",
       "default": "scheme-1"
     }
   ],
   "blocks": [
     {
       "type": "logo",
-      "name": "Logo",
+      "name": "t:sections.logo-list.blocks.logo.name",
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Logo",
-          "info": "Transparent PNG or SVG, about 300px wide."
+          "label": "t:sections.logo-list.blocks.logo.settings.image.label",
+          "info": "t:sections.logo-list.blocks.logo.settings.image.info"
         },
         {
           "type": "text",
           "id": "name",
-          "label": "Name",
+          "label": "t:sections.logo-list.blocks.logo.settings.name.label",
           "default": "Publication name",
-          "info": "Shown as text when there is no logo, and used as the logo's alt text."
+          "info": "t:sections.logo-list.blocks.logo.settings.name.info"
         },
         {
           "type": "text",
           "id": "quote",
-          "label": "Press quote (quotes layout)",
+          "label": "t:sections.logo-list.blocks.logo.settings.quote.label",
           "default": "Add a short quote from the article."
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Link to the article"
+          "label": "t:sections.logo-list.blocks.logo.settings.link.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "As seen on",
+      "name": "t:sections.logo-list.presets.presets__1.name",
       "blocks": [
         {
           "type": "logo",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "As seen on — press quotes",
+      "name": "t:sections.logo-list.presets.presets__2.name",
       "settings": {
         "layout": "quotes",
         "mono": false

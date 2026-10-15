@@ -25,19 +25,66 @@
 
 {% schema %}
 {
-  "name": "Founder's note",
+  "name": "t:sections.founder-note.name",
   "class": "section-founder-note",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Portrait" },
-    { "type": "checkbox", "id": "image_right", "label": "Portrait on the right", "default": false },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "A note from our founder" },
-    { "type": "richtext", "id": "text", "label": "Letter", "default": "<p>We started Trailz after one too many trips cut short by gear that gave up first. Everything we make is tested where it counts — out there, in real weather — so you can stay out longer.</p>" },
-    { "type": "text", "id": "signature", "label": "Signature", "default": "See you out there," },
-    { "type": "text", "id": "name", "label": "Name & role", "default": "Your name, Founder" },
-    { "type": "text", "id": "button_label", "label": "Link label", "default": "Our story" },
-    { "type": "url", "id": "button_link", "label": "Link" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.founder-note.settings.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_right",
+      "label": "t:sections.founder-note.settings.image_right.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.founder-note.settings.kicker.label",
+      "default": "A note from our founder"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.founder-note.settings.text.label",
+      "default": "<p>We started Trailz after one too many trips cut short by gear that gave up first. Everything we make is tested where it counts — out there, in real weather — so you can stay out longer.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "t:sections.founder-note.settings.signature.label",
+      "default": "See you out there,"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:sections.founder-note.settings.name.label",
+      "default": "Your name, Founder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.founder-note.settings.button_label.label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.founder-note.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.founder-note.settings.color_scheme.label",
+      "default": "scheme-4"
+    }
   ],
-  "presets": [{ "name": "Founder's note" }]
+  "presets": [
+    {
+      "name": "t:sections.founder-note.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

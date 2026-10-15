@@ -268,7 +268,7 @@
         "columns": 3,
         "layout": "grid",
         "card_style": "kit",
-        "image_ratio": "kit",
+        "image_ratio": "adapt",
         "columns_mobile": "1",
         "color_scheme": "scheme-7"
       }
@@ -285,7 +285,7 @@
         "columns": 4,
         "layout": "grid",
         "card_style": "kit",
-        "image_ratio": "kit",
+        "image_ratio": "adapt",
         "columns_mobile": "2",
         "color_scheme": "scheme-7"
       }

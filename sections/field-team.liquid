@@ -38,39 +38,125 @@
 
 {% schema %}
 {
-  "name": "Field team",
+  "name": "t:sections.field-team.name",
   "class": "section-field-team",
   "max_blocks": 8,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Field team" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "The people who test our gear" },
-    { "type": "richtext", "id": "text", "label": "Note beside the heading", "default": "<p>Guides, runners and long-distance walkers who take every piece out before you do.</p>" },
-    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.field-team.settings.kicker.label",
+      "default": "Field team"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.field-team.settings.heading.label",
+      "default": "The people who test our gear"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.field-team.settings.text.label",
+      "default": "<p>Guides, runners and long-distance walkers who take every piece out before you do.</p>"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.field-team.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.field-team.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "person", "name": "Person",
+      "type": "person",
+      "name": "t:sections.field-team.blocks.person.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Portrait" },
-        { "type": "text", "id": "name", "label": "Name", "default": "Team member" },
-        { "type": "text", "id": "discipline", "label": "Discipline", "default": "Mountain guide" },
-        { "type": "text", "id": "location", "label": "Location", "default": "Home range" },
-        { "type": "text", "id": "quote", "label": "Quote", "default": "Add a line in their own words." },
-        { "type": "product", "id": "product", "label": "Go-to gear" },
-        { "type": "url", "id": "link", "label": "Story link" },
-        { "type": "text", "id": "link_label", "label": "Story link label", "default": "Read the story" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.field-team.blocks.person.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.field-team.blocks.person.settings.name.label",
+          "default": "Team member"
+        },
+        {
+          "type": "text",
+          "id": "discipline",
+          "label": "t:sections.field-team.blocks.person.settings.discipline.label",
+          "default": "Mountain guide"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "t:sections.field-team.blocks.person.settings.location.label",
+          "default": "Home range"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "t:sections.field-team.blocks.person.settings.quote.label",
+          "default": "Add a line in their own words."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.field-team.blocks.person.settings.product.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.field-team.blocks.person.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.field-team.blocks.person.settings.link_label.label",
+          "default": "Read the story"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Field team",
+      "name": "t:sections.field-team.presets.presets__1.name",
       "blocks": [
-        { "type": "person", "settings": { "discipline": "Mountain guide" } },
-        { "type": "person", "settings": { "discipline": "Trail runner" } },
-        { "type": "person", "settings": { "discipline": "Thru-hiker" } },
-        { "type": "person", "settings": { "discipline": "Climber" } }
+        {
+          "type": "person",
+          "settings": {
+            "discipline": "Mountain guide"
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "discipline": "Trail runner"
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "discipline": "Thru-hiker"
+          }
+        },
+        {
+          "type": "person",
+          "settings": {
+            "discipline": "Climber"
+          }
+        }
       ]
     }
   ]

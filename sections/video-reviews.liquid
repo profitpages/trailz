@@ -62,32 +62,32 @@
 
 {% schema %}
 {
-  "name": "Video reviews",
+  "name": "t:sections.video-reviews.name",
   "class": "section-video-reviews",
   "max_blocks": 12,
   "settings": [
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "t:sections.video-reviews.settings.kicker.label",
       "default": "#OutWithTrailz"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.video-reviews.settings.heading.label",
       "default": "Seen on the trail"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "Note beside the heading",
+      "label": "t:sections.video-reviews.settings.text.label",
       "default": "<p>Real trips from our community — tap a video to play.</p>"
     },
     {
       "type": "range",
       "id": "columns",
-      "label": "Cards visible (desktop)",
+      "label": "t:sections.video-reviews.settings.columns.label",
       "min": 3,
       "max": 5,
       "step": 1,
@@ -96,59 +96,59 @@
     {
       "type": "checkbox",
       "id": "autoplay",
-      "label": "Autoplay muted when in view",
+      "label": "t:sections.video-reviews.settings.autoplay.label",
       "default": true,
-      "info": "Always off for visitors who ask their device to reduce motion."
+      "info": "t:sections.video-reviews.settings.autoplay.info"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.video-reviews.settings.color_scheme.label",
       "default": "scheme-5"
     }
   ],
   "blocks": [
     {
       "type": "video",
-      "name": "Video",
+      "name": "t:sections.video-reviews.blocks.video.name",
       "settings": [
         {
           "type": "video",
           "id": "video",
-          "label": "Video",
-          "info": "Upload a vertical (9:16) MP4 in Content › Files."
+          "label": "t:sections.video-reviews.blocks.video.settings.video.label",
+          "info": "t:sections.video-reviews.blocks.video.settings.video.info"
         },
         {
           "type": "url",
           "id": "video_url",
-          "label": "Or video file URL",
-          "info": "A direct .mp4 link. TikTok and Instagram page links can't play inline."
+          "label": "t:sections.video-reviews.blocks.video.settings.video_url.label",
+          "info": "t:sections.video-reviews.blocks.video.settings.video_url.info"
         },
         {
           "type": "image_picker",
           "id": "poster",
-          "label": "Cover image"
+          "label": "t:sections.video-reviews.blocks.video.settings.poster.label"
         },
         {
           "type": "select",
           "id": "platform",
-          "label": "Platform icon",
+          "label": "t:sections.video-reviews.blocks.video.settings.platform.label",
           "options": [
             {
               "value": "tiktok",
-              "label": "TikTok"
+              "label": "t:sections.video-reviews.blocks.video.settings.platform.options__1.label"
             },
             {
               "value": "instagram",
-              "label": "Instagram"
+              "label": "t:sections.video-reviews.blocks.video.settings.platform.options__2.label"
             },
             {
               "value": "youtube",
-              "label": "YouTube"
+              "label": "t:sections.video-reviews.blocks.video.settings.platform.options__3.label"
             },
             {
               "value": "none",
-              "label": "None"
+              "label": "t:sections.video-reviews.blocks.video.settings.platform.options__4.label"
             }
           ],
           "default": "tiktok"
@@ -156,32 +156,32 @@
         {
           "type": "text",
           "id": "handle",
-          "label": "Handle",
+          "label": "t:sections.video-reviews.blocks.video.settings.handle.label",
           "default": "@customer.handle"
         },
         {
           "type": "text",
           "id": "quote",
-          "label": "Quote",
+          "label": "t:sections.video-reviews.blocks.video.settings.quote.label",
           "default": "Add a line from the customer’s video."
         },
         {
           "type": "text",
           "id": "author",
-          "label": "Name / location",
+          "label": "t:sections.video-reviews.blocks.video.settings.author.label",
           "default": "Customer name — location"
         },
         {
           "type": "product",
           "id": "product",
-          "label": "Tagged product"
+          "label": "t:sections.video-reviews.blocks.video.settings.product.label"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Video reviews",
+      "name": "t:sections.video-reviews.presets.presets__1.name",
       "blocks": [
         {
           "type": "video"

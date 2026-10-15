@@ -84,40 +84,149 @@
 
 {% schema %}
 {
-  "name": "Collection banner",
+  "name": "t:sections.collection-hero.name",
   "class": "section-collection-hero",
   "max_blocks": 12,
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "checkbox", "id": "show_banner", "label": "Show photo banner", "default": true, "info": "Untick for a simple text header." },
-    { "type": "image_picker", "id": "image", "label": "Banner image", "info": "Overrides the collection image." },
-    { "type": "checkbox", "id": "use_collection_image", "label": "Use the collection image when no banner image is set", "default": true },
-    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
     {
-      "type": "select", "id": "height", "label": "Banner height",
-      "options": [{ "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium (Canva)" }, { "value": "lg", "label": "Large" }],
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:sections.collection-hero.settings.show_breadcrumb.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "t:sections.collection-hero.settings.show_banner.label",
+      "default": true,
+      "info": "t:sections.collection-hero.settings.show_banner.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.collection-hero.settings.image.label",
+      "info": "t:sections.collection-hero.settings.image.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_collection_image",
+      "label": "t:sections.collection-hero.settings.use_collection_image.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.collection-hero.settings.overlay.label",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 90
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.collection-hero.settings.height.label",
+      "options": [
+        {
+          "value": "sm",
+          "label": "t:sections.collection-hero.settings.height.options__1.label"
+        },
+        {
+          "value": "md",
+          "label": "t:sections.collection-hero.settings.height.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.collection-hero.settings.height.options__3.label"
+        }
+      ],
       "default": "md"
     },
-    { "type": "text", "id": "banner_kicker", "label": "Eyebrow", "default": "Trailz outerwear" },
-    { "type": "text", "id": "title_override", "label": "Heading override", "info": "Leave empty to use the collection title." },
-    { "type": "checkbox", "id": "use_collection_description", "label": "Use the collection description", "default": true },
-    { "type": "richtext", "id": "text", "label": "Fallback text", "default": "<p>Protection, comfort and movement for the space between trailhead and summit. Built to meet the weather where it is.</p>", "info": "Shown when the collection has no description." },
-    { "type": "text", "id": "banner_button", "label": "Link label", "default": "Explore the collection" },
-    { "type": "url", "id": "banner_link", "label": "Link", "info": "Defaults to the product grid." },
-    { "type": "text", "id": "title", "label": "Heading outside collection pages", "default": "Shop all gear" },
-    { "type": "color_scheme", "id": "banner_scheme", "label": "Banner color scheme", "default": "scheme-5" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-2" }
+    {
+      "type": "text",
+      "id": "banner_kicker",
+      "label": "t:sections.collection-hero.settings.banner_kicker.label",
+      "default": "Trailz outerwear"
+    },
+    {
+      "type": "text",
+      "id": "title_override",
+      "label": "t:sections.collection-hero.settings.title_override.label",
+      "info": "t:sections.collection-hero.settings.title_override.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_collection_description",
+      "label": "t:sections.collection-hero.settings.use_collection_description.label",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collection-hero.settings.text.label",
+      "default": "<p>Protection, comfort and movement for the space between trailhead and summit. Built to meet the weather where it is.</p>",
+      "info": "t:sections.collection-hero.settings.text.info"
+    },
+    {
+      "type": "text",
+      "id": "banner_button",
+      "label": "t:sections.collection-hero.settings.banner_button.label",
+      "default": "Explore the collection"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "t:sections.collection-hero.settings.banner_link.label",
+      "info": "t:sections.collection-hero.settings.banner_link.info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.collection-hero.settings.title.label",
+      "default": "Shop all gear"
+    },
+    {
+      "type": "color_scheme",
+      "id": "banner_scheme",
+      "label": "t:sections.collection-hero.settings.banner_scheme.label",
+      "default": "scheme-5"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-hero.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
   ],
   "blocks": [
     {
-      "type": "chip", "name": "Category link",
+      "type": "chip",
+      "name": "t:sections.collection-hero.blocks.chip.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." },
-        { "type": "url", "id": "link", "label": "Custom link" }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-hero.blocks.chip.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.collection-hero.blocks.chip.settings.label.label",
+          "info": "t:sections.collection-hero.blocks.chip.settings.label.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collection-hero.blocks.chip.settings.link.label"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Collection banner" }]
+  "presets": [
+    {
+      "name": "t:sections.collection-hero.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

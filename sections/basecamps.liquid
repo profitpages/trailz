@@ -40,29 +40,95 @@
 
 {% schema %}
 {
-  "name": "Basecamps",
+  "name": "t:sections.basecamps.name",
   "class": "section-basecamps",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Visit us" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find a basecamp" },
-    { "type": "richtext", "id": "text", "label": "Note beside the heading", "default": "<p>Try gear on, get boots fitted and bring tired kit in for repair.</p>" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.basecamps.settings.kicker.label",
+      "default": "Visit us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.basecamps.settings.heading.label",
+      "default": "Find a basecamp"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.basecamps.settings.text.label",
+      "default": "<p>Try gear on, get boots fitted and bring tired kit in for repair.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.basecamps.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "location", "name": "Location",
+      "type": "location",
+      "name": "t:sections.basecamps.blocks.location.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo" },
-        { "type": "text", "id": "name", "label": "Name", "default": "Trailz Basecamp" },
-        { "type": "richtext", "id": "address", "label": "Address", "default": "<p>Street address<br>Town, Postcode</p>" },
-        { "type": "richtext", "id": "hours", "label": "Opening hours", "default": "<p>Mon–Sat 9:00–18:00<br>Sun 10:00–16:00</p>" },
-        { "type": "text", "id": "phone", "label": "Phone" },
-        { "type": "text", "id": "services", "label": "Services (comma-separated)", "default": "Repairs, Boot fitting, Rentals" },
-        { "type": "url", "id": "map_link", "label": "Map link", "info": "Defaults to a Google Maps search for the address." }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.basecamps.blocks.location.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.basecamps.blocks.location.settings.name.label",
+          "default": "Trailz Basecamp"
+        },
+        {
+          "type": "richtext",
+          "id": "address",
+          "label": "t:sections.basecamps.blocks.location.settings.address.label",
+          "default": "<p>Street address<br>Town, Postcode</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "hours",
+          "label": "t:sections.basecamps.blocks.location.settings.hours.label",
+          "default": "<p>Mon–Sat 9:00–18:00<br>Sun 10:00–16:00</p>"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "t:sections.basecamps.blocks.location.settings.phone.label"
+        },
+        {
+          "type": "text",
+          "id": "services",
+          "label": "t:sections.basecamps.blocks.location.settings.services.label",
+          "default": "Repairs, Boot fitting, Rentals"
+        },
+        {
+          "type": "url",
+          "id": "map_link",
+          "label": "t:sections.basecamps.blocks.location.settings.map_link.label",
+          "info": "t:sections.basecamps.blocks.location.settings.map_link.info"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Basecamps", "blocks": [{ "type": "location" }, { "type": "location" }] }]
+  "presets": [
+    {
+      "name": "t:sections.basecamps.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "location"
+        },
+        {
+          "type": "location"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

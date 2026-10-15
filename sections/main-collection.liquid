@@ -219,74 +219,311 @@
 
 {% schema %}
 {
-  "name": "Product grid",
+  "name": "t:sections.main-collection.name",
   "class": "section-main-collection",
   "max_blocks": 12,
   "settings": [
-    { "type": "header", "content": "Heading row" },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Field collection" },
-    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the option below." },
     {
-      "type": "select", "id": "title_source", "label": "When the heading is empty",
-      "options": [{ "value": "collection", "label": "Show the collection title" }, { "value": "none", "label": "Show no heading" }],
+      "type": "header",
+      "content": "t:sections.main-collection.settings.header__1.content"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.main-collection.settings.kicker.label",
+      "default": "Field collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-collection.settings.heading.label",
+      "info": "t:sections.main-collection.settings.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "title_source",
+      "label": "t:sections.main-collection.settings.title_source.label",
+      "options": [
+        {
+          "value": "collection",
+          "label": "t:sections.main-collection.settings.title_source.options__1.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.main-collection.settings.title_source.options__2.label"
+        }
+      ],
       "default": "none"
     },
-    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
-    { "type": "header", "content": "Grid" },
-    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 36, "step": 3, "default": 12 },
-    { "type": "range", "id": "columns", "label": "Products per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
     {
-      "type": "select", "id": "columns_mobile", "label": "Products per row (mobile)",
-      "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }],
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.main-collection.settings.show_count.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection.settings.header__6.content"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main-collection.settings.per_page.label",
+      "min": 6,
+      "max": 36,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.main-collection.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.main-collection.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-collection.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-collection.settings.columns_mobile.options__2.label"
+        }
+      ],
       "default": "2"
     },
-    { "type": "checkbox", "id": "load_more", "label": "Show 'Load more' button", "default": true, "info": "Numbered pages stay available for search engines." },
-    { "type": "header", "content": "Filters & sorting" },
-    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true, "info": "Set up filters (availability, price, product type, vendor, size, colour, metafields such as activity or terrain) in the Shopify Search & Discovery app." },
     {
-      "type": "select", "id": "filter_layout", "label": "Filter layout",
-      "options": [{ "value": "sidebar", "label": "Sidebar on desktop, drawer on mobile (Canva)" }, { "value": "drawer", "label": "Drawer on all screens" }, { "value": "bar", "label": "Dropdown bar" }],
+      "type": "checkbox",
+      "id": "load_more",
+      "label": "t:sections.main-collection.settings.load_more.label",
+      "default": true,
+      "info": "t:sections.main-collection.settings.load_more.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection.settings.header__11.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "t:sections.main-collection.settings.enable_filters.label",
+      "default": true,
+      "info": "t:sections.main-collection.settings.enable_filters.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "t:sections.main-collection.settings.filter_layout.label",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "t:sections.main-collection.settings.filter_layout.options__1.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection.settings.filter_layout.options__2.label"
+        },
+        {
+          "value": "bar",
+          "label": "t:sections.main-collection.settings.filter_layout.options__3.label"
+        }
+      ],
       "default": "sidebar"
     },
-    { "type": "text", "id": "filter_heading", "label": "Filter panel heading", "default": "Refine" },
-    { "type": "range", "id": "open_filters", "label": "Filter groups open by default", "min": 0, "max": 8, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
-    { "type": "header", "content": "Product cards" },
     {
-      "type": "select", "id": "card_style", "label": "Card style",
-      "options": [{ "value": "field", "label": "Field (badge, rating, colour dots, Quick add)" }, { "value": "trail", "label": "Trail (image stage, full-width Add to cart)" }, { "value": "kit", "label": "Kit (tile with + button)" }, { "value": "compact", "label": "Compact" }],
+      "type": "text",
+      "id": "filter_heading",
+      "label": "t:sections.main-collection.settings.filter_heading.label",
+      "default": "Refine"
+    },
+    {
+      "type": "range",
+      "id": "open_filters",
+      "label": "t:sections.main-collection.settings.open_filters.label",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main-collection.settings.enable_sorting.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection.settings.header__17.content"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.main-collection.settings.card_style.label",
+      "options": [
+        {
+          "value": "field",
+          "label": "t:sections.main-collection.settings.card_style.options__1.label"
+        },
+        {
+          "value": "trail",
+          "label": "t:sections.main-collection.settings.card_style.options__2.label"
+        },
+        {
+          "value": "kit",
+          "label": "t:sections.main-collection.settings.card_style.options__3.label"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.main-collection.settings.card_style.options__4.label"
+        }
+      ],
       "default": "field"
     },
     {
-      "type": "select", "id": "image_ratio", "label": "Image ratio",
-      "options": [{ "value": "portrait", "label": "Portrait 4:5" }, { "value": "square", "label": "Square" }, { "value": "landscape", "label": "Landscape 5:4" }],
-      "default": "portrait"
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.main-collection.settings.image_ratio.label",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection.settings.image_ratio.options__3.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.main-collection.settings.image_ratio.options__4.label"
+        }
+      ],
+      "default": "adapt"
     },
-    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
-    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true },
-    { "type": "color_scheme", "id": "filter_scheme", "label": "Filter panel color scheme", "default": "scheme-2" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main-collection.settings.show_vendor.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "t:sections.main-collection.settings.show_quick_add.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "filter_scheme",
+      "label": "t:sections.main-collection.settings.filter_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main-collection.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
   ],
   "blocks": [
     {
-      "type": "tab", "name": "Category link",
+      "type": "tab",
+      "name": "t:sections.main-collection.blocks.tab.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty for 'All'." },
-        { "type": "text", "id": "label", "label": "Label", "default": "All" }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.main-collection.blocks.tab.settings.collection.label",
+          "info": "t:sections.main-collection.blocks.tab.settings.collection.info"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main-collection.blocks.tab.settings.label.label",
+          "default": "All"
+        }
       ]
     },
     {
-      "type": "promo", "name": "Promo tile in grid", "limit": 1,
+      "type": "promo",
+      "name": "t:sections.main-collection.blocks.promo.name",
+      "limit": 1,
       "settings": [
-        { "type": "range", "id": "position", "label": "Show before product", "min": 2, "max": 12, "step": 1, "default": 7 },
-        { "type": "select", "id": "width", "label": "Width", "options": [{ "value": "full", "label": "Full row banner" }, { "value": "half", "label": "Two columns" }], "default": "full" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Layering guide" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Start light. Add warmth. Keep moving." },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>How to build a system that handles sun, wind and rain without stopping to change.</p>" },
-        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the guide" },
-        { "type": "url", "id": "link", "label": "Link" },
-        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
+        {
+          "type": "range",
+          "id": "position",
+          "label": "t:sections.main-collection.blocks.promo.settings.position.label",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:sections.main-collection.blocks.promo.settings.width.label",
+          "options": [
+            {
+              "value": "full",
+              "label": "t:sections.main-collection.blocks.promo.settings.width.options__1.label"
+            },
+            {
+              "value": "half",
+              "label": "t:sections.main-collection.blocks.promo.settings.width.options__2.label"
+            }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.main-collection.blocks.promo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.main-collection.blocks.promo.settings.kicker.label",
+          "default": "Layering guide"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-collection.blocks.promo.settings.heading.label",
+          "default": "Start light. Add warmth. Keep moving."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main-collection.blocks.promo.settings.text.label",
+          "default": "<p>How to build a system that handles sun, wind and rain without stopping to change.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.main-collection.blocks.promo.settings.link_label.label",
+          "default": "Read the guide"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.main-collection.blocks.promo.settings.link.label"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.main-collection.blocks.promo.settings.color_scheme.label",
+          "default": "scheme-5"
+        }
       ]
     }
   ]

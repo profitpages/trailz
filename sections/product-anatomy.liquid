@@ -43,36 +43,126 @@
 
 {% schema %}
 {
-  "name": "Product anatomy",
+  "name": "t:sections.product-anatomy.name",
   "class": "section-product-anatomy",
   "max_blocks": 8,
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "On product pages, defaults to the product's main image." },
-    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Design details" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Anatomy of the shell" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.product-anatomy.settings.image.label",
+      "info": "t:sections.product-anatomy.settings.image.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_right",
+      "label": "t:sections.product-anatomy.settings.image_right.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.product-anatomy.settings.kicker.label",
+      "default": "Design details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.product-anatomy.settings.heading.label",
+      "default": "Anatomy of the shell"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.product-anatomy.settings.text.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.product-anatomy.settings.color_scheme.label",
+      "default": "scheme-7"
+    }
   ],
   "blocks": [
     {
-      "type": "feature", "name": "Feature",
+      "type": "feature",
+      "name": "t:sections.product-anatomy.blocks.feature.name",
       "settings": [
-        { "type": "text", "id": "title", "label": "Feature", "default": "Helmet-compatible hood" },
-        { "type": "richtext", "id": "text", "label": "Description", "default": "<p>Adjusts in two directions and turns with your head.</p>" },
-        { "type": "range", "id": "x", "label": "Hotspot position — horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
-        { "type": "range", "id": "y", "label": "Hotspot position — vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.product-anatomy.blocks.feature.settings.title.label",
+          "default": "Helmet-compatible hood"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.product-anatomy.blocks.feature.settings.text.label",
+          "default": "<p>Adjusts in two directions and turns with your head.</p>"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "t:sections.product-anatomy.blocks.feature.settings.x.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "t:sections.product-anatomy.blocks.feature.settings.y.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 20
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Product anatomy",
+      "name": "t:sections.product-anatomy.presets.presets__1.name",
       "blocks": [
-        { "type": "feature", "settings": { "title": "Helmet-compatible hood", "text": "<p>Adjusts in two directions and turns with your head.</p>", "x": 50, "y": 16 } },
-        { "type": "feature", "settings": { "title": "Pit zips", "text": "<p>Dump heat on the climb without taking the shell off.</p>", "x": 30, "y": 42 } },
-        { "type": "feature", "settings": { "title": "Hip-belt-clear pockets", "text": "<p>Set high so they stay reachable under a pack.</p>", "x": 64, "y": 56 } },
-        { "type": "feature", "settings": { "title": "Fully taped seams", "text": "<p>Every stitch line sealed against wind-driven rain.</p>", "x": 44, "y": 78 } }
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Helmet-compatible hood",
+            "text": "<p>Adjusts in two directions and turns with your head.</p>",
+            "x": 50,
+            "y": 16
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Pit zips",
+            "text": "<p>Dump heat on the climb without taking the shell off.</p>",
+            "x": 30,
+            "y": 42
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Hip-belt-clear pockets",
+            "text": "<p>Set high so they stay reachable under a pack.</p>",
+            "x": 64,
+            "y": 56
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Fully taped seams",
+            "text": "<p>Every stitch line sealed against wind-driven rain.</p>",
+            "x": 44,
+            "y": 78
+          }
+        }
       ]
     }
   ]

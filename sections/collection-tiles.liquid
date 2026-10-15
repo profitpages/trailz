@@ -37,54 +37,181 @@
 
 {% schema %}
 {
-  "name": "Collection tiles",
+  "name": "t:sections.collection-tiles.name",
   "class": "section-collection-tiles",
   "max_blocks": 8,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Start here" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Gear by the mission" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all gear" },
-    { "type": "url", "id": "link", "label": "Link" },
-    { "type": "range", "id": "columns", "label": "Tiles per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
     {
-      "type": "select", "id": "shape", "label": "Tile shape",
-      "options": [{ "value": "portrait", "label": "Portrait" }, { "value": "landscape", "label": "Landscape" }, { "value": "square", "label": "Square" }],
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collection-tiles.settings.kicker.label",
+      "default": "Start here"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-tiles.settings.heading.label",
+      "default": "Gear by the mission"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collection-tiles.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.collection-tiles.settings.link_label.label",
+      "default": "View all gear"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.collection-tiles.settings.link.label"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.collection-tiles.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:sections.collection-tiles.settings.shape.label",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:sections.collection-tiles.settings.shape.options__1.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.collection-tiles.settings.shape.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.collection-tiles.settings.shape.options__3.label"
+        }
+      ],
       "default": "portrait"
     },
-    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": false },
-    { "type": "checkbox", "id": "texture", "label": "Topographic texture", "default": false },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.collection-tiles.settings.show_count.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "texture",
+      "label": "t:sections.collection-tiles.settings.texture.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-tiles.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "tile", "name": "Tile",
+      "type": "tile",
+      "name": "t:sections.collection-tiles.blocks.tile.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." },
-        { "type": "text", "id": "text", "label": "Short text" },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
-        { "type": "url", "id": "link", "label": "Custom link" }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-tiles.blocks.tile.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.collection-tiles.blocks.tile.settings.label.label",
+          "info": "t:sections.collection-tiles.blocks.tile.settings.label.info"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.collection-tiles.blocks.tile.settings.text.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection-tiles.blocks.tile.settings.image.label",
+          "info": "t:sections.collection-tiles.blocks.tile.settings.image.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collection-tiles.blocks.tile.settings.link.label"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Collection tiles",
+      "name": "t:sections.collection-tiles.presets.presets__1.name",
       "blocks": [
-        { "type": "tile", "settings": { "label": "Camp essentials" } },
-        { "type": "tile", "settings": { "label": "Trail-ready packs" } },
-        { "type": "tile", "settings": { "label": "Layers & outerwear" } },
-        { "type": "tile", "settings": { "label": "Cooking outdoors" } }
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Camp essentials"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Trail-ready packs"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Layers & outerwear"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Cooking outdoors"
+          }
+        }
       ]
     },
     {
-      "name": "Shop by adventure",
-      "settings": { "kicker": "Choose your way out", "heading": "Shop by adventure", "link_label": "", "columns": 3, "shape": "landscape", "texture": true, "color_scheme": "scheme-5" },
+      "name": "t:sections.collection-tiles.presets.presets__2.name",
+      "settings": {
+        "kicker": "Choose your way out",
+        "heading": "Shop by adventure",
+        "link_label": "",
+        "columns": 3,
+        "shape": "landscape",
+        "texture": true,
+        "color_scheme": "scheme-5"
+      },
       "blocks": [
-        { "type": "tile", "settings": { "label": "Weekend camping" } },
-        { "type": "tile", "settings": { "label": "Long-haul hiking" } },
-        { "type": "tile", "settings": { "label": "Camp cooking" } }
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Weekend camping"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Long-haul hiking"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "label": "Camp cooking"
+          }
+        }
       ]
     }
   ]

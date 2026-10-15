@@ -175,28 +175,28 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "class": "section-header",
   "max_blocks": 6,
   "settings": [
     {
       "type": "link_list",
       "id": "menu",
-      "label": "Menu",
+      "label": "t:sections.header.settings.menu.label",
       "default": "main-menu"
     },
     {
       "type": "select",
       "id": "logo_position",
-      "label": "Logo position (desktop)",
+      "label": "t:sections.header.settings.logo_position.label",
       "options": [
         {
           "value": "left",
-          "label": "Left"
+          "label": "t:sections.header.settings.logo_position.options__1.label"
         },
         {
           "value": "center",
-          "label": "Center"
+          "label": "t:sections.header.settings.logo_position.options__2.label"
         }
       ],
       "default": "left"
@@ -204,15 +204,15 @@
     {
       "type": "select",
       "id": "nav_style",
-      "label": "Menu style",
+      "label": "t:sections.header.settings.nav_style.label",
       "options": [
         {
           "value": "plain",
-          "label": "Sentence case"
+          "label": "t:sections.header.settings.nav_style.options__1.label"
         },
         {
           "value": "caps",
-          "label": "Small caps, letter-spaced"
+          "label": "t:sections.header.settings.nav_style.options__2.label"
         }
       ],
       "default": "plain"
@@ -220,21 +220,21 @@
     {
       "type": "checkbox",
       "id": "sticky",
-      "label": "Sticky header",
+      "label": "t:sections.header.settings.sticky.label",
       "default": true
     },
     {
       "type": "select",
       "id": "cart_style",
-      "label": "Cart button",
+      "label": "t:sections.header.settings.cart_style.label",
       "options": [
         {
           "value": "icon",
-          "label": "Icon with count"
+          "label": "t:sections.header.settings.cart_style.options__1.label"
         },
         {
           "value": "pill",
-          "label": "Filled circle"
+          "label": "t:sections.header.settings.cart_style.options__2.label"
         }
       ],
       "default": "icon"
@@ -242,73 +242,73 @@
     {
       "type": "checkbox",
       "id": "show_search",
-      "label": "Show search",
+      "label": "t:sections.header.settings.show_search.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_account",
-      "label": "Show account",
+      "label": "t:sections.header.settings.show_account.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_wishlist",
-      "label": "Show wishlist",
+      "label": "t:sections.header.settings.show_wishlist.label",
       "default": false
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.header.settings.color_scheme.label",
       "default": "scheme-5"
     },
     {
       "type": "color_scheme",
       "id": "menu_scheme",
-      "label": "Dropdown & mobile menu scheme",
+      "label": "t:sections.header.settings.menu_scheme.label",
       "default": "scheme-5"
     },
     {
       "type": "text",
       "id": "sheet_note",
-      "label": "Mobile menu note",
+      "label": "t:sections.header.settings.sheet_note.label",
       "default": "Free shipping on adventure-ready orders over $150."
     }
   ],
   "blocks": [
     {
       "type": "promo",
-      "name": "Mega menu promo",
+      "name": "t:sections.header.blocks.promo.name",
       "settings": [
         {
           "type": "text",
           "id": "menu_item",
-          "label": "Show in menu item",
-          "info": "Type the top-level menu title exactly, e.g. 'Shop'.",
+          "label": "t:sections.header.blocks.promo.settings.menu_item.label",
+          "info": "t:sections.header.blocks.promo.settings.menu_item.info",
           "default": "Shop"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "t:sections.header.blocks.promo.settings.image.label"
         },
         {
           "type": "text",
           "id": "kicker",
-          "label": "Kicker",
+          "label": "t:sections.header.blocks.promo.settings.kicker.label",
           "default": "New season"
         },
         {
           "type": "text",
           "id": "heading",
-          "label": "Heading",
+          "label": "t:sections.header.blocks.promo.settings.heading.label",
           "default": "Field collection"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Link"
+          "label": "t:sections.header.blocks.promo.settings.link.label"
         }
       ]
     }

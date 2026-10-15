@@ -78,39 +78,136 @@
 
 {% schema %}
 {
-  "name": "Newsletter",
+  "name": "t:sections.newsletter.name",
   "class": "section-newsletter",
   "settings": [
     {
-      "type": "select", "id": "layout", "label": "Layout",
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.newsletter.settings.layout.label",
       "options": [
-        { "value": "cover", "label": "Photo cover, centred" },
-        { "value": "inline", "label": "Split, underlined field" },
-        { "value": "panel", "label": "Centred panel" },
-        { "value": "band", "label": "Split band" }
+        {
+          "value": "cover",
+          "label": "t:sections.newsletter.settings.layout.options__1.label"
+        },
+        {
+          "value": "inline",
+          "label": "t:sections.newsletter.settings.layout.options__2.label"
+        },
+        {
+          "value": "panel",
+          "label": "t:sections.newsletter.settings.layout.options__3.label"
+        },
+        {
+          "value": "band",
+          "label": "t:sections.newsletter.settings.layout.options__4.label"
+        }
       ],
       "default": "cover"
     },
-    { "type": "image_picker", "id": "image", "label": "Background image (photo cover)" },
-    { "type": "range", "id": "image_opacity", "label": "Image visibility", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 30 },
-    { "type": "range", "id": "overlay", "label": "Dark wash strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 65 },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The Trailz dispatch" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Meet us beyond the trailhead" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New field gear, route notes and stories worth carrying. Delivered occasionally, never loudly.</p>" },
-    { "type": "text", "id": "placeholder", "label": "Field placeholder", "default": "Your email address" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the dispatch" },
-    { "type": "text", "id": "success", "label": "Success message", "default": "You’re on the list. We’ll see you out there." },
-    { "type": "text", "id": "consent", "label": "Small print" },
-    { "type": "checkbox", "id": "decor", "label": "Topographic texture", "default": false },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" },
-    { "type": "color_scheme", "id": "section_scheme", "label": "Section color scheme (panel layout)", "default": "scheme-1" },
-    { "type": "paragraph", "content": "Subscribers appear in Customers with email marketing consent and the 'newsletter' tag." }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.newsletter.settings.image.label"
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "label": "t:sections.newsletter.settings.image_opacity.label",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.newsletter.settings.overlay.label",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 65
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.newsletter.settings.kicker.label",
+      "default": "The Trailz dispatch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.newsletter.settings.heading.label",
+      "default": "Meet us beyond the trailhead"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.newsletter.settings.text.label",
+      "default": "<p>New field gear, route notes and stories worth carrying. Delivered occasionally, never loudly.</p>"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:sections.newsletter.settings.placeholder.label",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.newsletter.settings.button_label.label",
+      "default": "Join the dispatch"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "t:sections.newsletter.settings.success.label",
+      "default": "You’re on the list. We’ll see you out there."
+    },
+    {
+      "type": "text",
+      "id": "consent",
+      "label": "t:sections.newsletter.settings.consent.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "decor",
+      "label": "t:sections.newsletter.settings.decor.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.newsletter.settings.color_scheme.label",
+      "default": "scheme-5"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "t:sections.newsletter.settings.section_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.newsletter.settings.paragraph__15.content"
+    }
   ],
   "presets": [
-    { "name": "Newsletter" },
     {
-      "name": "Newsletter — underlined",
-      "settings": { "layout": "inline", "kicker": "Notes from the field", "heading": "Weather reports, gear notes, and places worth walking.", "text": "", "button_label": "Join us", "color_scheme": "scheme-4" }
+      "name": "t:sections.newsletter.presets.presets__1.name"
+    },
+    {
+      "name": "t:sections.newsletter.presets.presets__2.name",
+      "settings": {
+        "layout": "inline",
+        "kicker": "Notes from the field",
+        "heading": "Weather reports, gear notes, and places worth walking.",
+        "text": "",
+        "button_label": "Join us",
+        "color_scheme": "scheme-4"
+      }
     }
   ]
 }

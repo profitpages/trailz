@@ -79,63 +79,201 @@
 
 {% schema %}
 {
-  "name": "Testimonials",
+  "name": "t:sections.testimonials.name",
   "class": "section-testimonials",
   "max_blocks": 9,
   "settings": [
     {
-      "type": "select", "id": "layout", "label": "Layout",
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.testimonials.settings.layout.label",
       "options": [
-        { "value": "community", "label": "Community (quote slider + photos)" },
-        { "value": "cards", "label": "Cards" },
-        { "value": "single", "label": "Single quote band" }
+        {
+          "value": "community",
+          "label": "t:sections.testimonials.settings.layout.options__1.label"
+        },
+        {
+          "value": "cards",
+          "label": "t:sections.testimonials.settings.layout.options__2.label"
+        },
+        {
+          "value": "single",
+          "label": "t:sections.testimonials.settings.layout.options__3.label"
+        }
       ],
       "default": "cards"
     },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Out there, together" },
-    { "type": "text", "id": "heading", "label": "Heading (cards layout)", "default": "Trusted on the trail" },
-    { "type": "text", "id": "summary", "label": "Summary line (cards layout)", "info": "Optional, e.g. your real average from your reviews app." },
-    { "type": "header", "content": "Community photos" },
-    { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
-    { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
-    { "type": "image_picker", "id": "image_3", "label": "Photo 3" },
-    { "type": "text", "id": "cta_label", "label": "Tile label", "default": "Shop the look" },
-    { "type": "url", "id": "cta_link", "label": "Tile link" },
-    { "type": "paragraph", "content": "Please use genuine customer words only. For product reviews, use the Reviews section with your review app." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-6" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.testimonials.settings.kicker.label",
+      "default": "Out there, together"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.testimonials.settings.heading.label",
+      "default": "Trusted on the trail"
+    },
+    {
+      "type": "text",
+      "id": "summary",
+      "label": "t:sections.testimonials.settings.summary.label",
+      "info": "t:sections.testimonials.settings.summary.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.testimonials.settings.header__5.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "t:sections.testimonials.settings.image_1.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:sections.testimonials.settings.image_2.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "t:sections.testimonials.settings.image_3.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.testimonials.settings.cta_label.label",
+      "default": "Shop the look"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.testimonials.settings.cta_link.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.testimonials.settings.paragraph__11.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.testimonials.settings.color_scheme.label",
+      "default": "scheme-6"
+    }
   ],
   "blocks": [
     {
-      "type": "quote", "name": "Testimonial",
+      "type": "quote",
+      "name": "t:sections.testimonials.blocks.quote.name",
       "settings": [
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The pack carried beautifully over three muddy days. Nothing flashy, just genuinely dialed-in gear." },
-        { "type": "text", "id": "author", "label": "Name", "default": "Maya R." },
-        { "type": "text", "id": "detail", "label": "Detail", "default": "Weekend backpacker · Portland" },
-        { "type": "range", "id": "stars", "label": "Stars", "min": 0, "max": 5, "step": 1, "default": 5 },
-        { "type": "image_picker", "id": "avatar", "label": "Photo" },
-        { "type": "product", "id": "product", "label": "Product reviewed" }
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:sections.testimonials.blocks.quote.settings.quote.label",
+          "default": "The pack carried beautifully over three muddy days. Nothing flashy, just genuinely dialed-in gear."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.testimonials.blocks.quote.settings.author.label",
+          "default": "Maya R."
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "t:sections.testimonials.blocks.quote.settings.detail.label",
+          "default": "Weekend backpacker · Portland"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "t:sections.testimonials.blocks.quote.settings.stars.label",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:sections.testimonials.blocks.quote.settings.avatar.label"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.testimonials.blocks.quote.settings.product.label"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Testimonials",
-      "settings": { "layout": "cards", "kicker": "Out there, together", "heading": "Trusted on the trail", "color_scheme": "scheme-6" },
+      "name": "t:sections.testimonials.presets.presets__1.name",
+      "settings": {
+        "layout": "cards",
+        "kicker": "Out there, together",
+        "heading": "Trusted on the trail",
+        "color_scheme": "scheme-6"
+      },
       "blocks": [
-        { "type": "quote", "settings": { "quote": "The pack carried beautifully over three muddy days. Nothing flashy, just genuinely dialed-in gear.", "author": "Maya R.", "detail": "Weekend backpacker · Portland", "stars": 0 } },
-        { "type": "quote", "settings": { "quote": "Trailz makes it easy to choose gear I trust when the weather has other plans.", "author": "Rina K.", "detail": "Day hiker · Asheville", "stars": 0 } },
-        { "type": "quote", "settings": { "quote": "From coffee at camp to the final switchback, every piece earns its place in the truck.", "author": "Jon E.", "detail": "Road tripper · Bend", "stars": 0 } }
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "The pack carried beautifully over three muddy days. Nothing flashy, just genuinely dialed-in gear.",
+            "author": "Maya R.",
+            "detail": "Weekend backpacker · Portland",
+            "stars": 0
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Trailz makes it easy to choose gear I trust when the weather has other plans.",
+            "author": "Rina K.",
+            "detail": "Day hiker · Asheville",
+            "stars": 0
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "From coffee at camp to the final switchback, every piece earns its place in the truck.",
+            "author": "Jon E.",
+            "detail": "Road tripper · Bend",
+            "stars": 0
+          }
+        }
       ]
     },
     {
-      "name": "Testimonials — slider",
-      "settings": { "layout": "community" },
-      "blocks": [{ "type": "quote" }, { "type": "quote", "settings": { "quote": "Light enough to split with my partner, sturdy enough for windy ridges.", "author": "Elena K." } }]
+      "name": "t:sections.testimonials.presets.presets__2.name",
+      "settings": {
+        "layout": "community"
+      },
+      "blocks": [
+        {
+          "type": "quote"
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Light enough to split with my partner, sturdy enough for windy ridges.",
+            "author": "Elena K."
+          }
+        }
+      ]
     },
     {
-      "name": "Quote band",
-      "settings": { "layout": "single" },
-      "blocks": [{ "type": "quote" }]
+      "name": "t:sections.testimonials.presets.presets__3.name",
+      "settings": {
+        "layout": "single"
+      },
+      "blocks": [
+        {
+          "type": "quote"
+        }
+      ]
     }
   ]
 }

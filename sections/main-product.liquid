@@ -1,3 +1,5 @@
+{{ 'pp-product-blocks.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pp-product-blocks.js' | asset_url }}" defer="defer"></script>
 {%- comment -%}
   Trailz product page (Canva page 2): gallery with thumbnails + zoom, and a block-based info column
   (kicker, title + wishlist, rating, description, price/availability, variants, buy box, secure note, accordions).
@@ -45,7 +47,7 @@
           <ul class="gallery__track" role="list" data-gallery-track>
             {%- if media_count > 0 -%}
               {%- for media in product.media -%}
-                <li class="gallery__slide" data-media-id="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}">
+                <li class="gallery__slide" data-media-id="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}"{% if media.media_type == 'image' %} data-product-image-fit="{{ settings.product_image_fit | default: 'contain' }}" style="--product-image-ratio: {{ media.preview_image.aspect_ratio | default: media.aspect_ratio | default: 1 }}"{% endif %}>
                   {%- case media.media_type -%}
                     {%- when 'image' -%}
                       {%- liquid
@@ -222,6 +224,16 @@
                 {%- for p in pills -%}{%- assign pt = p | strip -%}{%- if pt != blank -%}<li>{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}
               </ul>
 
+            {%- when 'benefit_list', 'urgency', 'discount_code', 'checkpoints' -%}
+              {%- render 'pp-product-block', block: block, product: product, btn_class: 'btn btn--sm' -%}
+
+            {%- when 'quantity' -%}
+              <div class="ppb ppb-qty" {{ block.shopify_attributes }}>
+                {%- if block.settings.label != blank -%}<p class="ppb-qty__label" aria-hidden="true">{{ block.settings.label | escape }}</p>{%- endif -%}
+                {%- assign ppb_qty_id = 'QtyBlock-' | append: section.id -%}
+                <div class="buy__row ppb-qty__row">{%- render 'quantity-input', id: ppb_qty_id, value: 1, min: 1, label: product.title, form: form_id -%}</div>
+              </div>
+
             {%- when 'variant_picker' -%}
               {%- assign fit_note = product.metafields.custom.fit_note.value | default: block.settings.fit_note -%}
               <div {{ block.shopify_attributes }}>
@@ -240,7 +252,15 @@
 
             {%- when 'buy_buttons' -%}
               <div class="pdp__buy" {{ block.shopify_attributes }}>
-                {%- render 'product-form', product: product, form_id: form_id, variant: current_variant, show_qty: block.settings.show_qty, show_buy_now: block.settings.show_buy_now, show_wishlist: false -%}
+                {%- liquid
+                  assign ppb_show_qty = block.settings.show_qty
+                  for qb in section.blocks
+                    if qb.type == 'quantity'
+                      assign ppb_show_qty = false
+                    endif
+                  endfor
+                -%}
+                {%- render 'product-form', product: product, form_id: form_id, variant: current_variant, show_qty: ppb_show_qty, show_buy_now: block.settings.show_buy_now, show_wishlist: false -%}
               </div>
 
             {%- when 'secure_note' -%}
@@ -322,35 +342,35 @@
 
 {% schema %}
 {
-  "name": "Product information",
+  "name": "t:sections.main-product.name",
   "class": "section-main-product",
   "settings": [
     {
       "type": "checkbox",
       "id": "show_breadcrumb",
-      "label": "Show breadcrumb",
+      "label": "t:sections.main-product.settings.show_breadcrumb.label",
       "default": true
     },
     {
       "type": "header",
-      "content": "Media"
+      "content": "t:sections.main-product.settings.header__2.content"
     },
     {
       "type": "select",
       "id": "media_ratio",
-      "label": "Main image shape",
+      "label": "t:sections.main-product.settings.media_ratio.label",
       "options": [
         {
           "value": "landscape",
-          "label": "Landscape (Canva)"
+          "label": "t:sections.main-product.settings.media_ratio.options__1.label"
         },
         {
           "value": "square",
-          "label": "Square"
+          "label": "t:sections.main-product.settings.media_ratio.options__2.label"
         },
         {
           "value": "portrait",
-          "label": "Portrait 4:5"
+          "label": "t:sections.main-product.settings.media_ratio.options__3.label"
         }
       ],
       "default": "landscape"
@@ -358,15 +378,15 @@
     {
       "type": "select",
       "id": "thumb_position",
-      "label": "Thumbnails",
+      "label": "t:sections.main-product.settings.thumb_position.label",
       "options": [
         {
           "value": "grid",
-          "label": "Grid of four under the image"
+          "label": "t:sections.main-product.settings.thumb_position.options__1.label"
         },
         {
           "value": "row",
-          "label": "Scrolling row"
+          "label": "t:sections.main-product.settings.thumb_position.options__2.label"
         }
       ],
       "default": "grid"
@@ -374,45 +394,45 @@
     {
       "type": "checkbox",
       "id": "enable_zoom",
-      "label": "Enable image zoom",
+      "label": "t:sections.main-product.settings.enable_zoom.label",
       "default": true
     },
     {
       "type": "text",
       "id": "media_badge",
-      "label": "Image caption",
-      "info": "Small caption on the main image, e.g. 'Alpine field test'. The product metafield custom.media_badge overrides it."
+      "label": "t:sections.main-product.settings.media_badge.label",
+      "info": "t:sections.main-product.settings.media_badge.info"
     },
     {
       "type": "header",
-      "content": "Size guide"
+      "content": "t:sections.main-product.settings.header__7.content"
     },
     {
       "type": "page",
       "id": "size_guide_page",
-      "label": "Size guide page",
-      "info": "Adds a 'Size guide' link beside size options. A product's custom.size_guide (page reference) or custom.size_guide_text (rich text) metafield overrides it."
+      "label": "t:sections.main-product.settings.size_guide_page.label",
+      "info": "t:sections.main-product.settings.size_guide_page.info"
     },
     {
       "type": "text",
       "id": "size_guide_kicker",
-      "label": "Size guide kicker",
+      "label": "t:sections.main-product.settings.size_guide_kicker.label",
       "default": "Find your fit"
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "t:sections.main-product.settings.header__10.content"
     },
     {
       "type": "checkbox",
       "id": "sticky_bar",
-      "label": "Sticky add-to-cart bar",
+      "label": "t:sections.main-product.settings.sticky_bar.label",
       "default": true
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.main-product.settings.color_scheme.label",
       "default": "scheme-7"
     }
   ],
@@ -422,27 +442,27 @@
     },
     {
       "type": "kicker",
-      "name": "Kicker",
+      "name": "t:sections.main-product.blocks.kicker.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "text",
-          "label": "Text",
-          "info": "Defaults to the custom.kicker metafield, then custom.badge, then the product type."
+          "label": "t:sections.main-product.blocks.kicker.settings.text.label",
+          "info": "t:sections.main-product.blocks.kicker.settings.text.info"
         },
         {
           "type": "select",
           "id": "style",
-          "label": "Style",
+          "label": "t:sections.main-product.blocks.kicker.settings.style.label",
           "options": [
             {
               "value": "label",
-              "label": "Accent label"
+              "label": "t:sections.main-product.blocks.kicker.settings.style.options__1.label"
             },
             {
               "value": "pill",
-              "label": "Pill"
+              "label": "t:sections.main-product.blocks.kicker.settings.style.options__2.label"
             }
           ],
           "default": "label"
@@ -450,45 +470,45 @@
         {
           "type": "checkbox",
           "id": "show_share",
-          "label": "Show share button",
+          "label": "t:sections.main-product.blocks.kicker.settings.show_share.label",
           "default": false
         }
       ]
     },
     {
       "type": "title",
-      "name": "Title",
+      "name": "t:sections.main-product.blocks.title.name",
       "limit": 1,
       "settings": [
         {
           "type": "checkbox",
           "id": "show_vendor",
-          "label": "Show vendor",
+          "label": "t:sections.main-product.blocks.title.settings.show_vendor.label",
           "default": false
         },
         {
           "type": "checkbox",
           "id": "show_wishlist",
-          "label": "Show wishlist button beside the title",
+          "label": "t:sections.main-product.blocks.title.settings.show_wishlist.label",
           "default": true
         }
       ]
     },
     {
       "type": "description",
-      "name": "Short description",
+      "name": "t:sections.main-product.blocks.description.name",
       "limit": 1,
       "settings": [
         {
           "type": "richtext",
           "id": "text",
-          "label": "Text",
-          "info": "Connect a metafield, or leave empty to use the start of the description."
+          "label": "t:sections.main-product.blocks.description.settings.text.label",
+          "info": "t:sections.main-product.blocks.description.settings.text.info"
         },
         {
           "type": "range",
           "id": "words",
-          "label": "Words from description",
+          "label": "t:sections.main-product.blocks.description.settings.words.label",
           "min": 10,
           "max": 80,
           "step": 5,
@@ -498,40 +518,40 @@
     },
     {
       "type": "rating",
-      "name": "Rating",
+      "name": "t:sections.main-product.blocks.rating.name",
       "limit": 1
     },
     {
       "type": "divider",
-      "name": "Divider"
+      "name": "t:sections.main-product.blocks.divider.name"
     },
     {
       "type": "price",
-      "name": "Price & availability",
+      "name": "t:sections.main-product.blocks.price.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "label",
-          "label": "Label above the price",
+          "label": "t:sections.main-product.blocks.price.settings.label.label",
           "default": "Field price"
         },
         {
           "type": "checkbox",
           "id": "show_stock",
-          "label": "Show availability",
+          "label": "t:sections.main-product.blocks.price.settings.show_stock.label",
           "default": true
         },
         {
           "type": "text",
           "id": "in_stock_text",
-          "label": "In-stock message",
+          "label": "t:sections.main-product.blocks.price.settings.in_stock_text.label",
           "default": "Ready to ship"
         },
         {
           "type": "range",
           "id": "threshold",
-          "label": "Show low stock below",
+          "label": "t:sections.main-product.blocks.price.settings.threshold.label",
           "min": 1,
           "max": 20,
           "step": 1,
@@ -540,26 +560,26 @@
         {
           "type": "text",
           "id": "note",
-          "label": "Note under availability",
+          "label": "t:sections.main-product.blocks.price.settings.note.label",
           "default": "Free shipping on adventure-ready orders"
         }
       ]
     },
     {
       "type": "inventory",
-      "name": "Stock status",
+      "name": "t:sections.main-product.blocks.inventory.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "in_stock_text",
-          "label": "In-stock message",
+          "label": "t:sections.main-product.blocks.inventory.settings.in_stock_text.label",
           "default": "In stock — ships within 1–2 business days"
         },
         {
           "type": "range",
           "id": "threshold",
-          "label": "Show low stock below",
+          "label": "t:sections.main-product.blocks.inventory.settings.threshold.label",
           "min": 1,
           "max": 20,
           "step": 1,
@@ -569,137 +589,398 @@
     },
     {
       "type": "highlights",
-      "name": "Feature chips",
+      "name": "t:sections.main-product.blocks.highlights.name",
       "limit": 1,
       "settings": [
         {
           "type": "textarea",
           "id": "items",
-          "label": "Chips (one per line)",
+          "label": "t:sections.main-product.blocks.highlights.settings.items.label",
           "default": "Waterproof\nPackable",
-          "info": "The product metafield custom.highlights (list) overrides these."
+          "info": "t:sections.main-product.blocks.highlights.settings.items.info"
+        }
+      ]
+    },
+    {
+      "type": "benefit_list",
+      "name": "t:sections.main-product.blocks.benefit_list.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.source.label",
+          "default": "product",
+          "options": [
+            {
+              "value": "product",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.source.options__1.label"
+            },
+            {
+              "value": "block",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.source.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.items.label",
+          "default": "✨ Thoughtfully made\n📦 Carefully packed\n💬 Here to help",
+          "info": "t:sections.main-product.blocks.benefit_list.settings.items.info"
+        },
+        {
+          "type": "select",
+          "id": "marker",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.marker.label",
+          "default": "emoji",
+          "options": [
+            {
+              "value": "emoji",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__1.label"
+            },
+            {
+              "value": "check",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__2.label"
+            },
+            {
+              "value": "dot",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__3.label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "urgency",
+      "name": "t:sections.main-product.blocks.urgency.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.urgency.settings.paragraph__1.content"
+        },
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "t:sections.main-product.blocks.urgency.settings.mode.label",
+          "default": "cutoff",
+          "options": [
+            {
+              "value": "cutoff",
+              "label": "t:sections.main-product.blocks.urgency.settings.mode.options__1.label"
+            },
+            {
+              "value": "text",
+              "label": "t:sections.main-product.blocks.urgency.settings.mode.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "cutoff_hour",
+          "label": "t:sections.main-product.blocks.urgency.settings.cutoff_hour.label",
+          "min": 8,
+          "max": 23,
+          "step": 1,
+          "default": 14
+        },
+        {
+          "type": "checkbox",
+          "id": "weekdays_only",
+          "label": "t:sections.main-product.blocks.urgency.settings.weekdays_only.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "before_text",
+          "label": "t:sections.main-product.blocks.urgency.settings.before_text.label",
+          "default": "Order within [time] to ship today",
+          "info": "t:sections.main-product.blocks.urgency.settings.before_text.info"
+        },
+        {
+          "type": "text",
+          "id": "after_text",
+          "label": "t:sections.main-product.blocks.urgency.settings.after_text.label",
+          "default": "Order now to ship on the next dispatch day"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.urgency.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.main-product.blocks.urgency.settings.icon.label",
+          "default": "clock",
+          "options": [
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__1.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__2.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__3.label"
+            },
+            {
+              "value": "bolt",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__4.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__5.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__6.label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "discount_code",
+      "name": "t:sections.main-product.blocks.discount_code.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.discount_code.settings.paragraph__1.content"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "t:sections.main-product.blocks.discount_code.settings.code.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main-product.blocks.discount_code.settings.title.label",
+          "default": "Extra savings"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.discount_code.settings.text.label",
+          "default": "Use code"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.main-product.blocks.discount_code.settings.button_label.label",
+          "default": "Apply"
+        },
+        {
+          "type": "text",
+          "id": "applied_label",
+          "label": "t:sections.main-product.blocks.discount_code.settings.applied_label.label",
+          "default": "Applied"
+        }
+      ]
+    },
+    {
+      "type": "checkpoints",
+      "name": "t:sections.main-product.blocks.checkpoints.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.checkpoints.settings.paragraph__1.content"
+        },
+        {
+          "type": "range",
+          "id": "ship_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.ship_days.label",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "min_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.min_days.label",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "max_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.max_days.label",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_weekends",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.skip_weekends.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "ordered_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.ordered_label.label",
+          "default": "Ordered"
+        },
+        {
+          "type": "text",
+          "id": "shipped_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.shipped_label.label",
+          "default": "Ships"
+        },
+        {
+          "type": "text",
+          "id": "delivered_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.delivered_label.label",
+          "default": "Delivered"
+        }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "t:sections.main-product.blocks.quantity.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.quantity.settings.paragraph__1.content"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main-product.blocks.quantity.settings.label.label",
+          "default": "Quantity"
         }
       ]
     },
     {
       "type": "variant_picker",
-      "name": "Variant picker",
+      "name": "t:sections.main-product.blocks.variant_picker.name",
       "limit": 1,
       "settings": [
         {
           "type": "select",
           "id": "style",
-          "label": "Option style",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.style.label",
           "options": [
             {
               "value": "buttons",
-              "label": "Buttons"
+              "label": "t:sections.main-product.blocks.variant_picker.settings.style.options__1.label"
             },
             {
               "value": "dropdown",
-              "label": "Dropdowns"
+              "label": "t:sections.main-product.blocks.variant_picker.settings.style.options__2.label"
             }
           ],
           "default": "buttons",
-          "info": "Colour options with swatches always show as swatches."
+          "info": "t:sections.main-product.blocks.variant_picker.settings.style.info"
         },
         {
           "type": "text",
           "id": "fit_note",
-          "label": "Fit note under size options",
-          "info": "The product metafield custom.fit_note overrides it."
+          "label": "t:sections.main-product.blocks.variant_picker.settings.fit_note.label",
+          "info": "t:sections.main-product.blocks.variant_picker.settings.fit_note.info"
         }
       ]
     },
     {
       "type": "quantity_breaks",
-      "name": "Quantity breaks",
+      "name": "t:sections.main-product.blocks.quantity_breaks.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "heading",
-          "label": "Heading",
+          "label": "t:sections.main-product.blocks.quantity_breaks.settings.heading.label",
           "default": "Stock up and save"
         },
         {
           "type": "paragraph",
-          "content": "Shows the tiers you set up in Profit Pages → Bundle Offers → Quantity breaks. Hidden on products without a rule."
+          "content": "t:sections.main-product.blocks.quantity_breaks.settings.paragraph__2.content"
         }
       ]
     },
     {
       "type": "bundle",
-      "name": "Bought together",
+      "name": "t:sections.main-product.blocks.bundle.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "heading",
-          "label": "Heading",
+          "label": "t:sections.main-product.blocks.bundle.settings.heading.label",
           "default": "Build your kit"
         },
         {
           "type": "paragraph",
-          "content": "Shows the bundle you set up in Profit Pages → Bundle Offers → Bought together. Hidden on products without one."
+          "content": "t:sections.main-product.blocks.bundle.settings.paragraph__2.content"
         }
       ]
     },
     {
       "type": "buy_buttons",
-      "name": "Buy buttons",
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
       "limit": 1,
       "settings": [
         {
           "type": "checkbox",
           "id": "show_qty",
-          "label": "Show quantity selector",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_qty.label",
           "default": true
         },
         {
           "type": "checkbox",
           "id": "show_buy_now",
-          "label": "Show Buy it now",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_buy_now.label",
           "default": true,
-          "info": "Shopify's dynamic checkout button."
+          "info": "t:sections.main-product.blocks.buy_buttons.settings.show_buy_now.info"
         }
       ]
     },
     {
       "type": "secure_note",
-      "name": "Secure note",
+      "name": "t:sections.main-product.blocks.secure_note.name",
       "limit": 2,
       "settings": [
         {
           "type": "text",
           "id": "text",
-          "label": "Text",
+          "label": "t:sections.main-product.blocks.secure_note.settings.text.label",
           "default": "Secure checkout, tracked delivery, and a 30-day field-test return window."
         },
         {
           "type": "select",
           "id": "icon",
-          "label": "Icon",
+          "label": "t:sections.main-product.blocks.secure_note.settings.icon.label",
           "options": [
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon.options__1.label"
             },
             {
               "value": "truck",
-              "label": "Delivery"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon.options__2.label"
             },
             {
               "value": "rotate",
-              "label": "Returns"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon.options__3.label"
             },
             {
               "value": "package-check",
-              "label": "Parcel"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon.options__4.label"
             },
             {
               "value": "leaf",
-              "label": "Leaf"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon.options__5.label"
             }
           ],
           "default": "shield"
@@ -707,28 +988,28 @@
         {
           "type": "select",
           "id": "icon_2",
-          "label": "Second item icon",
-          "info": "When the text lists items separated by ·",
+          "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.label",
+          "info": "t:sections.main-product.blocks.secure_note.settings.icon_2.info",
           "options": [
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.options__1.label"
             },
             {
               "value": "truck",
-              "label": "Delivery"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.options__2.label"
             },
             {
               "value": "rotate",
-              "label": "Returns"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.options__3.label"
             },
             {
               "value": "package-check",
-              "label": "Parcel"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.options__4.label"
             },
             {
               "value": "leaf",
-              "label": "Leaf"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_2.options__5.label"
             }
           ],
           "default": "rotate"
@@ -736,27 +1017,27 @@
         {
           "type": "select",
           "id": "icon_3",
-          "label": "Third item icon",
+          "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.label",
           "options": [
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.options__1.label"
             },
             {
               "value": "truck",
-              "label": "Delivery"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.options__2.label"
             },
             {
               "value": "rotate",
-              "label": "Returns"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.options__3.label"
             },
             {
               "value": "package-check",
-              "label": "Parcel"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.options__4.label"
             },
             {
               "value": "leaf",
-              "label": "Leaf"
+              "label": "t:sections.main-product.blocks.secure_note.settings.icon_3.options__5.label"
             }
           ],
           "default": "shield"
@@ -765,108 +1046,108 @@
     },
     {
       "type": "reassurance",
-      "name": "Reassurance panel",
+      "name": "t:sections.main-product.blocks.reassurance.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "text_1",
-          "label": "Shipping",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_1.label",
           "default": "Free shipping on orders over $150"
         },
         {
           "type": "text",
           "id": "text_2",
-          "label": "Returns",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_2.label",
           "default": "30-day field-test returns"
         },
         {
           "type": "text",
           "id": "text_3",
-          "label": "Security",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_3.label",
           "default": "Secure checkout"
         },
         {
           "type": "text",
           "id": "text_4",
-          "label": "Gift",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_4.label",
           "default": "Lifetime workmanship warranty"
         },
         {
           "type": "color_scheme",
           "id": "color_scheme",
-          "label": "Color scheme",
+          "label": "t:sections.main-product.blocks.reassurance.settings.color_scheme.label",
           "default": "scheme-7"
         }
       ]
     },
     {
       "type": "specs",
-      "name": "Specifications list",
+      "name": "t:sections.main-product.blocks.specs.name",
       "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "heading",
-          "label": "Heading",
+          "label": "t:sections.main-product.blocks.specs.settings.heading.label",
           "default": "Specifications"
         },
         {
           "type": "paragraph",
-          "content": "Lists the outdoor metafields (weight, material, waterproof rating…) that this product has. Hidden when it has none."
+          "content": "t:sections.main-product.blocks.specs.settings.paragraph__2.content"
         }
       ]
     },
     {
       "type": "collapsible",
-      "name": "Collapsible row",
+      "name": "t:sections.main-product.blocks.collapsible.name",
       "settings": [
         {
           "type": "text",
           "id": "heading",
-          "label": "Heading",
+          "label": "t:sections.main-product.blocks.collapsible.settings.heading.label",
           "default": "Details"
         },
         {
           "type": "select",
           "id": "source",
-          "label": "Content source",
+          "label": "t:sections.main-product.blocks.collapsible.settings.source.label",
           "options": [
             {
               "value": "description",
-              "label": "Product description"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__1.label"
             },
             {
               "value": "features",
-              "label": "Metafield: custom.features"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__2.label"
             },
             {
               "value": "specs",
-              "label": "Specifications (outdoor metafields)"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__3.label"
             },
             {
               "value": "materials",
-              "label": "Metafields: material + care"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__4.label"
             },
             {
               "value": "care",
-              "label": "Metafield: custom.care"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__5.label"
             },
             {
               "value": "warranty",
-              "label": "Metafield: custom.warranty"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__6.label"
             },
             {
               "value": "shipping_policy",
-              "label": "Store shipping policy"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__7.label"
             },
             {
               "value": "refund_policy",
-              "label": "Store refund policy"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__8.label"
             },
             {
               "value": "custom",
-              "label": "Text below"
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__9.label"
             }
           ],
           "default": "description"
@@ -874,35 +1155,35 @@
         {
           "type": "richtext",
           "id": "content",
-          "label": "Text",
-          "info": "Shown when the selected source is empty, or when the source is 'Text below'."
+          "label": "t:sections.main-product.blocks.collapsible.settings.content.label",
+          "info": "t:sections.main-product.blocks.collapsible.settings.content.info"
         },
         {
           "type": "page",
           "id": "page",
-          "label": "Content from page"
+          "label": "t:sections.main-product.blocks.collapsible.settings.page.label"
         },
         {
           "type": "checkbox",
           "id": "open",
-          "label": "Open by default",
+          "label": "t:sections.main-product.blocks.collapsible.settings.open.label",
           "default": false
         }
       ]
     },
     {
       "type": "share",
-      "name": "Share",
+      "name": "t:sections.main-product.blocks.share.name",
       "limit": 1
     },
     {
       "type": "custom_liquid",
-      "name": "Custom Liquid",
+      "name": "t:sections.main-product.blocks.custom_liquid.name",
       "settings": [
         {
           "type": "liquid",
           "id": "custom_liquid",
-          "label": "Custom Liquid"
+          "label": "t:sections.main-product.blocks.custom_liquid.settings.custom_liquid.label"
         }
       ]
     }

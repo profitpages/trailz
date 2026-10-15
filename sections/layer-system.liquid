@@ -68,34 +68,95 @@
 
 {% schema %}
 {
-  "name": "Layer system",
+  "name": "t:sections.layer-system.name",
   "class": "section-layer-system",
   "max_blocks": 5,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Complete the system" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your layer system" },
-    { "type": "richtext", "id": "text", "label": "Note beside the heading", "default": "<p>Three layers that work together: manage sweat, hold warmth, stop weather.</p>" },
-    { "type": "text", "id": "button_label", "label": "Add-all button label", "default": "Add the full system" },
-    { "type": "paragraph", "content": "The add-all button appears when two or more steps use in-stock products without options." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.layer-system.settings.kicker.label",
+      "default": "Complete the system"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.layer-system.settings.heading.label",
+      "default": "Build your layer system"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.layer-system.settings.text.label",
+      "default": "<p>Three layers that work together: manage sweat, hold warmth, stop weather.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.layer-system.settings.button_label.label",
+      "default": "Add the full system"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.layer-system.settings.paragraph__5.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.layer-system.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "layer", "name": "Layer",
+      "type": "layer",
+      "name": "t:sections.layer-system.blocks.layer.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Step label", "default": "Base layer" },
-        { "type": "product", "id": "product", "label": "Product" },
-        { "type": "richtext", "id": "text", "label": "Why this layer", "default": "<p>Moves sweat away from skin so you stay warm when you stop.</p>" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.layer-system.blocks.layer.settings.label.label",
+          "default": "Base layer"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.layer-system.blocks.layer.settings.product.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.layer-system.blocks.layer.settings.text.label",
+          "default": "<p>Moves sweat away from skin so you stay warm when you stop.</p>"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Layer system",
+      "name": "t:sections.layer-system.presets.presets__1.name",
       "blocks": [
-        { "type": "layer", "settings": { "label": "Base layer", "text": "<p>Moves sweat away from skin so you stay warm when you stop.</p>" } },
-        { "type": "layer", "settings": { "label": "Mid layer", "text": "<p>Traps heat without bulk, and breathes on the climb.</p>" } },
-        { "type": "layer", "settings": { "label": "Shell", "text": "<p>Keeps wind and rain outside, so the layers underneath can work.</p>" } }
+        {
+          "type": "layer",
+          "settings": {
+            "label": "Base layer",
+            "text": "<p>Moves sweat away from skin so you stay warm when you stop.</p>"
+          }
+        },
+        {
+          "type": "layer",
+          "settings": {
+            "label": "Mid layer",
+            "text": "<p>Traps heat without bulk, and breathes on the climb.</p>"
+          }
+        },
+        {
+          "type": "layer",
+          "settings": {
+            "label": "Shell",
+            "text": "<p>Keeps wind and rain outside, so the layers underneath can work.</p>"
+          }
+        }
       ]
     }
   ]

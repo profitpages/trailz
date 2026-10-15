@@ -37,44 +37,161 @@
 
 {% schema %}
 {
-  "name": "Conditions",
+  "name": "t:sections.conditions.name",
   "class": "section-conditions",
   "max_blocks": 8,
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Where it works" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Built for these conditions" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-7" }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.conditions.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.conditions.settings.kicker.label",
+      "default": "Where it works"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.conditions.settings.heading.label",
+      "default": "Built for these conditions"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.conditions.settings.text.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.conditions.settings.color_scheme.label",
+      "default": "scheme-7"
+    }
   ],
   "blocks": [
     {
-      "type": "condition", "name": "Condition",
+      "type": "condition",
+      "name": "t:sections.conditions.blocks.condition.name",
       "settings": [
         {
-          "type": "select", "id": "icon", "label": "Icon",
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.conditions.blocks.condition.settings.icon.label",
           "options": [
-            { "value": "rain", "label": "Rain" }, { "value": "wind", "label": "Wind" }, { "value": "snowflake", "label": "Cold" },
-            { "value": "thermometer", "label": "Temperature" }, { "value": "mountain", "label": "Terrain" }, { "value": "waves", "label": "Breathability" },
-            { "value": "weight", "label": "Weight" }, { "value": "package", "label": "Packability" }, { "value": "shield", "label": "Durability" }
+            {
+              "value": "rain",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__1.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__2.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__3.label"
+            },
+            {
+              "value": "thermometer",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__4.label"
+            },
+            {
+              "value": "mountain",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__5.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__6.label"
+            },
+            {
+              "value": "weight",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__7.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__8.label"
+            },
+            {
+              "value": "shield",
+              "label": "t:sections.conditions.blocks.condition.settings.icon.options__9.label"
+            }
           ],
           "default": "rain"
         },
-        { "type": "text", "id": "label", "label": "Label", "default": "Rain" },
-        { "type": "range", "id": "rating", "label": "Rating", "min": 0, "max": 5, "step": 1, "default": 4 },
-        { "type": "text", "id": "note", "label": "Note", "default": "Sustained downpours" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.conditions.blocks.condition.settings.label.label",
+          "default": "Rain"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:sections.conditions.blocks.condition.settings.rating.label",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.conditions.blocks.condition.settings.note.label",
+          "default": "Sustained downpours"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Conditions",
+      "name": "t:sections.conditions.presets.presets__1.name",
       "blocks": [
-        { "type": "condition", "settings": { "icon": "rain", "label": "Rain", "rating": 5, "note": "Sustained downpours" } },
-        { "type": "condition", "settings": { "icon": "wind", "label": "Wind", "rating": 4, "note": "Exposed ridgelines" } },
-        { "type": "condition", "settings": { "icon": "snowflake", "label": "Cold", "rating": 2, "note": "Layer underneath below 0°C" } },
-        { "type": "condition", "settings": { "icon": "waves", "label": "Breathability", "rating": 4, "note": "Steady climbs" } },
-        { "type": "condition", "settings": { "icon": "package", "label": "Packability", "rating": 3, "note": "Fits a 20 L day pack" } }
+        {
+          "type": "condition",
+          "settings": {
+            "icon": "rain",
+            "label": "Rain",
+            "rating": 5,
+            "note": "Sustained downpours"
+          }
+        },
+        {
+          "type": "condition",
+          "settings": {
+            "icon": "wind",
+            "label": "Wind",
+            "rating": 4,
+            "note": "Exposed ridgelines"
+          }
+        },
+        {
+          "type": "condition",
+          "settings": {
+            "icon": "snowflake",
+            "label": "Cold",
+            "rating": 2,
+            "note": "Layer underneath below 0°C"
+          }
+        },
+        {
+          "type": "condition",
+          "settings": {
+            "icon": "waves",
+            "label": "Breathability",
+            "rating": 4,
+            "note": "Steady climbs"
+          }
+        },
+        {
+          "type": "condition",
+          "settings": {
+            "icon": "package",
+            "label": "Packability",
+            "rating": 3,
+            "note": "Fits a 20 L day pack"
+          }
+        }
       ]
     }
   ]

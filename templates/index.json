@@ -42,7 +42,7 @@
         "panel": false,
         "color_scheme": "scheme-1",
         "card_style": "trail",
-        "image_ratio": "portrait",
+        "image_ratio": "adapt",
         "show_vendor": false,
         "show_rating": true,
         "show_badges": true,
@@ -53,12 +53,41 @@
     "standard": {
       "type": "story",
       "blocks": {
-        "kicker": { "type": "kicker", "settings": { "text": "Trailz standard", "accent": false } },
-        "heading": { "type": "heading", "settings": { "heading": "Go farther, stay grounded", "size": "lg" } },
-        "text": { "type": "text", "settings": { "text": "<p>Durable materials. Considered design. A smaller footprint in the places that give us perspective.</p>" } },
-        "link": { "type": "button", "settings": { "label": "Our approach to responsible adventure", "link": "", "style": "text" } }
+        "kicker": {
+          "type": "kicker",
+          "settings": {
+            "text": "Trailz standard",
+            "accent": false
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Go farther, stay grounded",
+            "size": "lg"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Durable materials. Considered design. A smaller footprint in the places that give us perspective.</p>"
+          }
+        },
+        "link": {
+          "type": "button",
+          "settings": {
+            "label": "Our approach to responsible adventure",
+            "link": "",
+            "style": "text"
+          }
+        }
       },
-      "block_order": ["kicker", "heading", "text", "link"],
+      "block_order": [
+        "kicker",
+        "heading",
+        "text",
+        "link"
+      ],
       "settings": {
         "layout": "band",
         "image_right": false,
@@ -75,12 +104,41 @@
     "terrain": {
       "type": "collection-tiles",
       "blocks": {
-        "camp": { "type": "tile", "settings": { "label": "Camp", "text": "" } },
-        "hike": { "type": "tile", "settings": { "label": "Hike", "text": "" } },
-        "climb": { "type": "tile", "settings": { "label": "Climb", "text": "" } },
-        "everyday": { "type": "tile", "settings": { "label": "Everyday Adventure", "text": "" } }
+        "camp": {
+          "type": "tile",
+          "settings": {
+            "label": "Camp",
+            "text": ""
+          }
+        },
+        "hike": {
+          "type": "tile",
+          "settings": {
+            "label": "Hike",
+            "text": ""
+          }
+        },
+        "climb": {
+          "type": "tile",
+          "settings": {
+            "label": "Climb",
+            "text": ""
+          }
+        },
+        "everyday": {
+          "type": "tile",
+          "settings": {
+            "label": "Everyday Adventure",
+            "text": ""
+          }
+        }
       },
-      "block_order": ["camp", "hike", "climb", "everyday"],
+      "block_order": [
+        "camp",
+        "hike",
+        "climb",
+        "everyday"
+      ],
       "settings": {
         "kicker": "Choose your terrain",
         "heading": "Start where the trail leads",
@@ -124,5 +182,12 @@
       }
     }
   },
-  "order": ["hero", "field_collection", "standard", "terrain", "field_notes", "dispatch"]
+  "order": [
+    "hero",
+    "field_collection",
+    "standard",
+    "terrain",
+    "field_notes",
+    "dispatch"
+  ]
 }

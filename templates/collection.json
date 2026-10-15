@@ -35,7 +35,7 @@
         "open_filters": 4,
         "enable_sorting": true,
         "card_style": "field",
-        "image_ratio": "portrait",
+        "image_ratio": "adapt",
         "show_vendor": false,
         "show_quick_add": true,
         "filter_scheme": "scheme-2",
@@ -45,23 +45,97 @@
     "system": {
       "type": "story",
       "blocks": {
-        "kicker": { "type": "kicker", "settings": { "text": "Built as a system", "accent": false } },
-        "heading": { "type": "heading", "settings": { "heading": "Layer for the long way", "size": "xl" } },
-        "text": { "type": "text", "settings": { "text": "<p>Adaptable systems, durable materials and quiet confidence when the weather decides otherwise. Start light. Add warmth. Keep moving.</p>" } },
-        "link": { "type": "button", "settings": { "label": "Explore layering", "link": "", "style": "link" } }
+        "kicker": {
+          "type": "kicker",
+          "settings": {
+            "text": "Built as a system",
+            "accent": false
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Layer for the long way",
+            "size": "xl"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Adaptable systems, durable materials and quiet confidence when the weather decides otherwise. Start light. Add warmth. Keep moving.</p>"
+          }
+        },
+        "link": {
+          "type": "button",
+          "settings": {
+            "label": "Explore layering",
+            "link": "",
+            "style": "link"
+          }
+        }
       },
-      "block_order": ["kicker", "heading", "text", "link"],
-      "settings": { "layout": "cover", "image_right": false, "min_height": 410, "overlay": 60, "caption": "", "art": "mountains", "texture": false, "flush_top": true, "color_scheme": "scheme-2", "panel_scheme": "scheme-6" }
+      "block_order": [
+        "kicker",
+        "heading",
+        "text",
+        "link"
+      ],
+      "settings": {
+        "layout": "cover",
+        "image_right": false,
+        "min_height": 410,
+        "overlay": 60,
+        "caption": "",
+        "art": "mountains",
+        "texture": false,
+        "flush_top": true,
+        "color_scheme": "scheme-2",
+        "panel_scheme": "scheme-6"
+      }
     },
     "services": {
       "type": "benefits",
       "blocks": {
-        "shipping": { "type": "benefit", "settings": { "icon": "package-check", "title": "Free shipping", "text": "<p>On adventure-ready orders over $150.</p>" } },
-        "returns": { "type": "benefit", "settings": { "icon": "rotate", "title": "30-day returns", "text": "<p>Try the fit. Take your time deciding.</p>" } },
-        "warranty": { "type": "benefit", "settings": { "icon": "shield", "title": "Field-tested warranty", "text": "<p>Made to be used hard, then used again.</p>" } }
+        "shipping": {
+          "type": "benefit",
+          "settings": {
+            "icon": "package-check",
+            "title": "Free shipping",
+            "text": "<p>On adventure-ready orders over $150.</p>"
+          }
+        },
+        "returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "rotate",
+            "title": "30-day returns",
+            "text": "<p>Try the fit. Take your time deciding.</p>"
+          }
+        },
+        "warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Field-tested warranty",
+            "text": "<p>Made to be used hard, then used again.</p>"
+          }
+        }
       },
-      "block_order": ["shipping", "returns", "warranty"],
-      "settings": { "kicker": "", "heading": "", "style": "divided", "columns": 3, "padding": "compact", "texture": false, "color_scheme": "scheme-2", "section_scheme": "scheme-2" }
+      "block_order": [
+        "shipping",
+        "returns",
+        "warranty"
+      ],
+      "settings": {
+        "kicker": "",
+        "heading": "",
+        "style": "divided",
+        "columns": 3,
+        "padding": "compact",
+        "texture": false,
+        "color_scheme": "scheme-2",
+        "section_scheme": "scheme-2"
+      }
     },
     "notes": {
       "type": "newsletter",
@@ -82,5 +156,11 @@
       }
     }
   },
-  "order": ["banner", "grid", "system", "services", "notes"]
+  "order": [
+    "banner",
+    "grid",
+    "system",
+    "services",
+    "notes"
+  ]
 }

@@ -63,39 +63,39 @@
 
 {% schema %}
 {
-  "name": "Featured products",
+  "name": "t:sections.featured-products.name",
   "class": "section-featured-products",
   "settings": [
     {
       "type": "text",
       "id": "kicker",
-      "label": "Kicker",
+      "label": "t:sections.featured-products.settings.kicker.label",
       "default": "The field collection"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "t:sections.featured-products.settings.heading.label",
       "default": "Gear with a reason to exist"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "Description",
+      "label": "t:sections.featured-products.settings.text.label",
       "default": "<p>Four essential pieces shaped by hard weather, mountain mileage and campfire mornings.</p>"
     },
     {
       "type": "select",
       "id": "text_position",
-      "label": "Description position",
+      "label": "t:sections.featured-products.settings.text_position.label",
       "options": [
         {
           "value": "side",
-          "label": "Beside the heading"
+          "label": "t:sections.featured-products.settings.text_position.options__1.label"
         },
         {
           "value": "below",
-          "label": "Below the heading"
+          "label": "t:sections.featured-products.settings.text_position.options__2.label"
         }
       ],
       "default": "side"
@@ -103,34 +103,34 @@
     {
       "type": "text",
       "id": "link_label",
-      "label": "Link label"
+      "label": "t:sections.featured-products.settings.link_label.label"
     },
     {
       "type": "url",
       "id": "link",
-      "label": "Link",
-      "info": "Defaults to the collection."
+      "label": "t:sections.featured-products.settings.link.label",
+      "info": "t:sections.featured-products.settings.link.info"
     },
     {
       "type": "header",
-      "content": "Products"
+      "content": "t:sections.featured-products.settings.header__7.content"
     },
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection"
+      "label": "t:sections.featured-products.settings.collection.label"
     },
     {
       "type": "product_list",
       "id": "products",
-      "label": "Or pick products",
+      "label": "t:sections.featured-products.settings.products.label",
       "limit": 12,
-      "info": "Overrides the collection."
+      "info": "t:sections.featured-products.settings.products.info"
     },
     {
       "type": "range",
       "id": "limit",
-      "label": "Number of products",
+      "label": "t:sections.featured-products.settings.limit.label",
       "min": 2,
       "max": 16,
       "step": 1,
@@ -138,20 +138,20 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "t:sections.featured-products.settings.header__11.content"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "t:sections.featured-products.settings.layout.label",
       "options": [
         {
           "value": "grid",
-          "label": "Grid"
+          "label": "t:sections.featured-products.settings.layout.options__1.label"
         },
         {
           "value": "carousel",
-          "label": "Carousel with arrows"
+          "label": "t:sections.featured-products.settings.layout.options__2.label"
         }
       ],
       "default": "grid"
@@ -159,7 +159,7 @@
     {
       "type": "range",
       "id": "columns",
-      "label": "Products per row (desktop)",
+      "label": "t:sections.featured-products.settings.columns.label",
       "min": 2,
       "max": 5,
       "step": 1,
@@ -168,15 +168,15 @@
     {
       "type": "select",
       "id": "columns_mobile",
-      "label": "Products per row (mobile)",
+      "label": "t:sections.featured-products.settings.columns_mobile.label",
       "options": [
         {
           "value": "1",
-          "label": "1"
+          "label": "t:sections.featured-products.settings.columns_mobile.options__1.label"
         },
         {
           "value": "2",
-          "label": "2"
+          "label": "t:sections.featured-products.settings.columns_mobile.options__2.label"
         }
       ],
       "default": "2"
@@ -184,39 +184,39 @@
     {
       "type": "checkbox",
       "id": "panel",
-      "label": "Show inside a panel",
+      "label": "t:sections.featured-products.settings.panel.label",
       "default": false
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Color scheme",
+      "label": "t:sections.featured-products.settings.color_scheme.label",
       "default": "scheme-1"
     },
     {
       "type": "header",
-      "content": "Product cards"
+      "content": "t:sections.featured-products.settings.header__17.content"
     },
     {
       "type": "select",
       "id": "card_style",
-      "label": "Card style",
+      "label": "t:sections.featured-products.settings.card_style.label",
       "options": [
         {
           "value": "trail",
-          "label": "Trail (image stage, full-width Add to cart)"
+          "label": "t:sections.featured-products.settings.card_style.options__1.label"
         },
         {
           "value": "field",
-          "label": "Field (badge, rating, colour dots, Quick add)"
+          "label": "t:sections.featured-products.settings.card_style.options__2.label"
         },
         {
           "value": "kit",
-          "label": "Kit (tile with + button)"
+          "label": "t:sections.featured-products.settings.card_style.options__3.label"
         },
         {
           "value": "compact",
-          "label": "Compact"
+          "label": "t:sections.featured-products.settings.card_style.options__4.label"
         }
       ],
       "default": "trail"
@@ -224,60 +224,64 @@
     {
       "type": "select",
       "id": "image_ratio",
-      "label": "Image ratio",
+      "label": "t:sections.featured-products.settings.image_ratio.label",
       "options": [
         {
+          "value": "adapt",
+          "label": "t:sections.featured-products.settings.image_ratio.options__1.label"
+        },
+        {
           "value": "landscape",
-          "label": "Landscape 5:4"
+          "label": "t:sections.featured-products.settings.image_ratio.options__2.label"
         },
         {
           "value": "square",
-          "label": "Square"
+          "label": "t:sections.featured-products.settings.image_ratio.options__3.label"
         },
         {
           "value": "portrait",
-          "label": "Portrait 4:5"
+          "label": "t:sections.featured-products.settings.image_ratio.options__4.label"
         }
       ],
-      "default": "portrait"
+      "default": "adapt"
     },
     {
       "type": "checkbox",
       "id": "show_vendor",
-      "label": "Show vendor",
+      "label": "t:sections.featured-products.settings.show_vendor.label",
       "default": false
     },
     {
       "type": "checkbox",
       "id": "show_rating",
-      "label": "Show rating",
+      "label": "t:sections.featured-products.settings.show_rating.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_badges",
-      "label": "Show badges",
+      "label": "t:sections.featured-products.settings.show_badges.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_quick_add",
-      "label": "Show quick add",
+      "label": "t:sections.featured-products.settings.show_quick_add.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_secondary",
-      "label": "Show second image on hover",
+      "label": "t:sections.featured-products.settings.show_secondary.label",
       "default": true
     }
   ],
   "presets": [
     {
-      "name": "Featured products"
+      "name": "t:sections.featured-products.presets.presets__1.name"
     },
     {
-      "name": "Featured products — carousel",
+      "name": "t:sections.featured-products.presets.presets__2.name",
       "settings": {
         "layout": "carousel",
         "limit": 8,
@@ -287,7 +291,7 @@
       }
     },
     {
-      "name": "Featured products — collection cards",
+      "name": "t:sections.featured-products.presets.presets__3.name",
       "settings": {
         "card_style": "field",
         "columns": 3,

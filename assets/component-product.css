@@ -101,7 +101,7 @@ media-gallery { display: grid; gap: 12px; min-width: 0; position: sticky; top: c
 
 /* Buy box: qty + Add to cart in a row, Buy it now below */
 .buy__form { display: grid; gap: 12px; }
-.buy__row { display: flex; gap: 12px; }
+.buy__row { display: flex; flex-wrap: wrap; gap: 12px; }
 .buy__row .qty { flex: 0 0 auto; height: 54px; }
 .buy__row .btn { min-height: 54px; }
 .buy__dynamic .shopify-payment-button__button { min-height: 54px; border-radius: var(--radius-btn); overflow: hidden; }

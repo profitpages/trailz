@@ -36,19 +36,62 @@
 
 {% schema %}
 {
-  "name": "Collections list",
+  "name": "t:sections.main-list-collections.name",
   "class": "section-main-list-collections",
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Choose your terrain" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "All collections" },
     {
-      "type": "select", "id": "shape", "label": "Tile shape",
-      "options": [{ "value": "portrait", "label": "Portrait" }, { "value": "square", "label": "Square" }, { "value": "landscape", "label": "Landscape" }],
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.main-list-collections.settings.kicker.label",
+      "default": "Choose your terrain"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main-list-collections.settings.heading.label",
+      "default": "All collections"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:sections.main-list-collections.settings.shape.label",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:sections.main-list-collections.settings.shape.options__1.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-list-collections.settings.shape.options__2.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.main-list-collections.settings.shape.options__3.label"
+        }
+      ],
       "default": "portrait"
     },
-    { "type": "range", "id": "columns", "label": "Tiles per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.main-list-collections.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.main-list-collections.settings.show_count.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main-list-collections.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ]
 }
 {% endschema %}

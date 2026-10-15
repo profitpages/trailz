@@ -27,39 +27,136 @@
 
 {% schema %}
 {
-  "name": "Stats band",
+  "name": "t:sections.stats-band.name",
   "class": "section-stats",
   "max_blocks": 4,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "By the numbers" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Tested where it counts" },
-    { "type": "richtext", "id": "text", "label": "Note beside the heading" },
-    { "type": "image_picker", "id": "image", "label": "Background image" },
-    { "type": "range", "id": "overlay", "label": "Image overlay", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 75 },
-    { "type": "checkbox", "id": "compact", "label": "Compact spacing", "default": false },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-6" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.stats-band.settings.kicker.label",
+      "default": "By the numbers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.stats-band.settings.heading.label",
+      "default": "Tested where it counts"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.stats-band.settings.text.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.stats-band.settings.image.label"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.stats-band.settings.overlay.label",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75
+    },
+    {
+      "type": "checkbox",
+      "id": "compact",
+      "label": "t:sections.stats-band.settings.compact.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.stats-band.settings.color_scheme.label",
+      "default": "scheme-6"
+    }
   ],
   "blocks": [
     {
-      "type": "stat", "name": "Figure",
+      "type": "stat",
+      "name": "t:sections.stats-band.blocks.stat.name",
       "settings": [
-        { "type": "text", "id": "prefix", "label": "Before the number" },
-        { "type": "number", "id": "value", "label": "Number", "default": 1200 },
-        { "type": "range", "id": "decimals", "label": "Decimal places", "min": 0, "max": 2, "step": 1, "default": 0 },
-        { "type": "text", "id": "suffix", "label": "After the number", "default": "+" },
-        { "type": "text", "id": "label", "label": "Label", "default": "Field-test hours a season" },
-        { "type": "text", "id": "note", "label": "Small note" }
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "t:sections.stats-band.blocks.stat.settings.prefix.label"
+        },
+        {
+          "type": "number",
+          "id": "value",
+          "label": "t:sections.stats-band.blocks.stat.settings.value.label",
+          "default": 1200
+        },
+        {
+          "type": "range",
+          "id": "decimals",
+          "label": "t:sections.stats-band.blocks.stat.settings.decimals.label",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "t:sections.stats-band.blocks.stat.settings.suffix.label",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.stats-band.blocks.stat.settings.label.label",
+          "default": "Field-test hours a season"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.stats-band.blocks.stat.settings.note.label"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Stats band",
+      "name": "t:sections.stats-band.presets.presets__1.name",
       "blocks": [
-        { "type": "stat", "settings": { "value": 1200, "suffix": "+", "label": "Field-test hours a season" } },
-        { "type": "stat", "settings": { "value": 30, "suffix": " days", "label": "To try it outside" } },
-        { "type": "stat", "settings": { "value": 100, "suffix": "%", "label": "Repairable hardware" } },
-        { "type": "stat", "settings": { "value": 1, "suffix": "%", "label": "Of sales to trail upkeep" } }
+        {
+          "type": "stat",
+          "settings": {
+            "value": 1200,
+            "suffix": "+",
+            "label": "Field-test hours a season"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": 30,
+            "suffix": " days",
+            "label": "To try it outside"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": 100,
+            "suffix": "%",
+            "label": "Repairable hardware"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": 1,
+            "suffix": "%",
+            "label": "Of sales to trail upkeep"
+          }
+        }
       ]
     }
   ]

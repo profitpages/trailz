@@ -44,39 +44,124 @@
 
 {% schema %}
 {
-  "name": "Collection tabs",
+  "name": "t:sections.collection-tabs.name",
   "class": "section-collection-tabs",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Trailz favorites" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Best sellers" },
-    { "type": "range", "id": "limit", "label": "Products per tab", "min": 2, "max": 12, "step": 1, "default": 6 },
-    { "type": "range", "id": "columns", "label": "Products per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
     {
-      "type": "select", "id": "card_style", "label": "Card style",
-      "options": [{ "value": "trail", "label": "Trail (orange quick add)" }, { "value": "field", "label": "Field (type, stock, full-width button)" }, { "value": "kit", "label": "Kit (rounded)" }, { "value": "compact", "label": "Boot" }],
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collection-tabs.settings.kicker.label",
+      "default": "Trailz favorites"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-tabs.settings.heading.label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.collection-tabs.settings.limit.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.collection-tabs.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.collection-tabs.settings.card_style.label",
+      "options": [
+        {
+          "value": "trail",
+          "label": "t:sections.collection-tabs.settings.card_style.options__1.label"
+        },
+        {
+          "value": "field",
+          "label": "t:sections.collection-tabs.settings.card_style.options__2.label"
+        },
+        {
+          "value": "kit",
+          "label": "t:sections.collection-tabs.settings.card_style.options__3.label"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.collection-tabs.settings.card_style.options__4.label"
+        }
+      ],
       "default": "trail"
     },
-    { "type": "text", "id": "link_label", "label": "Link prefix", "default": "Shop all" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.collection-tabs.settings.link_label.label",
+      "default": "Shop all"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-tabs.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "collection", "name": "Tab",
+      "type": "collection",
+      "name": "t:sections.collection-tabs.blocks.collection.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title." }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-tabs.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.collection-tabs.blocks.collection.settings.label.label",
+          "info": "t:sections.collection-tabs.blocks.collection.settings.label.info"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Collection tabs",
+      "name": "t:sections.collection-tabs.presets.presets__1.name",
       "blocks": [
-        { "type": "collection", "settings": { "label": "All gear" } },
-        { "type": "collection", "settings": { "label": "Camping" } },
-        { "type": "collection", "settings": { "label": "Hiking" } },
-        { "type": "collection", "settings": { "label": "Clothing" } }
+        {
+          "type": "collection",
+          "settings": {
+            "label": "All gear"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Camping"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Hiking"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Clothing"
+          }
+        }
       ]
     }
   ]

@@ -20,29 +20,103 @@
 
 {% schema %}
 {
-  "name": "Manifesto",
+  "name": "t:sections.manifesto.name",
   "class": "section-manifesto",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Wide landscape, 2400px+." },
-    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 60 },
-    { "type": "checkbox", "id": "parallax", "label": "Gentle parallax", "default": true },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "What we believe" },
-    { "type": "textarea", "id": "statement", "label": "Statement", "default": "The best days outside are rarely bluebird perfect. Pack for the weather, then go anyway." },
-    { "type": "text", "id": "attribution", "label": "Attribution", "default": "— The Trailz field team" },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "Our story" },
-    { "type": "url", "id": "link", "label": "Link" },
     {
-      "type": "select", "id": "align", "label": "Alignment",
-      "options": [{ "value": "center", "label": "Center" }, { "value": "left", "label": "Left" }],
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.manifesto.settings.image.label",
+      "info": "t:sections.manifesto.settings.image.info"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.manifesto.settings.overlay.label",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "checkbox",
+      "id": "parallax",
+      "label": "t:sections.manifesto.settings.parallax.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.manifesto.settings.kicker.label",
+      "default": "What we believe"
+    },
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "t:sections.manifesto.settings.statement.label",
+      "default": "The best days outside are rarely bluebird perfect. Pack for the weather, then go anyway."
+    },
+    {
+      "type": "text",
+      "id": "attribution",
+      "label": "t:sections.manifesto.settings.attribution.label",
+      "default": "— The Trailz field team"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.manifesto.settings.link_label.label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.manifesto.settings.link.label"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "t:sections.manifesto.settings.align.label",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.manifesto.settings.align.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.manifesto.settings.align.options__2.label"
+        }
+      ],
       "default": "center"
     },
     {
-      "type": "select", "id": "height", "label": "Height",
-      "options": [{ "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }],
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.manifesto.settings.height.label",
+      "options": [
+        {
+          "value": "md",
+          "label": "t:sections.manifesto.settings.height.options__1.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.manifesto.settings.height.options__2.label"
+        }
+      ],
       "default": "md"
     },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.manifesto.settings.color_scheme.label",
+      "default": "scheme-5"
+    }
   ],
-  "presets": [{ "name": "Manifesto" }]
+  "presets": [
+    {
+      "name": "t:sections.manifesto.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

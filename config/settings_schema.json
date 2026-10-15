@@ -8,54 +8,54 @@
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
   },
   {
-    "name": "Getting started",
+    "name": "t:settings_schema.getting_started.name",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Welcome to Trailz. Four steps make your store match the demo:"
+        "content": "t:settings_schema.getting_started.settings.paragraph__1.content"
       },
       {
         "type": "header",
-        "content": "1. Menus"
+        "content": "t:settings_schema.getting_started.settings.header__2.content"
       },
       {
         "type": "paragraph",
-        "content": "Online Store › Navigation: build a Main menu (Shop, Collections, Journal, About) and footer menus (Shop, Support, Follow the trail). Nested links become dropdowns; a third level becomes a mega menu."
+        "content": "t:settings_schema.getting_started.settings.paragraph__3.content"
       },
       {
         "type": "header",
-        "content": "2. Outdoor product data"
+        "content": "t:settings_schema.getting_started.settings.header__4.content"
       },
       {
         "type": "paragraph",
-        "content": "Settings › Custom data › Products: add any of the optional metafields custom.kicker, custom.subtitle, custom.badge, custom.weight, custom.material, custom.waterproof_rating, custom.temperature_rating, custom.capacity, custom.activity, custom.terrain, custom.season, custom.care, custom.warranty and custom.size_guide. Rows only appear when a product has data."
+        "content": "t:settings_schema.getting_started.settings.paragraph__5.content"
       },
       {
         "type": "header",
-        "content": "3. Filters & recommendations"
+        "content": "t:settings_schema.getting_started.settings.header__6.content"
       },
       {
         "type": "paragraph",
-        "content": "Install Shopify Search & Discovery to add collection filters (Weather, Activity, Colour, Size, Price…) and to pick complementary products for \"Complete your adventure\"."
+        "content": "t:settings_schema.getting_started.settings.paragraph__7.content"
       },
       {
         "type": "header",
-        "content": "4. Reviews"
+        "content": "t:settings_schema.getting_started.settings.header__8.content"
       },
       {
         "type": "paragraph",
-        "content": "Install a reviews app (Judge.me, Okendo, Shopify Product Reviews…). Ratings appear automatically on cards and product pages; add the app block to the Reviews section. Trailz never shows invented ratings."
+        "content": "t:settings_schema.getting_started.settings.paragraph__9.content"
       }
     ]
   },
   {
-    "name": "Logo & favicon",
+    "name": "t:settings_schema.logo_favicon.name",
     "settings": [
       {
         "type": "image_picker",
         "id": "logo",
-        "label": "Logo",
-        "info": "Leave empty to show your store name as a wordmark."
+        "label": "t:settings_schema.logo_favicon.settings.logo.label",
+        "info": "t:settings_schema.logo_favicon.settings.logo.info"
       },
       {
         "type": "range",
@@ -64,27 +64,27 @@
         "max": 260,
         "step": 5,
         "unit": "px",
-        "label": "Logo width",
+        "label": "t:settings_schema.logo_favicon.settings.logo_width.label",
         "default": 110
       },
       {
         "type": "image_picker",
         "id": "logo_inverse",
-        "label": "Logo on dark backgrounds",
-        "info": "Used in dark color schemes, e.g. a dark footer."
+        "label": "t:settings_schema.logo_favicon.settings.logo_inverse.label",
+        "info": "t:settings_schema.logo_favicon.settings.logo_inverse.info"
       },
       {
         "type": "select",
         "id": "wordmark_style",
-        "label": "Wordmark style (when no logo)",
+        "label": "t:settings_schema.logo_favicon.settings.wordmark_style.label",
         "options": [
           {
             "value": "spaced",
-            "label": "Uppercase, letter-spaced"
+            "label": "t:settings_schema.logo_favicon.settings.wordmark_style.options__1.label"
           },
           {
             "value": "plain",
-            "label": "As typed"
+            "label": "t:settings_schema.logo_favicon.settings.wordmark_style.options__2.label"
           }
         ],
         "default": "plain"
@@ -92,15 +92,15 @@
       {
         "type": "select",
         "id": "wordmark_font",
-        "label": "Wordmark font",
+        "label": "t:settings_schema.logo_favicon.settings.wordmark_font.label",
         "options": [
           {
             "value": "heading",
-            "label": "Fraunces (serif)"
+            "label": "t:settings_schema.logo_favicon.settings.wordmark_font.options__1.label"
           },
           {
             "value": "body",
-            "label": "Work Sans (sans)"
+            "label": "t:settings_schema.logo_favicon.settings.wordmark_font.options__2.label"
           }
         ],
         "default": "heading"
@@ -108,19 +108,19 @@
       {
         "type": "checkbox",
         "id": "show_logo_mark",
-        "label": "Show mountain mark beside the wordmark",
+        "label": "t:settings_schema.logo_favicon.settings.show_logo_mark.label",
         "default": false
       },
       {
         "type": "image_picker",
         "id": "favicon",
-        "label": "Favicon",
-        "info": "32 × 32px .png"
+        "label": "t:settings_schema.logo_favicon.settings.favicon.label",
+        "info": "t:settings_schema.logo_favicon.settings.favicon.info"
       }
     ]
   },
   {
-    "name": "Colors",
+    "name": "t:settings_schema.colors.name",
     "settings": [
       {
         "type": "color_scheme_group",
@@ -211,125 +211,125 @@
       },
       {
         "type": "header",
-        "content": "Trailz palette"
+        "content": "t:settings_schema.colors.settings.header__2.content"
       },
       {
         "type": "color",
         "id": "color_primary",
-        "label": "Primary (pine)",
+        "label": "t:settings_schema.colors.settings.color_primary.label",
         "default": "#20352a",
-        "info": "Announcement, editorial panels, filter checks and active states."
+        "info": "t:settings_schema.colors.settings.color_primary.info"
       },
       {
         "type": "color",
         "id": "color_secondary",
-        "label": "Secondary (ink)",
+        "label": "t:settings_schema.colors.settings.color_secondary.label",
         "default": "#171b18",
-        "info": "Quick-add buttons and image overlays."
+        "info": "t:settings_schema.colors.settings.color_secondary.info"
       },
       {
         "type": "color",
         "id": "color_accent_button",
-        "label": "Accent (ember)",
+        "label": "t:settings_schema.colors.settings.color_accent_button.label",
         "default": "#cd5b32",
-        "info": "Hero call to action, cart count, underline links and focus ring."
+        "info": "t:settings_schema.colors.settings.color_accent_button.info"
       },
       {
         "type": "color",
         "id": "color_accent_button_label",
-        "label": "Accent label",
+        "label": "t:settings_schema.colors.settings.color_accent_button_label.label",
         "default": "#ffffff"
       },
       {
         "type": "color",
         "id": "color_accent_soft",
-        "label": "Accent on dark",
+        "label": "t:settings_schema.colors.settings.color_accent_soft.label",
         "default": "#efae76",
-        "info": "Kickers, stars and active thumbnails on dark backgrounds."
+        "info": "t:settings_schema.colors.settings.color_accent_soft.info"
       },
       {
         "type": "color",
         "id": "color_linen",
-        "label": "Image stage",
+        "label": "t:settings_schema.colors.settings.color_linen.label",
         "default": "#dedfd8",
-        "info": "Shown behind product images while they load."
+        "info": "t:settings_schema.colors.settings.color_linen.info"
       },
       {
         "type": "color",
         "id": "color_blush",
-        "label": "Soft fill",
+        "label": "t:settings_schema.colors.settings.color_blush.label",
         "default": "#e1e2dc",
-        "info": "Chips, free-shipping bar and review summary."
+        "info": "t:settings_schema.colors.settings.color_blush.info"
       },
       {
         "type": "color",
         "id": "color_success",
-        "label": "Availability",
+        "label": "t:settings_schema.colors.settings.color_success.label",
         "default": "#4f7a52",
-        "info": "\"Ready to ship\" and in-stock messages on light backgrounds."
+        "info": "t:settings_schema.colors.settings.color_success.info"
       },
       {
         "type": "header",
-        "content": "Badges & ratings"
+        "content": "t:settings_schema.colors.settings.header__11.content"
       },
       {
         "type": "color",
         "id": "color_badge",
-        "label": "Product badge",
+        "label": "t:settings_schema.colors.settings.color_badge.label",
         "default": "#f3f1ea"
       },
       {
         "type": "color",
         "id": "color_badge_text",
-        "label": "Product badge text",
+        "label": "t:settings_schema.colors.settings.color_badge_text.label",
         "default": "#171a18"
       },
       {
         "type": "color",
         "id": "color_champagne",
-        "label": "Highlight badge (e.g. \"Best seller\")",
+        "label": "t:settings_schema.colors.settings.color_champagne.label",
         "default": "#efae76"
       },
       {
         "type": "color",
         "id": "color_stars",
-        "label": "Rating stars",
+        "label": "t:settings_schema.colors.settings.color_stars.label",
         "default": "#cd5b32"
       },
       {
         "type": "color",
         "id": "color_sale",
-        "label": "Sale badge",
+        "label": "t:settings_schema.colors.settings.color_sale.label",
         "default": "#cd5b32"
       },
       {
         "type": "color",
         "id": "color_sale_text",
-        "label": "Sale badge text",
+        "label": "t:settings_schema.colors.settings.color_sale_text.label",
         "default": "#ffffff"
       }
     ]
   },
   {
-    "name": "Typography",
+    "name": "t:settings_schema.typography.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "use_signature_fonts",
-        "label": "Use Trailz fonts (Fraunces + Work Sans)",
+        "label": "t:settings_schema.typography.settings.use_signature_fonts.label",
         "default": true,
-        "info": "Loaded from Google Fonts. Untick to use the Shopify font pickers below."
+        "info": "t:settings_schema.typography.settings.use_signature_fonts.info"
       },
       {
         "type": "font_picker",
         "id": "type_heading_font",
-        "label": "Heading font",
+        "label": "t:settings_schema.typography.settings.type_heading_font.label",
         "default": "fraunces_n5"
       },
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "label": "Body font",
+        "label": "t:settings_schema.typography.settings.type_body_font.label",
         "default": "work_sans_n4"
       },
       {
@@ -339,7 +339,7 @@
         "max": 130,
         "step": 5,
         "unit": "%",
-        "label": "Heading size",
+        "label": "t:settings_schema.typography.settings.heading_scale.label",
         "default": 100
       },
       {
@@ -349,21 +349,21 @@
         "max": 120,
         "step": 5,
         "unit": "%",
-        "label": "Body text size",
+        "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
       },
       {
         "type": "select",
         "id": "heading_tracking",
-        "label": "Heading letter spacing",
+        "label": "t:settings_schema.typography.settings.heading_tracking.label",
         "options": [
           {
             "value": "tight",
-            "label": "Tight (Trailz)"
+            "label": "t:settings_schema.typography.settings.heading_tracking.options__1.label"
           },
           {
             "value": "normal",
-            "label": "Normal"
+            "label": "t:settings_schema.typography.settings.heading_tracking.options__2.label"
           }
         ],
         "default": "tight"
@@ -371,15 +371,15 @@
       {
         "type": "select",
         "id": "heading_case",
-        "label": "Kicker (small label) style",
+        "label": "t:settings_schema.typography.settings.heading_case.label",
         "options": [
           {
             "value": "uppercase",
-            "label": "Uppercase, spaced"
+            "label": "t:settings_schema.typography.settings.heading_case.options__1.label"
           },
           {
             "value": "none",
-            "label": "Sentence case"
+            "label": "t:settings_schema.typography.settings.heading_case.options__2.label"
           }
         ],
         "default": "uppercase"
@@ -387,7 +387,7 @@
     ]
   },
   {
-    "name": "Layout",
+    "name": "t:settings_schema.layout.name",
     "settings": [
       {
         "type": "range",
@@ -396,7 +396,7 @@
         "max": 1600,
         "step": 20,
         "unit": "px",
-        "label": "Content width",
+        "label": "t:settings_schema.layout.settings.page_width.label",
         "default": 1440
       },
       {
@@ -406,17 +406,17 @@
         "max": 140,
         "step": 4,
         "unit": "px",
-        "label": "Section spacing (desktop)",
+        "label": "t:settings_schema.layout.settings.section_spacing.label",
         "default": 104
       }
     ]
   },
   {
-    "name": "Buttons & shapes",
+    "name": "t:settings_schema.buttons_shapes.name",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Trailz defaults to squared buttons with uppercase labels, as on the Canva product and collection pages. For the softer homepage look, set Button radius to 40 and Button labels to sentence case."
+        "content": "t:settings_schema.buttons_shapes.settings.paragraph__1.content"
       },
       {
         "type": "range",
@@ -425,22 +425,22 @@
         "max": 40,
         "step": 2,
         "unit": "px",
-        "label": "Button radius",
+        "label": "t:settings_schema.buttons_shapes.settings.radius_button.label",
         "default": 2,
-        "info": "40 = fully rounded pill."
+        "info": "t:settings_schema.buttons_shapes.settings.radius_button.info"
       },
       {
         "type": "select",
         "id": "button_case",
-        "label": "Button labels",
+        "label": "t:settings_schema.buttons_shapes.settings.button_case.label",
         "options": [
           {
             "value": "uppercase",
-            "label": "Uppercase, letter-spaced"
+            "label": "t:settings_schema.buttons_shapes.settings.button_case.options__1.label"
           },
           {
             "value": "none",
-            "label": "Sentence case"
+            "label": "t:settings_schema.buttons_shapes.settings.button_case.options__2.label"
           }
         ],
         "default": "uppercase"
@@ -452,9 +452,9 @@
         "max": 32,
         "step": 2,
         "unit": "px",
-        "label": "Card radius",
+        "label": "t:settings_schema.buttons_shapes.settings.radius_card.label",
         "default": 4,
-        "info": "Product cards, tiles and panels."
+        "info": "t:settings_schema.buttons_shapes.settings.radius_card.info"
       },
       {
         "type": "range",
@@ -463,9 +463,9 @@
         "max": 32,
         "step": 2,
         "unit": "px",
-        "label": "Image radius",
+        "label": "t:settings_schema.buttons_shapes.settings.radius_image.label",
         "default": 4,
-        "info": "Gallery, editorial images and journal cards."
+        "info": "t:settings_schema.buttons_shapes.settings.radius_image.info"
       },
       {
         "type": "range",
@@ -474,31 +474,31 @@
         "max": 40,
         "step": 2,
         "unit": "px",
-        "label": "Panel radius",
+        "label": "t:settings_schema.buttons_shapes.settings.radius_panel.label",
         "default": 24,
-        "info": "Large rounded containers, such as the homepage editorial panel."
+        "info": "t:settings_schema.buttons_shapes.settings.radius_panel.info"
       }
     ]
   },
   {
-    "name": "Outdoor visual style",
+    "name": "t:settings_schema.outdoor_visual_style.name",
     "settings": [
       {
         "type": "select",
         "id": "image_treatment",
-        "label": "Image treatment",
+        "label": "t:settings_schema.outdoor_visual_style.settings.image_treatment.label",
         "options": [
           {
             "value": "natural",
-            "label": "Natural"
+            "label": "t:settings_schema.outdoor_visual_style.settings.image_treatment.options__1.label"
           },
           {
             "value": "muted",
-            "label": "Muted (slightly desaturated)"
+            "label": "t:settings_schema.outdoor_visual_style.settings.image_treatment.options__2.label"
           },
           {
             "value": "warm",
-            "label": "Warm film"
+            "label": "t:settings_schema.outdoor_visual_style.settings.image_treatment.options__3.label"
           }
         ],
         "default": "natural"
@@ -510,7 +510,7 @@
         "max": 150,
         "step": 10,
         "unit": "%",
-        "label": "Shadow intensity",
+        "label": "t:settings_schema.outdoor_visual_style.settings.shadow_intensity.label",
         "default": 100
       },
       {
@@ -520,68 +520,68 @@
         "max": 12,
         "step": 1,
         "unit": "px",
-        "label": "Card lift on hover",
+        "label": "t:settings_schema.outdoor_visual_style.settings.depth.label",
         "default": 5
       },
       {
         "type": "checkbox",
         "id": "grain_enable",
-        "label": "Film-grain texture on photos and dark bands",
+        "label": "t:settings_schema.outdoor_visual_style.settings.grain_enable.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "decor_enable",
-        "label": "Topographic contour lines on dark bands",
+        "label": "t:settings_schema.outdoor_visual_style.settings.decor_enable.label",
         "default": false
       },
       {
         "type": "checkbox",
         "id": "image_zoom",
-        "label": "Slow zoom on image hover",
+        "label": "t:settings_schema.outdoor_visual_style.settings.image_zoom.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "reveal_enable",
-        "label": "Soft reveal animation on scroll",
+        "label": "t:settings_schema.outdoor_visual_style.settings.reveal_enable.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "float_enable",
-        "label": "Gentle motion on badges",
+        "label": "t:settings_schema.outdoor_visual_style.settings.float_enable.label",
         "default": false
       },
       {
         "type": "paragraph",
-        "content": "Overlay strength is set per section (hero, banners, newsletter). Motion is always turned off for visitors who ask their device to reduce motion."
+        "content": "t:settings_schema.outdoor_visual_style.settings.paragraph__9.content"
       }
     ]
   },
   {
-    "name": "Product cards",
+    "name": "t:settings_schema.product_cards.name",
     "settings": [
       {
         "type": "select",
         "id": "card_style",
-        "label": "Default card style",
+        "label": "t:settings_schema.product_cards.settings.card_style.label",
         "options": [
           {
             "value": "trail",
-            "label": "Trail (image stage, full-width Add to cart)"
+            "label": "t:settings_schema.product_cards.settings.card_style.options__1.label"
           },
           {
             "value": "field",
-            "label": "Field (badge, rating, colour dots, Quick add)"
+            "label": "t:settings_schema.product_cards.settings.card_style.options__2.label"
           },
           {
             "value": "kit",
-            "label": "Kit (tile with + button)"
+            "label": "t:settings_schema.product_cards.settings.card_style.options__3.label"
           },
           {
             "value": "compact",
-            "label": "Compact"
+            "label": "t:settings_schema.product_cards.settings.card_style.options__4.label"
           }
         ],
         "default": "trail"
@@ -589,84 +589,124 @@
       {
         "type": "select",
         "id": "card_ratio",
-        "label": "Image ratio",
+        "label": "t:settings_schema.product_cards.settings.card_ratio.label",
         "options": [
           {
+            "value": "adapt",
+            "label": "t:settings_schema.product_cards.settings.card_ratio.options__1.label"
+          },
+          {
             "value": "landscape",
-            "label": "Landscape 5:4"
+            "label": "t:settings_schema.product_cards.settings.card_ratio.options__2.label"
           },
           {
             "value": "square",
-            "label": "Square"
+            "label": "t:settings_schema.product_cards.settings.card_ratio.options__3.label"
           },
           {
             "value": "portrait",
-            "label": "Portrait 4:5"
+            "label": "t:settings_schema.product_cards.settings.card_ratio.options__4.label"
           }
         ],
-        "default": "portrait"
+        "default": "adapt"
       },
       {
         "type": "checkbox",
         "id": "card_show_secondary",
-        "label": "Show second image on hover",
+        "label": "t:settings_schema.product_cards.settings.card_show_secondary.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_vendor",
-        "label": "Show vendor",
+        "label": "t:settings_schema.product_cards.settings.card_show_vendor.label",
         "default": false
       },
       {
         "type": "checkbox",
         "id": "card_show_type",
-        "label": "Show short description (custom.subtitle, else product type)",
+        "label": "t:settings_schema.product_cards.settings.card_show_type.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_rating",
-        "label": "Show rating",
+        "label": "t:settings_schema.product_cards.settings.card_show_rating.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_badges",
-        "label": "Show badges",
+        "label": "t:settings_schema.product_cards.settings.card_show_badges.label",
         "default": true,
-        "info": "Sale, sold out and custom badges from the custom.badge metafield or a 'badge:New' tag."
+        "info": "t:settings_schema.product_cards.settings.card_show_badges.info"
       },
       {
         "type": "checkbox",
         "id": "card_show_swatches",
-        "label": "Show colour dots",
+        "label": "t:settings_schema.product_cards.settings.card_show_swatches.label",
         "default": true,
-        "info": "Uses the swatches of the product's colour option."
+        "info": "t:settings_schema.product_cards.settings.card_show_swatches.info"
       },
       {
         "type": "checkbox",
         "id": "card_show_quick_add",
-        "label": "Show quick add",
+        "label": "t:settings_schema.product_cards.settings.card_show_quick_add.label",
         "default": true
+      },
+      {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "t:settings_schema.product_cards.settings.card_image_fit.label",
+        "options": [
+          {
+            "value": "contain",
+            "label": "t:settings_schema.product_cards.settings.card_image_fit.options__1.label"
+          },
+          {
+            "value": "cover",
+            "label": "t:settings_schema.product_cards.settings.card_image_fit.options__2.label"
+          }
+        ],
+        "default": "contain"
+      },
+      {
+        "type": "select",
+        "id": "product_image_fit",
+        "label": "t:settings_schema.product_cards.settings.product_image_fit.label",
+        "options": [
+          {
+            "value": "contain",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__1.label"
+          },
+          {
+            "value": "cover",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__2.label"
+          },
+          {
+            "value": "adapt",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__3.label"
+          }
+        ],
+        "default": "contain"
       }
     ]
   },
   {
-    "name": "Cart",
+    "name": "t:settings_schema.cart.name",
     "settings": [
       {
         "type": "select",
         "id": "cart_type",
-        "label": "Cart type",
+        "label": "t:settings_schema.cart.settings.cart_type.label",
         "options": [
           {
             "value": "drawer",
-            "label": "Drawer"
+            "label": "t:settings_schema.cart.settings.cart_type.options__1.label"
           },
           {
             "value": "page",
-            "label": "Page"
+            "label": "t:settings_schema.cart.settings.cart_type.options__2.label"
           }
         ],
         "default": "drawer"
@@ -674,97 +714,96 @@
       {
         "type": "number",
         "id": "free_shipping_threshold",
-        "label": "Free shipping threshold",
+        "label": "t:settings_schema.cart.settings.free_shipping_threshold.label",
         "default": 150,
-        "info": "In your store currency. 0 hides the progress bar."
+        "info": "t:settings_schema.cart.settings.free_shipping_threshold.info"
       },
       {
         "type": "checkbox",
         "id": "cart_recommendations",
-        "label": "Show recommended products",
+        "label": "t:settings_schema.cart.settings.cart_recommendations.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "cart_promo",
-        "label": "Show promo code field",
+        "label": "t:settings_schema.cart.settings.cart_promo.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "cart_note",
-        "label": "Enable order note",
+        "label": "t:settings_schema.cart.settings.cart_note.label",
         "default": false
       },
       {
         "type": "text",
         "id": "cart_reassurance",
-        "label": "Reassurance line",
-        "default": "Secure checkout · tracked delivery · 30-day field-test returns"
+        "label": "t:settings_schema.cart.settings.cart_reassurance.label"
       }
     ]
   },
   {
-    "name": "Wishlist",
+    "name": "t:settings_schema.wishlist.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "wishlist_enable",
-        "label": "Show wishlist hearts",
+        "label": "t:settings_schema.wishlist.settings.wishlist_enable.label",
         "default": true,
-        "info": "Saves to the shopper's browser. Most wishlist apps can replace this — turn it off if you install one."
+        "info": "t:settings_schema.wishlist.settings.wishlist_enable.info"
       },
       {
         "type": "page",
         "id": "wishlist_page",
-        "label": "Wishlist page",
-        "info": "Create a page with the 'wishlist' template and select it here."
+        "label": "t:settings_schema.wishlist.settings.wishlist_page.label",
+        "info": "t:settings_schema.wishlist.settings.wishlist_page.info"
       }
     ]
   },
   {
-    "name": "Search",
+    "name": "t:settings_schema.search.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "predictive_search",
-        "label": "Search suggestions",
+        "label": "t:settings_schema.search.settings.predictive_search.label",
         "default": true
       }
     ]
   },
   {
-    "name": "Social media",
+    "name": "t:settings_schema.social_media.name",
     "settings": [
       {
         "type": "text",
         "id": "social_instagram",
-        "label": "Instagram",
-        "placeholder": "https://instagram.com/"
+        "label": "t:settings_schema.social_media.settings.social_instagram.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_instagram.placeholder"
       },
       {
         "type": "text",
         "id": "social_tiktok",
-        "label": "TikTok",
-        "placeholder": "https://tiktok.com/@"
+        "label": "t:settings_schema.social_media.settings.social_tiktok.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_tiktok.placeholder"
       },
       {
         "type": "text",
         "id": "social_pinterest",
-        "label": "Pinterest",
-        "placeholder": "https://pinterest.com/"
+        "label": "t:settings_schema.social_media.settings.social_pinterest.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_pinterest.placeholder"
       },
       {
         "type": "text",
         "id": "social_facebook",
-        "label": "Facebook",
-        "placeholder": "https://facebook.com/"
+        "label": "t:settings_schema.social_media.settings.social_facebook.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_facebook.placeholder"
       },
       {
         "type": "text",
         "id": "social_youtube",
-        "label": "YouTube",
-        "placeholder": "https://youtube.com/"
+        "label": "t:settings_schema.social_media.settings.social_youtube.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_youtube.placeholder"
       }
     ]
   }

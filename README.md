@@ -28,3 +28,21 @@ shopify theme check
 ```
 Push only the files you changed, so edits made in the theme editor aren't overwritten.
 Push sections before the templates that use any new setting IDs.
+
+## Keeping in step with the store builder
+
+The store builder's copy (`store-builder/themes/trailz/src`) is the live version. It has these, applied there:
+- the hardening passes
+- the theme editor in nine languages (`t:` keys, `locales/*.schema.json`)
+- the add-ons kits in `scripts/theme-addons`, including the product-information blocks: Emoji benefits, Urgency text, Clickable discount, Shipping checkpoints and Quantity selector
+
+This repo was synced from that copy on 2026-10-15.
+
+After changing files here:
+1. Commit, then import the theme: `node scripts/import-theme.mjs trailz ../trailz-outdoor-theme`
+2. Key and translate any new editor labels:
+   - `node scripts/theme-schema-i18n.mjs trailz`
+   - `railway run node scripts/i18n-translate.mjs schema`
+3. Copy `themes/trailz/src` back here, so the two stay identical.
+
+Never import an older checkout of this repo: it would undo the fixes made in the app.

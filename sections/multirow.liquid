@@ -48,61 +48,218 @@
 
 {% schema %}
 {
-  "name": "Multirow",
+  "name": "t:sections.multirow.name",
   "class": "section-multirow",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker" },
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "richtext", "id": "text", "label": "Text" },
     {
-      "type": "select", "id": "heading_align", "label": "Heading alignment",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }],
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.multirow.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.multirow.settings.heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.multirow.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.multirow.settings.heading_align.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.multirow.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.multirow.settings.heading_align.options__2.label"
+        }
+      ],
       "default": "left"
     },
     {
-      "type": "select", "id": "style", "label": "Style",
-      "options": [{ "value": "open", "label": "Open rows" }, { "value": "panels", "label": "Rounded panels" }],
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.multirow.settings.style.label",
+      "options": [
+        {
+          "value": "open",
+          "label": "t:sections.multirow.settings.style.options__1.label"
+        },
+        {
+          "value": "panels",
+          "label": "t:sections.multirow.settings.style.options__2.label"
+        }
+      ],
       "default": "open"
     },
     {
-      "type": "select", "id": "ratio", "label": "Image shape",
-      "options": [{ "value": "landscape", "label": "Landscape" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }],
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.multirow.settings.ratio.label",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.multirow.settings.ratio.options__1.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.multirow.settings.ratio.options__2.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.multirow.settings.ratio.options__3.label"
+        }
+      ],
       "default": "landscape"
     },
-    { "type": "checkbox", "id": "image_right", "label": "First image on the right", "default": false },
-    { "type": "checkbox", "id": "numbered", "label": "Number the rows", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" }
+    {
+      "type": "checkbox",
+      "id": "image_right",
+      "label": "t:sections.multirow.settings.image_right.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "t:sections.multirow.settings.numbered.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.multirow.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
-      "type": "row", "name": "Row",
+      "type": "row",
+      "name": "t:sections.multirow.blocks.row.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the featured product's image." },
-        { "type": "text", "id": "caption", "label": "Image caption" },
-        { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shell layer" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Stay dry when the sky opens" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A three-layer membrane with fully taped seams keeps storms outside while vents let heat escape on the climb.</p>" },
-        { "type": "product", "id": "product", "label": "Featured product" },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop shells" },
-        { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the featured product." },
         {
-          "type": "select", "id": "button_style", "label": "Button style",
-          "options": [{ "value": "link", "label": "Spaced caps with accent underline" }, { "value": "text", "label": "Underlined text" }, { "value": "solid", "label": "Button" }, { "value": "outline", "label": "Outline button" }, { "value": "accent", "label": "Accent button" }],
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.multirow.blocks.row.settings.image.label",
+          "info": "t:sections.multirow.blocks.row.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:sections.multirow.blocks.row.settings.caption.label"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.multirow.blocks.row.settings.kicker.label",
+          "default": "Shell layer"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.multirow.blocks.row.settings.heading.label",
+          "default": "Stay dry when the sky opens"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.multirow.blocks.row.settings.text.label",
+          "default": "<p>A three-layer membrane with fully taped seams keeps storms outside while vents let heat escape on the climb.</p>"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.multirow.blocks.row.settings.product.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.multirow.blocks.row.settings.button_label.label",
+          "default": "Shop shells"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.multirow.blocks.row.settings.button_link.label",
+          "info": "t:sections.multirow.blocks.row.settings.button_link.info"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.multirow.blocks.row.settings.button_style.label",
+          "options": [
+            {
+              "value": "link",
+              "label": "t:sections.multirow.blocks.row.settings.button_style.options__1.label"
+            },
+            {
+              "value": "text",
+              "label": "t:sections.multirow.blocks.row.settings.button_style.options__2.label"
+            },
+            {
+              "value": "solid",
+              "label": "t:sections.multirow.blocks.row.settings.button_style.options__3.label"
+            },
+            {
+              "value": "outline",
+              "label": "t:sections.multirow.blocks.row.settings.button_style.options__4.label"
+            },
+            {
+              "value": "accent",
+              "label": "t:sections.multirow.blocks.row.settings.button_style.options__5.label"
+            }
+          ],
           "default": "link"
         },
-        { "type": "color_scheme", "id": "color_scheme", "label": "Panel color scheme (rounded panels)", "default": "scheme-6" }
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.multirow.blocks.row.settings.color_scheme.label",
+          "default": "scheme-6"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Multirow",
-      "settings": { "kicker": "The layer system", "heading": "Three layers, any weather" },
+      "name": "t:sections.multirow.presets.presets__1.name",
+      "settings": {
+        "kicker": "The layer system",
+        "heading": "Three layers, any weather"
+      },
       "blocks": [
-        { "type": "row", "settings": { "kicker": "Base layer", "heading": "Manage sweat, hold warmth", "text": "<p>Merino and synthetic blends move moisture away from skin so you stay warm when you stop.</p>", "button_label": "Shop base layers" } },
-        { "type": "row", "settings": { "kicker": "Mid layer", "heading": "Trap heat without the bulk", "text": "<p>Fleece and synthetic insulation that packs small and breathes on the move.</p>", "button_label": "Shop mid layers" } },
-        { "type": "row", "settings": { "kicker": "Shell layer", "heading": "Stay dry when the sky opens", "button_label": "Shop shells" } }
+        {
+          "type": "row",
+          "settings": {
+            "kicker": "Base layer",
+            "heading": "Manage sweat, hold warmth",
+            "text": "<p>Merino and synthetic blends move moisture away from skin so you stay warm when you stop.</p>",
+            "button_label": "Shop base layers"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "kicker": "Mid layer",
+            "heading": "Trap heat without the bulk",
+            "text": "<p>Fleece and synthetic insulation that packs small and breathes on the move.</p>",
+            "button_label": "Shop mid layers"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "kicker": "Shell layer",
+            "heading": "Stay dry when the sky opens",
+            "button_label": "Shop shells"
+          }
+        }
       ]
     }
   ]
